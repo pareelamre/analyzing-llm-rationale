@@ -64,7 +64,7 @@ SEARCHES = ('"prediction market" OR "prediction markets" OR "betting markets" OR
             'OR superforecasting OR "forecasting tournament" OR "wisdom of crowds"',)
 LOOKBACK_DAYS = 30
 OPENALEX_PAGES = 5
-PER_WEEK = 3
+PER_WEEK = 6
 MIN_READ_SCORE = 7
 #: Only papers whose main topic is core to Foresea are read in full: prediction markets, LLM
 #: forecasting, calibration and scoring, the fund's pairs, commodities and options.

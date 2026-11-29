@@ -6,7 +6,7 @@ open PDF go to ``inbox.jsonl`` for the Mac's night reader, and ``papers/digest/l
 week's best papers by the part of Foresea they could improve. See
 src/analyzing_llm_rationale/knowledge_papers.py.
 
-    python scripts/knowledge_papers.py [--kb DIR] [--weekly | --no-weekly] [--per-week 3]
+    python scripts/knowledge_papers.py [--kb DIR] [--weekly | --no-weekly] [--per-week 6]
 
 In GitHub Actions a feed that fails becomes a run warning and the table goes to the job summary.
 """
