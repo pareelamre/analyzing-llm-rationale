@@ -47,6 +47,22 @@ def interval(rets: list[float], level: float = LEVEL, draws: int = 2000, seed: i
     return [round(means[int(tail * draws)], 5), round(means[min(draws - 1, int((1 - tail) * draws))], 5)]
 
 
+def on_days(index: list, nif: list, vix: list, days: list[str]) -> dict[str, float]:
+    """The index's put-spread return on the given decision days (the candidate's), as ``bank.run`` prices it."""
+    vix_by_day, pos, out = dict(vix), {d.isoformat(): k for k, (d, _c) in enumerate(index)}, {}
+    for day in days:
+        d = date.fromisoformat(day)
+        k = pos.get(day)
+        if k is None or k + nifty.H >= len(index):
+            continue
+        ratio, v = bank.vol_ratio(index, nif, d), vix_by_day.get(d)
+        dist = nifty.model_distribution(index[: k + 1], [x for x in vix if x[0] <= d]) if ratio and v else None
+        entry = bank.ndx.decide(dist, index[k][1], v * ratio).get("put_spread") if dist is not None else None
+        if entry:
+            out[day] = nifty.net_return(entry, index[k + nifty.H][1])
+    return out
+
+
 def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--cache", type=Path, default=ROOT / "data" / "third_index_put_eval")
@@ -65,15 +81,16 @@ def main(argv: Optional[list[str]] = None) -> int:
                         if date.fromisoformat(d) <= args.through]
     report = {"generated_at": datetime.now(timezone.utc).isoformat(),
               "rule": "docs/fund.md, A third index for put spreads (pre-registered 2026-11-29)", "level": LEVEL, "candidates": {}}
-    bank_trades = bank.run(series["banknifty"], series["nifty"], series["vix"])
     for sym, (label, _key) in CANDIDATES.items():
         trades = bank.run(series[sym], series["nifty"], series["vix"])
         rets = [t["return"] for t in trades["put_spread"]]
         ci = interval(rets) if len(rets) >= 2 else None
         summ = nifty.summary(trades["put_spread"])
         both = {}
-        for other, rows in (("banknifty", bank_trades["put_spread"]), ("nifty", bank_trades["nifty"])):
-            by_day = {t["day"]: t["return"] for t in rows}
+        days = [t["day"] for t in trades["put_spread"]]
+        nifty_days = {t["day"]: t["return"] for t in trades["nifty"]}
+        for other, by_day in (("banknifty", on_days(series["banknifty"], series["nifty"], series["vix"], days)),
+                              ("nifty", nifty_days)):
             pair = [(t["return"], by_day[t["day"]]) for t in trades["put_spread"] if t["day"] in by_day]
             rho = bank.correlation([a for a, _ in pair], [b for _, b in pair])
             both[other] = {"decisions": len(pair), "rho": round(rho, 4) if rho is not None else None}

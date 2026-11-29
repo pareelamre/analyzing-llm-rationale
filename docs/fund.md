@@ -1840,6 +1840,20 @@ spreads at 4.1% leave 1.8% for a third, and raising the cap is the owner's call.
 **If NO-GO, too alike or too thin:** the sleeve stays with two indices, and the test joins the scorecard's list of ideas
 tested and not funded.
 
+### Result (2026-11-29): no third index joins
+
+| Candidate | Trades | Mean net return per rupee at risk (97.5% interval) | Return test | Correlation with Bank Nifty / Nifty | Options trade? |
+|---|---|---|---|---|---|
+| Nifty Next 50 | 193 (2010-2026) | +7.5% (+1.2% to +13.1%) | GO | 0.73 / 0.75 (at most 0.85: pass) | **No**: 2 of the 14 strikes nearest the index traded on 27 Nov; no quote near the money |
+| Nifty Fin Service | 194 (2010-2026) | +7.1% (+0.9% to +12.8%) | GO | **0.94** / 0.83 (fail) | Legs too thin as well |
+
+Both pass the return test, and the rule needs more. FinNifty is nearly the same bet as Bank Nifty, which the fund
+holds. Nifty Next 50 is different enough, but its options barely trade, so a spread on it could not be
+bought or sold at a fair price. The rule fixed beforehand keeps the sleeve at two indices. The options can be checked
+again in the future: the return test stands, and liquidity is the part that can change. (A first version of the
+script matched the held spreads by exact day and found no overlap; the correlations above price the Nifty and
+Bank Nifty spreads on each candidate's own decision days. The verdicts did not change.)
+
 ## Graceful exits from losing positions (pre-registered 2026-11-29, before any price was read)
 
 **Why.** The owner asked that "there will be cases in the future where the positions we take might go
