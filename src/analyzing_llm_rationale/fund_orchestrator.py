@@ -51,7 +51,15 @@ MIN_EDGE = 0.05
 #: analyst's trust from its proven edge: half this on trial, up to 2.5x this when proven.
 DEFAULT_TRUST = 0.25
 #: Binary prices outside this band leave too little to win or too much to lose on a model error.
-PRICE_BAND = (0.03, 0.97)
+#: 2026-11-30: never a side under 5 cents. On 3,000 settled Polymarket markets, YES at 2-5 cents plus a cent of
+#: cost lost 58% of the money (95% -82% to -29%); the earlier floor of 3 cents let the fund buy them.
+PRICE_BAND = (0.05, 0.97)
+#: A prediction-market analyst must earn its keep (owner, 2026-11-30: "as long as the trades we make are
+#: genuinely making us money"): when its closed and open profit together fall to this loss, as a share of the
+#: fund, it opens nothing new until it is back above the smaller loss. Held bets run on under their own rules.
+KEEP_PAUSE = 0.005
+KEEP_RESUME = 0.002
+KEEP_ANALYSTS = ("blend_model",)
 #: A forecast older than this no longer backs a trade.
 MAX_FORECAST_AGE_H = 48.0
 #: Kalshi charges a fee on event contracts; this conservative per-dollar cost is taken off the edge.
@@ -411,6 +419,30 @@ def graceful_exits(snapshot: Mapping[str, Any], watch: Mapping[str, Mapping[str,
 def _share_text(share: float) -> str:
     """3% as "3%", 4.1% as "4.1%"."""
     return f"{share * 100:g}%"
+
+
+def earn_your_keep(signals: Sequence[Signal], realized: Mapping[str, float], unrealized: Mapping[str, float], nav: float,
+                   paused: Mapping[str, Any], now: datetime) -> tuple[list[Signal], list[dict], dict[str, dict]]:
+    """Signals after the loss rule, the ones held back with why, and the new paused list.
+
+    ``paused`` is the last board's ``earn_keep``: analyst -> when it was paused. Only the analysts in
+    KEEP_ANALYSTS are judged, on their own closed and open profit; the proven strategies have their scorecard."""
+    out: dict[str, dict] = {}
+    for analyst in KEEP_ANALYSTS:
+        total = float(realized.get(analyst) or 0.0) + float(unrealized.get(analyst) or 0.0)
+        was = analyst in paused
+        if nav > 0 and (total <= -KEEP_PAUSE * nav or (was and total < -KEEP_RESUME * nav)):
+            out[analyst] = {"since": str((paused.get(analyst) or {}).get("since") or now.isoformat()), "total_usd": round(total, 2)}
+    kept, held = [], []
+    for s in signals:
+        p = out.get(s.analyst)
+        if p is None:
+            kept.append(s)
+            continue
+        held.append({"instrument": s.instrument["id"], "label": s.instrument.get("label"),
+                     "reason": f"{s.analyst} is {p['total_usd']:+,.0f} dollars in all, past its {KEEP_PAUSE:.1%} of the fund limit: "
+                               f"no new bets until it recovers (paused {p['since'][:10]})"})
+    return kept, held, out
 
 
 def pair_exit_reason(row: Mapping[str, Any], entry: Mapping[str, Any], *, rv_rule: Optional[Mapping[str, Any]],
