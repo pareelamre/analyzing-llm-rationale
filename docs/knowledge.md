@@ -66,7 +66,11 @@ Then:
 - **Agreement:** forecasts only get claims that at least two retrievers agree on, so a question
   that merely shares a word with a report gets nothing.
 - **On topic:** an agreed claim must also share the question's subject: a topical entity (a
-  commodity, technology, policy or event, not a country or region) or a topic word. Years, bare
+  commodity, technology, policy or event, not a country or region) or two topic words (one is
+  enough when it is the whole name of one of the claim's entities). Generic words ("world", "index",
+  "down") are not topic words, and "lead", "nuclear" and "US gas" name a commodity or technology
+  only beside a word of its context (2026-11-29: World Cup questions were getting IMF growth
+  figures, and "US gas prices" natural gas forecasts). Years, bare
   numbers and question words ("reach", "by December 31") never count as a lexical match, since the
   horizon list already covers years. Before this, "Will Bitcoin reach $130,000 by December 31,
   2026?" got four World Bank metal forecasts.
