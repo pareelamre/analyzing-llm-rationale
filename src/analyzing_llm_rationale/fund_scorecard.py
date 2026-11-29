@@ -79,6 +79,8 @@ TESTED = (
      "verdict": "NO-GO", "result": "14 loose ladders in 5,816 hours; the model at the open lost 58.9% per dollar"},
     {"idea": "Volatility-premium timing of put spreads", "market": "Index options", "date": "2026-11-30",
      "verdict": "NO-GO", "result": "+2.6, +1.8 and +0.9 points a trade (bar was 2 points on each); total earned a bit lower"},
+    {"idea": "Sizing put spreads by VIX", "market": "Index options", "date": "2026-11-30", "verdict": "NO-GO",
+     "result": "+0.3, +0.7 and +0.9 points per rupee at risk (bar was 1 point on each); pooled range -0.1 to +1.3"},
     {"idea": "Trend following, indices and commodities", "market": "Indices and commodities", "date": "2026-11-15",
      "verdict": "NO-GO", "result": "+0.3% a year (range -1.9% to +2.7%), Sharpe 0.06"},
 )

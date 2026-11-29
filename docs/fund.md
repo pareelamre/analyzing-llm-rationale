@@ -1864,6 +1864,18 @@ selling the same size every time, so it measures whether money goes where it pay
 95% interval of the difference (4,000 bootstrap draws over trades) is entirely above zero. Otherwise NO-GO: the sleeve
 keeps its size.
 
+### Result (2026-11-30): NO-GO
+
+| | Trades | Mean, VIX above its median | Mean, below | Weighted minus same size (95%) |
+|---|---|---|---|---|
+| Nasdaq-100 | 283 | +11.7% | +9.3% | +0.3 points (-0.9 to +1.5) |
+| Nifty | 194 | +9.9% | +4.6% | +0.7 points (-0.6 to +2.0) |
+| Bank Nifty | 195 | +10.8% | +3.4% | +0.9 points (-0.3 to +2.2) |
+
+Pooled +0.6 points (-0.1 to +1.3): not entirely above zero, and no index reaches the 1 point the rule asked for. The
+trades in high-volatility months did better in all three, but a 25% lean either way is too small to turn that into
+money, and a bigger lean would be a setting chosen after seeing this. The sleeve keeps its size.
+
 ## Graceful exits from losing positions (pre-registered 2026-11-29, before any price was read)
 
 **Why.** The owner asked that "there will be cases in the future where the positions we take might go
