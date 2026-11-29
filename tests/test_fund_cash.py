@@ -14,9 +14,10 @@ from analyzing_llm_rationale import fund_ledger as ledger  # noqa: E402
 
 FUND = "f"
 NOW = datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc)
+TODAY = NOW.date()
 
 
-def rate(pct, day=NOW.date()):
+def rate(pct, day=TODAY):
     return lambda: (day, pct)
 
 
