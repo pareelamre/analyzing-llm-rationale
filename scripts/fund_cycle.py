@@ -50,6 +50,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from analyzing_llm_rationale import fund_cash as fcash  # noqa: E402
 from analyzing_llm_rationale import fund_hours as fh  # noqa: E402
 from analyzing_llm_rationale import fund_knowledge as fk  # noqa: E402
 from analyzing_llm_rationale import fund_ledger as ledger  # noqa: E402
@@ -607,6 +608,8 @@ def run(now: Optional[datetime] = None) -> dict:
                     for p in ledger.positions(conn, FUND_ID) if p["kind"] == "option"}
     settled = settle_expired(conn, option_specs, now, stamp, rates)
     settled_events = settle_events(conn, now, stamp)
+    # Idle cash earns the three-month T-bill rate (fund_cash; paper), kept apart from trading results.
+    cash_yield = fcash.accrue(conn, FUND_ID, now)
     conn.commit()
     # The scorecard sizes every analyst by its proven edge, counting positions closed just now.
     card = fsc.scorecard(conn, FUND_ID, ROOT)
@@ -738,6 +741,7 @@ def run(now: Optional[datetime] = None) -> dict:
     payload["risk"] = fund_risk.review(snapshot, previous=_load_json(PAYLOAD_PATH))
     payload["owner_actions"] = _load_json(OWNER_ACTIONS_PATH).get("trims") or []
     payload["corrections"] = ledger.corrections(conn, FUND_ID)
+    payload["cash_yield"] = cash_yield
     PAYLOAD_PATH.write_text(json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
     conn.close()
     return payload
