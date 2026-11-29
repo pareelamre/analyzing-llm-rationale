@@ -1,0 +1,39 @@
+# Is any model training worth doing for the fund? (gates, pre-registered 2026-11-30)
+
+Owner, 2026-11-30: "Plan only training things that will actually make a difference, and don't just train
+the model for the sake of training it." Training on 5M tokens of papers changed nothing (NO PASS, #835), and
+the fund's event bets are scored against a market price that is hard to beat. So nothing is trained until two
+checks say it could matter. This page was committed before any result of either check existed.
+
+**Data.** Settled Polymarket Yes/No markets from its public API, closed 2026-06-01 to 2026-11-25, volume at least $50,000,
+life at least 21 days, and at least 3 days old 14 days before close; up to 3,000 (seed 20261130), each with the YES
+price nearest 14 days before close (kept if 2-98 cents). Closes are after Qwen3.5-9B's release (2026-03-02).
+Split by close date: first 60% to fit, last 40% to test. Intervals: 95% bootstrap over events (a market's
+event, not the market, is the unit). No model is involved in gate 1.
+
+## Gate 1: is the price itself biased? (free, no GPU)
+
+For nine price buckets, buy YES or NO at price + 1 cent. A bucket and side is "a lead" only if, on the fit
+months, at least 30 events and the interval of the mean return is entirely above zero; it is "confirmed" if,
+on the test months, the mean return is positive and the interval's lower end is above -2%.
+**Decision:** a confirmed lead goes to its own fund test (with fees and real spreads); this is the only
+"training" that could pay (a price calibration on 3,000 markets). No lead means the price is fair enough at this
+horizon and no calibration model is worth building.
+
+## Gate 2: does our model add anything to the price? (about 3-4 Colab units; cap 6)
+
+Only if the owner says go. Qwen3.5-9B, untrained, states a probability for up to 2,500 of the same markets
+("as of" date 14 days before close, question only, no price shown). On the fit months fit a logistic blend
+of log-odds(price) and log-odds(model); on the test months compare the blend's Brier with the price alone.
+**Pass:** the blend's Brier is lower by at least 0.001 and the interval is entirely below zero.
+**Decision:** NO PASS ends LLM training for event bets: a model that knows nothing the price does not cannot
+be improved by training on text. PASS leads to gate 3.
+
+## Gate 3: train on outcomes, not papers (only after gate 2 passes; cap 25 units)
+
+A LoRA trained on the fit-month questions to predict the outcome, the test months held out, compared with gate 2's
+blend by the same rule. Papers are not used: they taught nothing that changed a forecast.
+
+## Not planned
+
+More paper training; a bigger model for its own sake; training on licensed reports, Metaculus or Kalshi data.
