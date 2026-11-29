@@ -163,5 +163,84 @@ class CollectTests(unittest.TestCase):
             self.assertEqual(len(papers.all_cards(root)), 3)
 
 
+class _Catalogue:
+    """A stand-in for OpenAlex: one work per month going back, paged by cursor."""
+
+    def __init__(self, months, fail=(), page=200):
+        self.months, self.fail, self.page, self.calls = months, set(fail), page, []
+
+    def fetch(self, url):
+        from urllib.parse import parse_qs, urlsplit
+        q = parse_qs(urlsplit(url).query)
+        flt = q["filter"][0]
+        self.calls.append(flt)
+        name = "journals" if "source.id" in flt else "search"
+        lo = flt.split("from_publication_date:")[1].split(",")[0]
+        hi = flt.split("to_publication_date:")[1].split(",")[0]
+        if name in self.fail:
+            return watch.Response(503, b"", "", url)
+        ids = [m for m in self.months if lo <= m <= hi]
+        start = int(q.get("cursor", ["*"])[0]) if q.get("cursor", ["*"])[0].isdigit() else 0
+        works = [_work(id=f"https://openalex.org/W{name}{m}", doi=f"https://doi.org/10.1/{name}.{m}",
+                       display_name=f"Prediction market forecasts {name} {m}", publication_date=m,
+                       abstract_inverted_index={"prediction": [0], "markets": [1]})
+                 for m in ids[start:start + self.page]]
+        more = str(start + self.page) if start + self.page < len(ids) else None
+        body = json.dumps({"meta": {"count": len(ids), "next_cursor": more}, "results": works}).encode()
+        return watch.Response(200, body, "application/json", url)
+
+
+class BackfillTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.months = [f"{y}-{m:02d}-15" for y in range(2020, 2027) for m in range(1, 13) if (y, m) < (2026, 10)]
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_it_walks_back_to_the_floor_and_remembers_where_it_is(self):
+        out = papers.backfill(self.root, _Catalogue(self.months), TODAY, credits=10**7, key="k", floor=date(2020, 1, 1))
+        cards = papers.all_cards(self.root)
+        self.assertEqual(len(cards), out["found"])
+        self.assertEqual(len({c["id"] for c in cards}), len(cards))
+        self.assertTrue(all(c["backfill"] for c in cards))
+        self.assertTrue(all(s.get("done") for s in out["state"].values()))
+        again = papers.backfill(self.root, _Catalogue(self.months), TODAY, credits=10**7, key="k", floor=date(2020, 1, 1))
+        self.assertEqual(again["found"], 0)
+
+    def test_the_budget_stops_it_and_the_next_run_continues(self):
+        first = papers.backfill(self.root, _Catalogue(self.months), TODAY, credits=50, floor=date(2020, 1, 1))
+        self.assertFalse(all(s.get("done") for s in first["state"].values()))
+        got = {c["id"] for c in papers.all_cards(self.root)}
+        for _ in range(40):
+            papers.backfill(self.root, _Catalogue(self.months), TODAY, credits=400, floor=date(2020, 1, 1))
+        done = papers.backfill(self.root, _Catalogue(self.months), TODAY, credits=400, floor=date(2020, 1, 1))
+        self.assertTrue(all(s.get("done") for s in done["state"].values()))
+        ids = {c["id"] for c in papers.all_cards(self.root)}
+        self.assertEqual(len(ids), len(papers.all_cards(self.root)))
+        self.assertTrue(got <= ids)
+
+    def test_a_failed_request_keeps_the_place(self):
+        out = papers.backfill(self.root, _Catalogue(self.months, fail={"search"}), TODAY, credits=10**6,
+                              floor=date(2020, 1, 1))
+        self.assertIn("why", out["queries"]["prediction-markets"])
+        self.assertEqual(out["state"]["prediction-markets"]["before"], "2026-10-31")
+        self.assertTrue(out["state"]["journals"].get("done"))
+
+    def test_a_full_window_is_cut_in_half(self):
+        crowd = _Catalogue([f"2026-10-{d:02d}" for d in range(1, 31)] * 100, page=200)
+        out = papers.backfill(self.root, crowd, TODAY, credits=300, floor=date(2026, 10, 1))
+        self.assertLess(out["state"]["journals"]["days"], 31)
+
+    def test_old_papers_take_at_most_half_the_weekly_reads(self):
+        card = lambda i, back: dict(papers.make_card(  # noqa: E731
+            id=f"doi:{i}", title=f"Prediction markets study {i}", abstract="", authors=[f"A{i}"], pdf_url="https://x/p.pdf",
+            venue="International Journal of Forecasting", found="2026-11-29"), **({"backfill": True} if back else {}))
+        picks = papers.pick_to_read([card(i, i < 6) for i in range(12)], [], TODAY, per_week=6, min_score=0)
+        self.assertEqual(len(picks), 6)
+        self.assertEqual(sum(bool(c.get("backfill")) for c in picks), papers.BACKFILL_READS)
+
+
 if __name__ == "__main__":
     unittest.main()

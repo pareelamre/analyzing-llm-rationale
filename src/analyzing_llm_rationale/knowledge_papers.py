@@ -18,6 +18,12 @@ authors, abstract, venue, date, links, licence, the forecasting topics it touche
 relevance score for Foresea (``score``: its main topic's weight from ``TOPICS``, half the next
 one's, and a point each for an open PDF, a reviewed venue and a forecasting journal). An arXiv paper OpenAlex also indexes keeps its arXiv card.
 
+Every run also walks the back catalogue (``backfill``, no time limit, newest first): open-access
+papers on ``BACKFILL_QUERIES`` (title and abstract only) and the listed journals, a window at a time
+back to ``BACKFILL_FLOOR``, a ``BACKFILL_CREDITS`` budget of OpenAlex credits per run. Its cards go to
+``papers/backfill/*.jsonl.gz`` (one file per run) with ``backfill: true``; ``papers/backfill.json``
+remembers how far back each query is.
+
 Weekly (Mondays, ``weekly``): the best few unread cards with an open PDF (``PER_WEEK``, score at
 least ``MIN_READ_SCORE``, a main topic core to Foresea) go to ``inbox.jsonl`` as reports, so the Mac's night reader reads them
 and the morning review decides every claim, the same gates as any report; and
@@ -26,7 +32,9 @@ improve, the input for Foresea's next tests.
 """
 from __future__ import annotations
 
+import gzip
 import json
+import os
 import re
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -65,6 +73,34 @@ SEARCHES = ('"prediction market" OR "prediction markets" OR "betting markets" OR
 LOOKBACK_DAYS = 30
 OPENALEX_PAGES = 5
 PER_WEEK = 6
+#: At most this many of the weekly reads come from the back catalogue, so new papers lead.
+BACKFILL_READS = 3
+#: The back catalogue: OpenAlex title-and-abstract searches, open access, articles and preprints.
+BACKFILL_QUERIES: dict[str, str] = {
+    "prediction-markets": '"prediction market" OR "prediction markets" OR "betting markets" OR "event contracts" OR '
+                          'superforecasting OR "forecast aggregation" OR "wisdom of crowds" OR "forecasting tournament"',
+    "forecasting-methods": '"probabilistic forecasting" OR "forecast combination" OR "forecast calibration" OR '
+                           '"scoring rules" OR "forecast evaluation" OR nowcasting OR "judgmental forecasting"',
+    "pairs": '"pairs trading" OR "statistical arbitrage" OR "relative value" OR (cointegration AND trading)',
+    "options-volatility": '"variance risk premium" OR "volatility risk premium" OR "implied volatility" OR '
+                          '"option pricing" OR "volatility forecasting"',
+    "commodity-futures": '"commodity futures" OR "futures risk premium" OR ("commodity price" AND (forecasting OR '
+                         'trading OR premium))',
+    "trading": '"momentum strategy" OR "trend following" OR "time series momentum" OR "portfolio optimization" OR '
+               '"asset pricing anomalies" OR "quantitative trading"',
+    "llm-forecasting": '("large language model" OR "large language models") AND (forecasting OR "prediction '
+                       'markets" OR "financial markets")',
+}
+#: OpenAlex's price per request in credits (1,000 credits = its free daily $0.10 without a key, per
+#: IP address; a search costs 10, a plain list 1). Paging past the first page needs a free key
+#: (``OPENALEX_API_KEY``), so without one every window must fit on a page of 200.
+SEARCH_CREDITS, LIST_CREDITS = 10, 1
+BACKFILL_CREDITS = 600
+BACKFILL_CREDITS_WITH_KEY = 8000
+BACKFILL_FLOOR = date(1950, 1, 1)
+PAGE_SIZE = 200
+#: With a key a window may hold this many works (read page by page); more is cut in half.
+BACKFILL_WINDOW_MAX = 1600
 MIN_READ_SCORE = 7
 #: Only papers whose main topic is core to Foresea are read in full: prediction markets, LLM
 #: forecasting, calibration and scoring, the fund's pairs, commodities and options.
@@ -259,11 +295,16 @@ def openalex_card(work: Mapping[str, Any], found: str) -> Optional[dict[str, Any
         pdf_url=oa.get("pdf_url"), licence=oa.get("license"), kind=work.get("type"), found=found)
 
 
+def _key_param() -> str:
+    key = os.environ.get("OPENALEX_API_KEY", "")
+    return f"&api_key={urllib.parse.quote(key)}" if key else ""
+
+
 def _openalex_pages(crawler: watch.Crawler, url: str, today: date) -> tuple[list[dict], Optional[str]]:
     """Every page of one OpenAlex query (cursor paging, at most OPENALEX_PAGES pages)."""
     cards, cursor = [], "*"
     for _ in range(OPENALEX_PAGES):
-        resp = crawler.fetch(f"{url}&cursor={urllib.parse.quote(cursor)}")
+        resp = crawler.fetch(f"{url}&cursor={urllib.parse.quote(cursor)}{_key_param()}")
         if resp.error or resp.status != 200:
             return cards, (resp.error or f"HTTP {resp.status}") if not cards else None
         data = json.loads(resp.text())
@@ -298,7 +339,11 @@ def _jsonl(path: Path) -> list[dict]:
 
 
 def all_cards(root: Path) -> list[dict]:
-    return [c for p in sorted((root / "papers" / "cards").glob("*.jsonl")) for c in _jsonl(p)]
+    cards = [c for p in sorted((root / "papers" / "cards").glob("*.jsonl")) for c in _jsonl(p)]
+    for p in sorted((root / "papers" / "backfill").glob("*.jsonl.gz")):
+        with gzip.open(p, "rt", encoding="utf-8") as fh:
+            cards += [json.loads(line) for line in fh if line.strip()]
+    return cards
 
 
 def collect(root: Path, crawler: watch.Crawler, today: date) -> dict[str, Any]:
@@ -334,6 +379,113 @@ def collect(root: Path, crawler: watch.Crawler, today: date) -> dict[str, Any]:
     return {"found": found, "feeds": report}
 
 
+def _worth_keeping(card: Mapping[str, Any], query: str) -> bool:
+    """A back-catalogue card: a search hit must be about its topic (weight 3 or more), a journal
+    paper about forecasting or a topic Foresea uses; new papers keep the looser daily rules."""
+    if query == "journals":
+        return main_weight(card) >= 3 or bool(FORECASTING.search(f"{card.get('title')}. {card.get('abstract')}"))
+    return main_weight(card) >= 3
+
+
+def _backfill_url(query: str, start: date, end: date, cursor: Optional[str], key: str = "") -> str:
+    window = f"from_publication_date:{start.isoformat()},to_publication_date:{end.isoformat()}"
+    if query == "journals":
+        flt = f"primary_location.source.id:{'|'.join(JOURNALS.values())},{window}"
+    else:
+        flt = f"title_and_abstract.search:{BACKFILL_QUERIES[query]},open_access.is_oa:true,type:article|preprint|review,{window}"
+    params = {"per-page": str(PAGE_SIZE), "select": OPENALEX_FIELDS, "sort": "publication_date:desc", "filter": flt}
+    if cursor:
+        params["cursor"] = cursor
+    if key:
+        params["api_key"] = key
+    return OPENALEX + "?" + urllib.parse.urlencode(params)
+
+
+def _read_window(crawler: watch.Crawler, name: str, start: date, end: date, today: date, key: str,
+                 budget: int) -> tuple[Optional[list[dict]], int, int, Optional[str]]:
+    """One window of the back catalogue: (cards, works, credits spent, why it failed). ``cards`` is
+    None when the window holds too many works (cut it) or the budget ran out (read it again)."""
+    cost = LIST_CREDITS if name == "journals" else SEARCH_CREDITS
+    limit = BACKFILL_WINDOW_MAX if key else PAGE_SIZE
+    cards, spent, works, cursor = [], 0, 0, ("*" if key else None)
+    while True:
+        if spent + cost > budget:
+            return None, works, spent, None
+        spent += cost
+        resp = crawler.fetch(_backfill_url(name, start, end, cursor, key))
+        if resp.error or resp.status != 200:
+            return None, works, spent, resp.error or f"HTTP {resp.status}"
+        data = json.loads(resp.text())
+        meta, results = data.get("meta") or {}, data.get("results") or []
+        works = int(meta.get("count") or 0)
+        if works > limit and start < end:
+            return None, works, spent, None
+        cards += [c for w in results if (c := openalex_card(w, today.isoformat()))]
+        cursor = meta.get("next_cursor") if key else None
+        if not cursor or not results:
+            return cards, works, spent, None
+
+
+def backfill(root: Path, crawler: watch.Crawler, today: date, *, credits: Optional[int] = None,
+             floor: date = BACKFILL_FLOOR, key: Optional[str] = None) -> dict[str, Any]:
+    """Walk the back catalogue one window at a time until this run's credit budget is spent.
+
+    Queries take turns; each keeps its own ``before`` date (the newest day not yet read) and window
+    length in ``papers/backfill.json``. A failed request stops that query for the run and leaves its
+    place unchanged, so nothing is skipped."""
+    key = os.environ.get("OPENALEX_API_KEY", "") if key is None else key
+    credits = credits if credits is not None else (BACKFILL_CREDITS_WITH_KEY if key else BACKFILL_CREDITS)
+    folder = root / "papers"
+    state_path = folder / "backfill.json"
+    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
+    names = ["journals", *BACKFILL_QUERIES]
+    for name in names:
+        state.setdefault(name, {"before": (today - timedelta(days=LOOKBACK_DAYS)).isoformat(), "days": 31})
+    seen = {c["id"] for c in all_cards(root)}
+    found: list[dict] = []
+    report: dict[str, dict[str, Any]] = {n: {"papers": 0, "new": 0} for n in names}
+    active = [n for n in names if not state[n].get("done")]
+    limit = BACKFILL_WINDOW_MAX if key else PAGE_SIZE
+    while active and credits > 0:
+        before_credits = credits
+        for name in list(active):
+            st = state[name]
+            end = date.fromisoformat(st["before"]) - timedelta(days=1)
+            start = max(floor, end - timedelta(days=int(st["days"]) - 1))
+            cards, works, spent, why = _read_window(crawler, name, start, end, today, key, credits)
+            credits -= spent
+            if why:
+                report[name]["why"] = why
+                active.remove(name)
+                continue
+            if cards is None:
+                if works > limit and st["days"] > 1:
+                    st["days"] = max(1, int(st["days"]) // 2)  # too many for one window: try a smaller one
+                continue  # otherwise out of budget: the window is read again next time
+            new = [dict(c, backfill=True) for c in cards if c["id"] not in seen and _worth_keeping(c, name)]
+            seen.update(c["id"] for c in new)
+            found += new
+            report[name]["papers"] += len(cards)
+            report[name]["new"] += len(new)
+            st["before"] = start.isoformat()
+            if start <= floor:
+                st["done"] = True
+                active.remove(name)
+            elif works < limit // 3:
+                st["days"] = min(3650, int(st["days"]) * 2)
+        if credits == before_credits:
+            break  # nothing affordable is left
+    if found:
+        (folder / "backfill").mkdir(parents=True, exist_ok=True)
+        n = len(list((folder / "backfill").glob("*.jsonl.gz")))
+        with gzip.open(folder / "backfill" / f"{today.isoformat()}-{n:03d}.jsonl.gz", "wt", encoding="utf-8") as fh:
+            for card in found:
+                fh.write(json.dumps(card, ensure_ascii=False, sort_keys=True) + "\n")
+    folder.mkdir(parents=True, exist_ok=True)
+    state_path.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return {"found": len(found), "queries": report, "state": state, "credits_left": credits}
+
+
 def queued_ids(root: Path) -> set[str]:
     return {str(r.get("edition")) for r in _jsonl(root / "inbox.jsonl") if r.get("source") == "papers"}
 
@@ -347,11 +499,15 @@ def pick_to_read(cards: Sequence[Mapping[str, Any]], queued: Iterable[str], toda
                    and c["id"] not in queued and int(c.get("score") or 0) >= min_score
                    and main_weight(c) >= MIN_READ_TOPIC and about_forecasting(c)),
                   key=lambda c: (-int(c["score"]), c["id"]))
-    out, authors = [], set()
+    out, authors, old = [], set(), 0
     for c in pool:
         lead = (c.get("authors") or [""])[0]
         if lead and lead in authors:
             continue
+        if c.get("backfill"):
+            if old >= BACKFILL_READS:
+                continue
+            old += 1
         authors.add(lead)
         out.append(c)
         if len(out) == per_week:
@@ -372,7 +528,7 @@ def digest(cards: Sequence[Mapping[str, Any]], read: Sequence[Mapping[str, Any]]
            top: int = 15) -> str:
     """The week's best papers by the part of Foresea they could improve (Markdown)."""
     since = (today - timedelta(days=7)).isoformat()
-    week = [c for c in cards if c.get("found", "") >= since]
+    week = [c for c in cards if c.get("found", "") >= since and not c.get("backfill")]
     lines = [f"# Papers: week to {today.isoformat()}", "",
              f"{len(week)} new papers ({sum(c.get('source') == 'arxiv' for c in week)} arXiv, "
              f"{sum(c.get('source') == 'openalex' for c in week)} journals and other indexes via OpenAlex).", ""]

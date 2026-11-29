@@ -7,6 +7,7 @@ week's best papers by the part of Foresea they could improve. See
 src/analyzing_llm_rationale/knowledge_papers.py.
 
     python scripts/knowledge_papers.py [--kb DIR] [--weekly | --no-weekly] [--per-week 6]
+                                       [--backfill-credits N]    (0 skips the back catalogue)
 
 In GitHub Actions a feed that fails becomes a run warning and the table goes to the job summary.
 """
@@ -31,6 +32,8 @@ def main(argv=None) -> int:
     group.add_argument("--weekly", action="store_true", help="queue papers and write the digest today")
     group.add_argument("--no-weekly", action="store_true", help="never the weekly step")
     parser.add_argument("--per-week", type=int, default=papers.PER_WEEK)
+    parser.add_argument("--backfill-credits", type=int, default=None,
+                        help="OpenAlex credits for the back catalogue this run (0 skips it)")
     args = parser.parse_args(argv)
     root = Path(args.kb).expanduser()
     today = datetime.now(timezone.utc).date()
@@ -42,6 +45,15 @@ def main(argv=None) -> int:
     print(table)
     print(f"{len(result['found'])} new papers")
     out = {"found": len(result["found"])}
+    back = None
+    if args.backfill_credits != 0:
+        back = papers.backfill(root, watch.Crawler(), today, credits=args.backfill_credits)
+        print(f"back catalogue: {back['found']} papers; " + ", ".join(
+            f"{n} to {back['state'][n]['before']}{' (done)' if back['state'][n].get('done') else ''}"
+            for n in back["queries"]))
+        for name, r in back["queries"].items():
+            if r.get("why"):
+                print(f"::warning title=Back catalogue {name}::{r['why']}")
     if args.weekly or (not args.no_weekly and today.weekday() == 0):
         out.update(papers.weekly(root, today, per_week=args.per_week))
         print("queued for reading:", ", ".join(out["queued"]) or "none")
