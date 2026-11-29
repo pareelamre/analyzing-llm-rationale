@@ -79,6 +79,10 @@ TESTED = (
      "verdict": "NO-GO", "result": "14 loose ladders in 5,816 hours; the model at the open lost 58.9% per dollar"},
     {"idea": "Trend following, indices and commodities", "market": "Indices and commodities", "date": "2026-11-15",
      "verdict": "NO-GO", "result": "+0.3% a year (range -1.9% to +2.7%), Sharpe 0.06"},
+    {"idea": "Put spreads on Nifty Next 50", "market": "Index options", "date": "2026-11-29", "verdict": "Not traded",
+     "result": "+7.5% per rupee at risk (97.5% range +1.2% to +13.1%), but its options barely trade"},
+    {"idea": "Put spreads on Nifty Fin Service", "market": "Index options", "date": "2026-11-29", "verdict": "Not traded",
+     "result": "+7.1% per rupee at risk (97.5% range +0.9% to +12.8%), but it moves with Bank Nifty (0.94)"},
 )
 
 
