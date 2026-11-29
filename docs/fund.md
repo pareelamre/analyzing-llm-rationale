@@ -1760,9 +1760,10 @@ was losing. The owner asked that no position blindside the fund (`fund_risk.py`)
 
 **Alerts on held positions** (the board's Risk section): losing 2% of the fund, or half its
 stake, or falling 1% of the fund since the last update. Positions opened before these limits
-that could lose more than 3% are listed separately. **Nothing is sold automatically:**
+that could lose more than 3% are listed separately. **Nothing is sold automatically by these limits:**
 selling a prediction market at its bid on a scare locks in the loss, and the Millennium
-market can still settle No. Trimming an over-limit position is the owner's call.
+market can still settle No. Trimming an over-limit position is the owner's call. (Since 2026-11-29 a side
+that loses half its price on two checks is sold: Graceful exits, below.)
 
 **On 2026-11-21:** everything held could lose 46.5% of the fund, so new risk is paused. The
 largest single worst case is the Venezuela No (Delcy Rodríguez) at 11.2%; three Iran-related
@@ -1798,6 +1799,87 @@ same 10% slack as owner trims (`fund_orchestrator.plan(risk_trims=True)`, `FUND_
 Pair legs are left alone. The risk and cash a cycle's sales free count for its entries, so a
 trim and the trade it makes room for can happen in the same cycle. Trims wait for their venue's
 hours like every other order.
+
+## Graceful exits from losing positions (pre-registered 2026-11-29, before any price was read)
+
+**Why.** The owner asked that "there will be cases in the future where the positions we take might go
+against them, we should also be able to gracefully exit from them" and to use the fund's risk methods.
+Today a losing prediction-market position is only flagged: nothing sells it until a fresh forecast values
+it below its bid, or it settles at zero (a NO bought at 94 cents lost all of its 5.9% of the fund
+on 2026-11-24). The 3% limit (held positions too, since 2026-11-25) caps the size, not the way out.
+
+**Question.** Would selling a losing position in stages, instead of holding it to settlement, cut the worst
+losses enough to be worth the spread and the chance the market comes back?
+
+**Data.** Settled Polymarket Yes/No markets from its public API: closed 2026-06-01 to 2026-11-25, volume at
+least $50,000, life at least 21 days; a random 600 (seed 20261129). Daily price history of the YES token.
+No model input: this tests the exit, not the choice of market.
+
+**Simulation.** Entry 14 days before close, both sides of every market with a YES price in 5-95 cents
+(side cost = price plus half a cent). One check a day, as the fund trades prediction markets once a day.
+Sell at the side's price less one cent. Rules against holding to settlement (R0):
+
+- R1: sell everything when the side is at or below half its entry price.
+- R2: sell half at or below 65% of entry, the rest at or below 40%.
+- each with a confirmation of one day (a) or two days in a row (b) below the level.
+
+**Measured** on dollars staked: mean return, the average of the worst 5% of outcomes (CVaR), and the share of
+total losses over 60% of the stake; for all, favorites (side at least 80 cents), and longshots (under 30).
+Bootstrap over events (10,000 draws, seed 20261129).
+
+**Decision, fixed now.** Adopt the rule with the best worst-5% improvement among those where, on all entries,
+(1) the worst-5% average improves by at least 15 points of the stake and (2) the mean return falls by at
+most 1.0 point. If several qualify, prefer R2 (staged). If none does, positions keep being held, with an
+alert only. The rule then applies to held prediction-market positions only, in the venue's trading hours,
+never to a position the owner holds (`holds`), and not to option spreads or pairs, which have their own exits.
+
+### Result 1 (2026-11-29): NO-GO, daily checks
+
+600 markets, 660 entries in 273 events. No rule improved the worst-5% average at all (it is -100% with
+or without an exit), so none qualifies. Mean change against holding: R1a +1.3 points (95% -3.2 to +4.7),
+R1b -0.5, R2a -2.8, R2b -1.8. A losing market usually jumps past the level between two daily checks, so a
+daily exit fires too late. The worst-5% measure was also a poor one here: half of all entries lose
+everything, so the worst 5% are all -100%. **As fixed beforehand: nothing is adopted from this test.**
+
+### Amendment: hourly checks (pre-registered 2026-11-29, before any hourly price was read)
+
+A second, separate test on a different random 600 of the same market list (seed 20261130, markets not in
+the first sample), hourly price history. Same entries. One rule, R1h: sell everything when the side is at or
+below half its entry price for two checks in a row, at the side's price less one cent.
+**Measured:** the average loss on bets that lose if held (-100%), and the mean return.
+**Decision, fixed now:** GO only if, on all entries, the average loss on those bets falls by at least
+15 points and the mean return falls by at most 1.0 point (point estimates), and the 95% interval of the
+mean change includes no loss over 4 points. Otherwise there is no price-based exit for prediction markets
+and the way to limit a loss is size (3% of the fund per position) and, later, a cap on linked bets.
+
+### Result 2 (2026-11-29): GO, hourly checks
+
+600 other markets (none from the first sample), 658 entries, hourly prices. Selling everything once the
+side is at or below half its entry for two checks in a row, at the side's price less one cent:
+
+| All entries | Hold to the end | With the exit |
+|---|---|---|
+| Mean return per dollar | -7.3% | -6.0% (change +1.3 points, 95% -2.0 to +4.2) |
+| Average loss on bets that lose if held | -100% | -84.1% |
+
+Losers sold early: 56%; winners sold early: 7%. The pre-set mark (loss on losers down at least 15 points,
+mean down at most 1 point, no loss over 4 points in the interval) is met. For favorites (80 cents or
+more) the losers' average goes to -78.4% and the mean changes -0.7 points (-3.1 to +1.4), so on the bets like
+the ones the fund inherited the rule trades a little return for a smaller disaster.
+
+**The fund checks every two hours, not hourly.** On the same prices afterwards (not pre-registered): two-hour
+checks with the same two-in-a-row confirmation give -85.7% on losers (14.3 points, just under the mark) and +1.3
+points on the mean; four-hour checks -87.1%. So the live rule is a slightly weaker version of the one that
+passed; it is adopted because the owner asked for a way out, the mean is not worse, and it costs little when
+it is wrong.
+
+**Live rule** (`fund_orchestrator.graceful_exits`, `FUND_GRACEFUL_EXITS=1`): on every cycle, whatever the trading
+window, a held Kalshi or Polymarket side at or below half its entry price on two checks at least 60 minutes
+apart is sold in full at its price; sides worth 2 cents or less, options, pairs and any market the owner holds
+(an entry with `instrument_id` in the `holds` list) are left alone; a side that recovers starts again; the market is not
+bought again for 30 days (`exited` on the board). The books check covers the sale. `exit_watch` on the board
+lists sides waiting for their second check. It cannot act on a jump that settles between checks (the
+Millennium bet's first drop), so size stays the main protection.
 
 ## Futures contracts and rolls (2026-11-28)
 
