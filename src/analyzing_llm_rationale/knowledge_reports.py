@@ -560,8 +560,8 @@ def retry(root: Path, jid: str) -> dict:
 # Review and publish
 # --------------------------------------------------------------------------------------------
 
-def review_sheet(root: Path, jid: str, *, passage_chars: int = 700) -> str:
-    """Every candidate beside the passage it came from, for the reviewer (stays local: it quotes the report)."""
+def review_sheet(root: Path, jid: str) -> str:
+    """Every candidate beside the whole passage it came from, for the reviewer (stays local: it quotes the report)."""
     job = load_job(root, jid)
     where = folder(root, jid)
     chunks = {c["id"]: c for c in _read_jsonl(where / "chunks.jsonl")}
@@ -573,7 +573,7 @@ def review_sheet(root: Path, jid: str, *, passage_chars: int = 700) -> str:
     for c in _read_jsonl(where / "candidates.jsonl"):
         if c.get("chunk") != last_chunk:
             text = str((chunks.get(c.get("chunk")) or {}).get("text") or "")
-            lines += ["", f"## {c.get('chunk')} (page {c.get('page')})", "", "> " + text[:passage_chars], ""]
+            lines += ["", f"## {c.get('chunk')} (page {c.get('page')})", "", "> " + text, ""]
             last_chunk = c.get("chunk")
         nums = ", ".join(f"{k}={c[k]}" for k in ("metric", "value", "unit", "geo", "horizon", "scenario") if c.get(k))
         mark = {"keep": "[keep] ", "drop": "[drop] "}.get(c.get("review") or "", "")

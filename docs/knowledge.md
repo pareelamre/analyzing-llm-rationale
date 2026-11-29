@@ -165,13 +165,14 @@ Two jobs in the data repo keep the base growing toward what Foresea is asked:
   titles and abstract-less search hits are left out). Each new paper becomes a card in
   `papers/cards/<YYYY-MM>.jsonl` with its abstract, links, licence, forecasting topics and a
   relevance score for Foresea (main topic first, so an essay naming every topic does not win).
-  First run (2026-11-28, a Saturday with empty arXiv feeds): 290 cards. **Mondays**: the three best
+  First run (2026-11-28, a Saturday with empty arXiv feeds): 290 cards. **Mondays**: the six best
   unread papers with an open PDF whose main topic is core to Foresea (prediction markets, LLM
   forecasting, calibration, pairs, commodities, options) go to `inbox.jsonl` as reports, so the
   night reader reads them and the morning review decides every claim, the same gates as any
   report; `papers/digest/latest.md` (and `papers/digest/<year>-W<week>.md`) lists the week's best
-  papers by the part of Foresea they could improve. Three a week keeps the review within the
-  usage budget; the rest stay as searchable cards.
+  papers by the part of Foresea they could improve. Six a week (three until 2026-11-29, when the
+  night reader had been idle for five nights); the rest stay as searchable cards. GitHub starts
+  this job around 15:00 UTC, so the ideas step of the morning review runs on Tuesdays.
 - **Crawler rules:** honest user agent (`ForeseaKnowledgeWatch/1.0`), robots.txt obeyed (RFC 9309:
   an unavailable robots.txt means no rules, a 401/403 means the site refuses us), 1.5 s between
   requests to a host, at most five new editions per source per run. A site that blocks the

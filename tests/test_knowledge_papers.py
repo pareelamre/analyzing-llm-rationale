@@ -126,6 +126,15 @@ class WeeklyTests(unittest.TestCase):
         self.assertTrue((self.root / "papers" / "digest" / "2026-W49.md").exists())
         self.assertEqual(papers.weekly(self.root, TODAY)["queued"], ["arxiv:2"])  # the rest wait their turn
 
+    def test_a_language_model_paper_must_be_about_forecasting(self):
+        def pick(title):
+            card = papers.make_card(id="doi:9", title=title, abstract="", authors=["Z"], pdf_url="https://x/9.pdf",
+                                    venue="Journal of Forecasting", found="2026-11-29")
+            self.assertIn("llm-forecasting", card["topics"])
+            return papers.pick_to_read([card], [], TODAY, min_score=0)
+        self.assertEqual(pick("Fake review detection with large language models"), [])
+        self.assertEqual(len(pick("Forecasting elections with large language models")), 1)
+
     def test_the_reader_queues_a_paper_from_the_inbox(self):
         papers.weekly(self.root, TODAY)
         jobs = reports.from_inbox(self.root)

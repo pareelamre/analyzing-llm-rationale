@@ -268,6 +268,18 @@ class ReadTests(Base):
         self.assertIn("> 1.1. Demand", sheet)
         self.assertFalse((self.root / "sources" / JID).exists())
 
+    def test_the_review_sheet_shows_whole_passages(self):
+        self.read_all()
+        path = reports.folder(self.root, JID) / "chunks.jsonl"
+        chunks = reports._read_jsonl(path)
+        for chunk in chunks:
+            chunk["text"] = chunk["text"] + " filler" * 200 + " LAST-WORDS"
+        path.write_text("".join(json.dumps(c) + "\n" for c in chunks), encoding="utf-8")
+        sheet = reports.review_sheet(self.root, JID)
+        passages = [line for line in sheet.splitlines() if line.endswith("LAST-WORDS")]
+        self.assertTrue(passages)
+        self.assertEqual(len(passages), sum(line.startswith("## ") for line in sheet.splitlines()))
+
     def test_the_model_is_handed_back_whenever_the_site_needs_it(self):
         states = iter(["live request 30s ago", None, None, None, None])
         interrupted = []
