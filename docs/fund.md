@@ -1848,6 +1848,22 @@ least 2 points on each and only the Nasdaq-100 reached it. The skipped trades al
 (except Nifty's), so filtering would mostly give up trades: the sum earned is a bit lower, not higher. The sleeve keeps
 selling every time. (Nifty's -6.2% on 23 off-premium trades is too few to act on.)
 
+## Sizing put spreads by VIX (pre-registered 2026-11-30, before any result)
+
+**Why.** A paper on put-selling on index options stresses position sizing by volatility. The sleeve sells the same
+size every time; a volatility index above normal may mean richer premium, or only more risk.
+
+**Rule.** On each decision day of the published put-spread tests, the size is 1.25 times when the volatility index
+(India VIX; VXN for the Nasdaq-100) is above its median over the 252 sessions before that day, and 0.75 times
+otherwise. No other setting is tried. The comparison is the return per rupee at risk: the weighted average against
+selling the same size every time, so it measures whether money goes where it pays.
+
+**Data.** Nasdaq-100, Nifty and Bank Nifty trades, as in the timing test (`scripts/fund_put_vix_sizing_eval.py`).
+
+**Verdict.** GO only if the weighted return is at least 1 point per rupee higher on each of the three, and the pooled
+95% interval of the difference (4,000 bootstrap draws over trades) is entirely above zero. Otherwise NO-GO: the sleeve
+keeps its size.
+
 ## Graceful exits from losing positions (pre-registered 2026-11-29, before any price was read)
 
 **Why.** The owner asked that "there will be cases in the future where the positions we take might go
