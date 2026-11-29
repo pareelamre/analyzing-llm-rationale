@@ -35,6 +35,10 @@ OPTION_SIDES = ("BULL", "BEAR", "MOVE", "RANGE")
 DIRECTION = {"SHORT": -1.0, "BEAR": -1.0, "MOVE": 0.0, "RANGE": 0.0}
 
 
+def _finite(x: float) -> bool:
+    return x == x and abs(x) != float("inf")
+
+
 class LedgerError(ValueError):
     pass
 
@@ -139,6 +143,15 @@ def ensure_schema(conn: sqlite3.Connection) -> None:
             nav_usd REAL NOT NULL,
             cash_usd REAL NOT NULL,
             detail_json TEXT NOT NULL,
+            PRIMARY KEY (fund_id, ts)
+        );
+        CREATE TABLE IF NOT EXISTS fund_interest (
+            fund_id TEXT NOT NULL,
+            ts TEXT NOT NULL,
+            amount_usd REAL NOT NULL,
+            rate REAL NOT NULL,
+            days INTEGER NOT NULL,
+            base_usd REAL NOT NULL,
             PRIMARY KEY (fund_id, ts)
         );
         CREATE TABLE IF NOT EXISTS fund_corrections (
@@ -444,6 +457,33 @@ def corrections(conn: sqlite3.Connection, fund_id: str) -> list[dict[str, Any]]:
     """Every correction applied to the ledger, oldest first."""
     return [{**json.loads(r["detail_json"]), "applied": r["ts"]} for r in conn.execute(
         "SELECT ts, detail_json FROM fund_corrections WHERE fund_id = ? ORDER BY ts", (fund_id,))]
+
+
+def account_cash(conn: sqlite3.Connection, fund_id: str) -> float:
+    row = conn.execute("SELECT cash FROM fund_account WHERE fund_id = ?", (fund_id,)).fetchone()
+    return float(row["cash"]) if row else 0.0
+
+
+def credit_interest(conn: sqlite3.Connection, fund_id: str, amount: float, *, rate: float, days: int, base: float,
+                    now: str) -> None:
+    """Add interest on idle cash (fund_cash) to the account's cash, and record it on its own.
+
+    It is not a trade: it never touches realized profit, positions or any analyst's attribution."""
+    if amount < 0 or not _finite(amount):
+        raise LedgerError(f"interest must be zero or more (got {amount!r})")
+    conn.execute("INSERT INTO fund_interest (fund_id, ts, amount_usd, rate, days, base_usd) VALUES (?, ?, ?, ?, ?, ?)",
+                 (fund_id, now, amount, rate, days, base))
+    conn.execute("UPDATE fund_account SET cash = cash + ?, updated_at = ? WHERE fund_id = ?", (amount, now, fund_id))
+
+
+def last_interest(conn: sqlite3.Connection, fund_id: str) -> Optional[dict[str, Any]]:
+    row = conn.execute("SELECT * FROM fund_interest WHERE fund_id = ? ORDER BY ts DESC LIMIT 1", (fund_id,)).fetchone()
+    return dict(row) if row else None
+
+
+def interest_total(conn: sqlite3.Connection, fund_id: str) -> float:
+    row = conn.execute("SELECT COALESCE(SUM(amount_usd), 0) AS t FROM fund_interest WHERE fund_id = ?", (fund_id,)).fetchone()
+    return float(row["t"])
 
 
 def record_predictions(conn: sqlite3.Connection, fund_id: str, analyst: str, mode: str,

@@ -8558,7 +8558,7 @@ function renderFundBoard(d) {
       <div class="tr-stats">
         <div class="tr-stat"><div class="v">${_fundMoney(d.nav_usd)}</div><div class="k label">Account value</div></div>
         <div class="tr-stat"><div class="v" style="color:${ret >= 0 ? '#0a7' : '#c33'}">${ret >= 0 ? '+' : ''}${ret.toFixed(2)}%</div><div class="k label">Since ${_fundMoney(start)}</div></div>
-        <div class="tr-stat"><div class="v">${_fundMoney(d.cash_usd)}</div><div class="k label">Cash</div></div>
+        <div class="tr-stat"><div class="v">${_fundMoney(d.cash_usd)}</div><div class="k label">Cash${d.cash_yield && d.cash_yield.rate ? ` (idle part earns ${(d.cash_yield.rate - d.cash_yield.less).toFixed(1)}% a year in T-bills, $${(+d.cash_yield.earned_usd).toFixed(2)} so far)` : ``}</div></div>
         <div class="tr-stat"><div class="v">${positions.length}</div><div class="k label">Positions</div></div>
       </div>
       <div id="fundChart" class="agentic-chart" style="margin-top:14px">${chart}</div>

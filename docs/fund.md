@@ -1809,6 +1809,14 @@ sizes each spread at 4.1%. Two spreads come to 8.2%, inside the 10% options cap,
 (correlation 0.71), so a crash could cost most of it. The owner's 2026-11-22 instruction to trim the Bank Nifty
 spread to 3% is withdrawn (`configs/fund_owner_actions.json`). It applies from the next spread sold: the sleeve still
 holds one spread per index to expiry, so a spread held today is not topped up.
+## Idle cash earns the T-bill rate (owner, 2026-11-29)
+
+About $6,300 of the fund's $9,433 is cash, against a 20% floor of about $1,900. Limits are not what hold it back:
+the index put sleeve (the only proven strategy) holds two spreads, and the other analysts have few signals. The
+owner asked to keep cash "only if necessary" and otherwise put it to work, so idle cash above a $500 buffer is
+treated as held in three-month US Treasury bills: interest accrues daily at FRED's DTB3 less 0.1 points
+(`fund_cash.py`), on paper. It is credited to cash, recorded in `fund_interest`, shown apart on the board
+(`cash_yield`), and never counted as trading profit or in any analyst's attribution. Money leaves for trades as before.
 
 ## Graceful exits from losing positions (pre-registered 2026-11-29, before any price was read)
 
