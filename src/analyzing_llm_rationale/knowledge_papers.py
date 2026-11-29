@@ -163,6 +163,15 @@ def main_weight(card: Mapping[str, Any]) -> int:
     return max((weights[t] for t in card.get("topics") or []), default=0)
 
 
+def about_forecasting(card: Mapping[str, Any]) -> bool:
+    """A language-model paper is worth reading only if its own text is about forecasting: a
+    forecasting journal also prints papers on other uses of these models (fake reviews, say)."""
+    weights = {name: w for name, w, _p in TOPICS}
+    if any(weights[t] >= MIN_READ_TOPIC for t in card.get("topics") or [] if t != "llm-forecasting"):
+        return True
+    return bool(FORECASTING.search(f"{card.get('title') or ''}. {card.get('abstract') or ''}"))
+
+
 def make_card(**fields: Any) -> dict[str, Any]:
     text = f"{fields.get('title') or ''}. {fields.get('abstract') or ''}"
     card = {k: v for k, v in fields.items() if v not in (None, "", [])}
@@ -336,7 +345,7 @@ def pick_to_read(cards: Sequence[Mapping[str, Any]], queued: Iterable[str], toda
     queued = set(queued)
     pool = sorted((c for c in cards if c.get("pdf_url") and c.get("found", "") >= since
                    and c["id"] not in queued and int(c.get("score") or 0) >= min_score
-                   and main_weight(c) >= MIN_READ_TOPIC),
+                   and main_weight(c) >= MIN_READ_TOPIC and about_forecasting(c)),
                   key=lambda c: (-int(c["score"]), c["id"]))
     out, authors = [], set()
     for c in pool:
