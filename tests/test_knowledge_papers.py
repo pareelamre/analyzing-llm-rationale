@@ -221,6 +221,14 @@ class BackfillTests(unittest.TestCase):
         self.assertEqual(len(ids), len(papers.all_cards(self.root)))
         self.assertTrue(got <= ids)
 
+    def test_the_time_guard_stops_it_cleanly_and_saves_the_place(self):
+        ticks = iter(range(0, 10000, 100))
+        out = papers.backfill(self.root, _Catalogue(self.months), TODAY, credits=10**6, floor=date(2020, 1, 1),
+                              seconds=4000, clock=lambda: next(ticks))
+        self.assertFalse(all(s.get("done") for s in out["state"].values()))
+        self.assertTrue((self.root / "papers" / "backfill.json").exists())
+        self.assertGreater(out["found"], 0)
+
     def test_a_failed_request_keeps_the_place(self):
         out = papers.backfill(self.root, _Catalogue(self.months, fail={"search"}), TODAY, credits=10**6,
                               floor=date(2020, 1, 1))

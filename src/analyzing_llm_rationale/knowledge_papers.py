@@ -36,11 +36,12 @@ import gzip
 import json
 import os
 import re
+import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Any, Iterable, Mapping, Optional, Sequence
+from typing import Any, Callable, Iterable, Mapping, Optional, Sequence
 
 from analyzing_llm_rationale import knowledge_watch as watch
 
@@ -97,6 +98,9 @@ BACKFILL_QUERIES: dict[str, str] = {
 SEARCH_CREDITS, LIST_CREDITS = 10, 1
 BACKFILL_CREDITS = 600
 BACKFILL_CREDITS_WITH_KEY = 8000
+#: Seconds a run may spend on the back catalogue: the daily job stops at 25 minutes, and a run that
+#: is killed saves nothing.
+BACKFILL_SECONDS = 600
 BACKFILL_FLOOR = date(1950, 1, 1)
 PAGE_SIZE = 200
 #: With a key a window may hold this many works (read page by page); more is cut in half.
@@ -402,14 +406,14 @@ def _backfill_url(query: str, start: date, end: date, cursor: Optional[str], key
 
 
 def _read_window(crawler: watch.Crawler, name: str, start: date, end: date, today: date, key: str,
-                 budget: int) -> tuple[Optional[list[dict]], int, int, Optional[str]]:
+                 budget: int, expired: Callable[[], bool]) -> tuple[Optional[list[dict]], int, int, Optional[str]]:
     """One window of the back catalogue: (cards, works, credits spent, why it failed). ``cards`` is
     None when the window holds too many works (cut it) or the budget ran out (read it again)."""
     cost = LIST_CREDITS if name == "journals" else SEARCH_CREDITS
     limit = BACKFILL_WINDOW_MAX if key else PAGE_SIZE
     cards, spent, works, cursor = [], 0, 0, ("*" if key else None)
     while True:
-        if spent + cost > budget:
+        if spent + cost > budget or expired():
             return None, works, spent, None
         spent += cost
         resp = crawler.fetch(_backfill_url(name, start, end, cursor, key))
@@ -427,13 +431,19 @@ def _read_window(crawler: watch.Crawler, name: str, start: date, end: date, toda
 
 
 def backfill(root: Path, crawler: watch.Crawler, today: date, *, credits: Optional[int] = None,
-             floor: date = BACKFILL_FLOOR, key: Optional[str] = None) -> dict[str, Any]:
+             floor: date = BACKFILL_FLOOR, key: Optional[str] = None, seconds: float = BACKFILL_SECONDS,
+             clock: Callable[[], float] = time.monotonic) -> dict[str, Any]:
     """Walk the back catalogue one window at a time until this run's credit budget is spent.
 
     Queries take turns; each keeps its own ``before`` date (the newest day not yet read) and window
     length in ``papers/backfill.json``. A failed request stops that query for the run and leaves its
     place unchanged, so nothing is skipped."""
     key = os.environ.get("OPENALEX_API_KEY", "") if key is None else key
+    stop_at = clock() + seconds
+
+    def expired() -> bool:
+        return clock() >= stop_at
+
     credits = credits if credits is not None else (BACKFILL_CREDITS_WITH_KEY if key else BACKFILL_CREDITS)
     folder = root / "papers"
     state_path = folder / "backfill.json"
@@ -446,13 +456,13 @@ def backfill(root: Path, crawler: watch.Crawler, today: date, *, credits: Option
     report: dict[str, dict[str, Any]] = {n: {"papers": 0, "new": 0} for n in names}
     active = [n for n in names if not state[n].get("done")]
     limit = BACKFILL_WINDOW_MAX if key else PAGE_SIZE
-    while active and credits > 0:
+    while active and credits > 0 and not expired():
         before_credits = credits
         for name in list(active):
             st = state[name]
             end = date.fromisoformat(st["before"]) - timedelta(days=1)
             start = max(floor, end - timedelta(days=int(st["days"]) - 1))
-            cards, works, spent, why = _read_window(crawler, name, start, end, today, key, credits)
+            cards, works, spent, why = _read_window(crawler, name, start, end, today, key, credits, expired)
             credits -= spent
             if why:
                 report[name]["why"] = why
