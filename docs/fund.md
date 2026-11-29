@@ -1818,6 +1818,28 @@ treated as held in three-month US Treasury bills: interest accrues daily at FRED
 (`fund_cash.py`), on paper. It is credited to cash, recorded in `fund_interest`, shown apart on the board
 (`cash_yield`), and never counted as trading profit or in any analyst's attribution. Money leaves for trades as before.
 
+## A third index for put spreads (pre-registered 2026-11-29, before any price was read)
+
+**Why.** The owner asked for more index-option bets. The sleeve sells Nifty and Bank Nifty spreads only. Other
+indices with listed options and long history: Nifty Financial Services (FINNIFTY) and Nifty Next 50
+(NIFTYNXT50), both from 2006 on Upstox. Nifty Midcap Select starts in 2022, too short to test; it is left out.
+
+**Rule.** The Bank Nifty test unchanged (above) on each candidate: same decision rule, the index model on the
+candidate with India VIX, strikes, Black-76 at India VIX times the candidate/Nifty 60-session volatility ratio,
+half-spreads, 2% charges, held 21 sessions. Daily closes through 2026-11-27
+(`scripts/fund_third_index_put_eval.py`).
+
+**Verdict, per candidate.** GO if, over at least 60 trades, the 97.5% interval of the mean net return per rupee
+at risk is entirely above zero. (97.5%, not 95%: two candidates are tested.)
+
+**To join the sleeve a GO candidate must also:** move with each held spread at a correlation of at most 0.85 (a
+more alike one adds little but risk), and have both legs of the spread the sleeve would pick now trade at least
+20 lots in their latest session. If several qualify, the less correlated one joins. The 10% options cap stays: two
+spreads at 4.1% leave 1.8% for a third, and raising the cap is the owner's call.
+
+**If NO-GO, too alike or too thin:** the sleeve stays with two indices, and the test joins the scorecard's list of ideas
+tested and not funded.
+
 ## Graceful exits from losing positions (pre-registered 2026-11-29, before any price was read)
 
 **Why.** The owner asked that "there will be cases in the future where the positions we take might go
