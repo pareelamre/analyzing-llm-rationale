@@ -1818,6 +1818,41 @@ treated as held in three-month US Treasury bills: interest accrues daily at FRED
 (`fund_cash.py`), on paper. It is credited to cash, recorded in `fund_interest`, shown apart on the board
 (`cash_yield`), and never counted as trading profit or in any analyst's attribution. Money leaves for trades as before.
 
+## A third index for put spreads (pre-registered 2026-11-29, before any price was read)
+
+**Why.** The owner asked for more index-option bets. The sleeve sells Nifty and Bank Nifty spreads only. Other
+indices with listed options and long history: Nifty Financial Services (FINNIFTY) and Nifty Next 50
+(NIFTYNXT50), both from 2006 on Upstox. Nifty Midcap Select starts in 2022, too short to test; it is left out.
+
+**Rule.** The Bank Nifty test unchanged (above) on each candidate: same decision rule, the index model on the
+candidate with India VIX, strikes, Black-76 at India VIX times the candidate/Nifty 60-session volatility ratio,
+half-spreads, 2% charges, held 21 sessions. Daily closes through 2026-11-27
+(`scripts/fund_third_index_put_eval.py`).
+
+**Verdict, per candidate.** GO if, over at least 60 trades, the 97.5% interval of the mean net return per rupee
+at risk is entirely above zero. (97.5%, not 95%: two candidates are tested.)
+
+**To join the sleeve a GO candidate must also:** move with each held spread at a correlation of at most 0.85 (a
+more alike one adds little but risk), and have both legs of the spread the sleeve would pick now trade at least
+20 lots in their latest session. If several qualify, the less correlated one joins. The 10% options cap stays: two
+spreads at 4.1% leave 1.8% for a third, and raising the cap is the owner's call.
+
+**If NO-GO, too alike or too thin:** the sleeve stays with two indices, and the test joins the scorecard's list of ideas
+tested and not funded.
+
+### Result (2026-11-29): no third index joins
+
+| Candidate | Trades | Mean net return per rupee at risk (97.5% interval) | Return test | Correlation with Bank Nifty / Nifty | Options trade? |
+|---|---|---|---|---|---|
+| Nifty Next 50 | 193 (2010-2026) | +7.5% (+1.2% to +13.1%) | GO | 0.73 / 0.75 (at most 0.85: pass) | **No**: 2 of the 14 strikes nearest the index traded on 27 Nov; no quote near the money |
+| Nifty Fin Service | 194 (2010-2026) | +7.1% (+0.9% to +12.8%) | GO | **0.94** / 0.83 (fail) | Legs too thin as well |
+
+Both pass the return test, and the rule needs more. FinNifty is nearly the same bet as Bank Nifty, which the fund
+holds. Nifty Next 50 is different enough, but its options barely trade, so a spread on it could not be
+bought or sold at a fair price. The rule fixed beforehand keeps the sleeve at two indices. The options can be checked
+again in the future: the return test stands, and liquidity is the part that can change. (A first version of the
+script matched the held spreads by exact day and found no overlap; the correlations above price the Nifty and
+Bank Nifty spreads on each candidate's own decision days. The verdicts did not change.)
 ## Volatility-premium timing for the put spreads (pre-registered 2026-11-30, before any result)
 
 **Why.** The owner wants the papers' knowledge to improve the Nifty option and commodity trading. Papers on the
