@@ -1800,6 +1800,16 @@ Pair legs are left alone. The risk and cash a cycle's sales free count for its e
 trim and the trade it makes room for can happen in the same cycle. Trims wait for their venue's
 hours like every other order.
 
+## Put-spread limit (owner, 2026-11-29)
+
+The owner chose to raise the per-position limit from 3% to 4.1% of the fund for index put spreads only
+(`fund_risk.MAX_LOSS_BY_ANALYST`). Everything else keeps 3%. Put premium is the only strategy that
+passed two out-of-sample tests (Nasdaq-100 and Bank Nifty, +8.8% per dollar at risk pooled), and its own score
+sizes each spread at 4.1%. Two spreads come to 8.2%, inside the 10% options cap, and they move together
+(correlation 0.71), so a crash could cost most of it. The owner's 2026-11-22 instruction to trim the Bank Nifty
+spread to 3% is withdrawn (`configs/fund_owner_actions.json`). It applies from the next spread sold: the sleeve still
+holds one spread per index to expiry, so a spread held today is not topped up.
+
 ## Graceful exits from losing positions (pre-registered 2026-11-29, before any price was read)
 
 **Why.** The owner asked that "there will be cases in the future where the positions we take might go

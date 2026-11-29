@@ -408,6 +408,11 @@ def graceful_exits(snapshot: Mapping[str, Any], watch: Mapping[str, Mapping[str,
     return orders, out
 
 
+def _share_text(share: float) -> str:
+    """3% as "3%", 4.1% as "4.1%"."""
+    return f"{share * 100:g}%"
+
+
 def pair_exit_reason(row: Mapping[str, Any], entry: Mapping[str, Any], *, rv_rule: Optional[Mapping[str, Any]],
                      exit_z: float = 0.5, max_hold: int = 20) -> Optional[str]:
     """Why a held pair should close now, or None to keep it.
@@ -628,10 +633,11 @@ def plan(snapshot: Mapping[str, Any], signals: Sequence[Signal], quotes: Mapping
     #     40% budget that a relative-value pair needed.
     if risk_trims and nav > 0:
         selling = {(o.instrument["id"], o.side) for o in orders if o.action == "sell"}
-        limit = fund_risk.MAX_LOSS_PER_POSITION * nav
         for key, pos in sorted(held.items()):
             if key in selling or pos.get("pair_key") or not pos.get("mark") or not float(pos.get("quantity") or 0):
                 continue
+            share = fund_risk.held_limit(pos)
+            limit = share * nav
             worst = fund_risk.position_worst_case(pos)
             if worst <= limit * 1.10:
                 continue
@@ -641,11 +647,11 @@ def plan(snapshot: Mapping[str, Any], signals: Sequence[Signal], quotes: Mapping
                                 pos.get("attribution") or {},
                                 [_fact("position", pos.get("label") or key[0], "fund ledger"),
                                  _fact("worst case now", f"${worst:,.0f} ({worst / nav:.1%} of the fund)", "risk limits"),
-                                 _fact("limit", f"{fund_risk.MAX_LOSS_PER_POSITION:.0%} of the fund per position "
+                                 _fact("limit", f"{_share_text(share)} of the fund per position "
                                        f"(${limit:,.0f})", "risk limits"),
                                  _fact("selling", f"{part:.0%} of the position at {float(pos['mark']):,.2f} per unit",
                                        "orchestrator")],
-                                reason=f"over the {fund_risk.MAX_LOSS_PER_POSITION:.0%} per-position risk limit: "
+                                reason=f"over the {_share_text(share)} per-position risk limit: "
                                        f"sell {part:.0%} so its worst case is ${limit:,.0f}"))
     books = {_option_book(iid) for (iid, _side), pos in held.items() if pos["kind"] == "option"}
 
@@ -702,14 +708,15 @@ def plan(snapshot: Mapping[str, Any], signals: Sequence[Signal], quotes: Mapping
         if s.pair_key and s.pair_key in pair_room:
             room = pair_room[s.pair_key]
         else:
-            room = fund_risk.entry_room(nav, worst_total, per_dollar, legs=2 if s.pair_key else 1)
+            limit = fund_risk.position_limit(s.analyst)
+            room = fund_risk.entry_room(nav, worst_total, per_dollar, legs=2 if s.pair_key else 1, limit=limit)
             if s.pair_key:
                 pair_room[s.pair_key] = room
         if room < target:
             if room < MIN_ORDER_USD:
                 passed.append({"instrument": iid, "label": s.instrument.get("label"),
                                "reason": "no room under the risk limits (worst case per position "
-                                         f"{fund_risk.MAX_LOSS_PER_POSITION:.0%}, all positions "
+                                         f"{_share_text(fund_risk.position_limit(s.analyst))}, all positions "
                                          f"{fund_risk.MAX_LOSS_TOTAL:.0%} of the fund)"})
                 continue
             target = room

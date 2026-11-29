@@ -24,6 +24,10 @@ from typing import Any, Iterable, Mapping, Optional
 
 #: The most one new position may lose, as a share of the fund.
 MAX_LOSS_PER_POSITION = 0.03
+#: Strategies the owner lets risk more per position, because their record earned it. Put premium
+#: passed two out-of-sample tests, and its own score sizes each spread at 4.1% (owner, 2026-11-29);
+#: everything else keeps MAX_LOSS_PER_POSITION.
+MAX_LOSS_BY_ANALYST: dict[str, float] = {"put_premium": 0.041}
 #: The most everything held may lose together; above it no new risk is added.
 MAX_LOSS_TOTAL = 0.40
 #: A severe 20-session move for a futures leg, by asset class.
@@ -65,11 +69,23 @@ def portfolio_worst_case(positions: Iterable[Mapping[str, Any]]) -> float:
     return sum(position_worst_case(p) for p in positions)
 
 
-def entry_room(nav: float, worst_total: float, per_dollar: float, *, legs: int = 1) -> float:
+def position_limit(analyst: Any) -> float:
+    """The most one position of this analyst may lose, as a share of the fund."""
+    return MAX_LOSS_BY_ANALYST.get(str(analyst or ""), MAX_LOSS_PER_POSITION)
+
+
+def held_limit(pos: Mapping[str, Any]) -> float:
+    """The limit for a held position: its leading analyst's (attribution is analyst -> weight)."""
+    weights = pos.get("attribution") or {}
+    return position_limit(max(weights, key=lambda k: float(weights[k]))) if weights else MAX_LOSS_PER_POSITION
+
+
+def entry_room(nav: float, worst_total: float, per_dollar: float, *, legs: int = 1,
+               limit: float = MAX_LOSS_PER_POSITION) -> float:
     """The largest stake a new position may take, per leg, under both limits."""
     if nav <= 0 or per_dollar <= 0:
         return 0.0
-    single = MAX_LOSS_PER_POSITION * nav / per_dollar
+    single = limit * nav / per_dollar
     left = max(0.0, MAX_LOSS_TOTAL * nav - worst_total) / (per_dollar * legs)
     return min(single, left)
 
@@ -99,8 +115,8 @@ def review(snapshot: Mapping[str, Any], previous: Optional[Mapping[str, Any]] = 
         row = {"label": pos.get("label"), "side": pos.get("side"), "kind": pos.get("kind"),
                "worst_case_usd": round(worst, 2), "worst_case_share": round(worst / nav, 4) if nav else None,
                "entry_worst_case_usd": round(at_entry, 2), "pnl_usd": round(pnl, 2), "alerts": flags}
-        if nav > 0 and worst > MAX_LOSS_PER_POSITION * nav * 1.0001:
-            # Opened before the limit (or grown since): it is shown, not sold.
+        if nav > 0 and worst > held_limit(pos) * nav * 1.0001:
+            # Over its limit (opened before it, or grown since); the next cycle trims it past the 10% slack.
             over_limit.append({"label": pos.get("label"), "side": pos.get("side"),
                                "worst_case_share": row["worst_case_share"]})
         rows.append(row)
@@ -109,7 +125,7 @@ def review(snapshot: Mapping[str, Any], previous: Optional[Mapping[str, Any]] = 
     total = sum(r["worst_case_usd"] for r in rows)
     rows.sort(key=lambda r: -r["worst_case_usd"])
     return {
-        "limits": {"max_loss_per_position": MAX_LOSS_PER_POSITION, "max_loss_total": MAX_LOSS_TOTAL,
+        "limits": {"max_loss_per_position": MAX_LOSS_PER_POSITION, "max_loss_by_analyst": MAX_LOSS_BY_ANALYST, "max_loss_total": MAX_LOSS_TOTAL,
                    "stress_move": STRESS_MOVE, "alert_loss": ALERT_LOSS, "alert_stake_lost": ALERT_STAKE_LOST,
                    "alert_drop": ALERT_DROP},
         "worst_case_total_usd": round(total, 2),
