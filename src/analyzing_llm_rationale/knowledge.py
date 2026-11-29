@@ -235,7 +235,23 @@ exceed exceeds above below least""".split())
 #: Words too generic to make a claim on-topic for a question on their own.
 TOPIC_FILLER = QUESTION_FORM | frozenset("""year years month months day days next last than price prices
 between hit hits new announce announced release released win wins any all one two three first second
-out market markets percent per cent total much many thousand million billion trillion""".split())
+out market markets percent per cent cents total much many thousand million billion trillion world worldwide
+global globally international index average down drop drops higher lower make makes made order orders short double
+change changes other others case cases regular real point points match matches base according term terms trip final
+spot future season tonne tonnes yuan gallon gallons""".split())
+#: Words that name a subject only beside another word: "nuclear deal" is not nuclear power, a
+#: championship "lead" is not the metal, and "US gas prices" are gasoline. An alias that is one of
+#: these links only when the text also has a word of its context, and the bare word never makes a
+#: claim on-topic by itself.
+ALIAS_CONTEXT: dict[str, frozenset[str]] = {
+    "lead": frozenset("""metal metals price prices zinc copper lme mcx shfe tonne tonnes ore mine mines mining
+    smelter smelters refined concentrate battery batteries""".split()),
+    "nuclear": frozenset("""power energy plant plants generation reactor reactors electricity output capacity uranium
+    gigawatt gw""".split()),
+    "us gas": frozenset("""natural lng henry pipeline pipelines storage production exports demand supply mmbtu bcf
+    drilling rig rigs futures""".split()),
+}
+AMBIGUOUS_WORDS = frozenset({"lead", "nuclear", "gas"})
 #: Entity types too broad to make a claim on-topic: "Germany" in a question about its chancellor
 #: and a claim about German grid queues share a country, not a subject.
 BROAD_TYPES = frozenset({"country", "region"})
@@ -444,8 +460,12 @@ class Index:
     def link(self, text: str) -> list[str]:
         """Entities a text names, longest alias first, without double-counting nested names."""
         padded, found = normalize(text), []
+        words = frozenset(padded.split())
         for alias, eid in self._aliases:
             if alias in padded:
+                context = ALIAS_CONTEXT.get(alias.strip())
+                if context is not None and not context & words:
+                    continue
                 if eid not in found:
                     found.append(eid)
                 padded = padded.replace(alias, " ")
@@ -664,7 +684,9 @@ class Index:
 
     def on_topic(self, question: str, claim: dict) -> bool:
         """Whether a claim is about what the question asks: a shared topical entity (not a country
-        or region) or a shared topic word in the claim's text or metric.
+        or region), or two shared topic words in the claim's text or metric (one is enough when it
+        is the whole name of one of the claim's own entities). One word alone let "world" give World Cup questions
+        IMF growth figures (2026-11-29).
 
         In a rate-decision question ("Will the ECB raise rates?") "rate", "raise" and the like are
         its form: on their own they made the Fed's or the RBI's rate path look on-topic."""
@@ -675,7 +697,12 @@ class Index:
         words = {_stem(w) for w in terms(question) if topical_word(w) and w not in self._place_words}
         if self._asks_rate(question, linked):
             words -= RATE_FORM
-        return bool(words & {_stem(w) for w in terms(f"{claim.get('text', '')} {claim.get('metric') or ''}")})
+        shared = words & {_stem(w) for w in terms(f"{claim.get('text', '')} {claim.get('metric') or ''}")}
+        if len(shared) >= 2:
+            return True
+        named = {_stem(name) for eid in claim.get("entities") or [] if eid not in self._broad
+                 for name in self._names(eid) if " " not in name}
+        return bool((shared - AMBIGUOUS_WORDS) & named)
 
     def agreed(self, question: str, *, as_of: Optional[date] = None, min_support: int = 2,
                k: int = 24) -> list[Hit]:

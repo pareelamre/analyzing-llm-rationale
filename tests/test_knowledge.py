@@ -533,6 +533,45 @@ class TopicTests(BaseCase):
                                              {"text": "Ruritania built factories.", "entities": ["ruritania"]}))
 
 
+class GenericWordTests(unittest.TestCase):
+    """A word two texts merely share ("world", "down", "lead") is not a subject (2026-11-29)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        _write(root / "entities.jsonl", [
+            {"id": "growth", "name": "Growth", "type": "metric", "aliases": ["GDP"]},
+            {"id": "lead_metal", "name": "Lead", "type": "commodity", "aliases": ["lead price"]},
+            {"id": "nuclear_power", "name": "Nuclear power", "type": "technology", "aliases": ["nuclear"]},
+            {"id": "natural_gas", "name": "Natural gas", "type": "commodity", "aliases": ["US gas"]},
+            {"id": "henry_hub", "name": "Henry Hub", "type": "commodity", "aliases": []}])
+        self.index = kb.Index(kb.load(root))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_one_generic_word_is_not_on_topic(self):
+        claim = {"text": "World output grows 3% in 2026.", "metric": "gdp growth", "entities": ["growth"]}
+        self.assertFalse(self.index.on_topic("Will Argentina win the 2026 World Cup?", claim))
+        self.assertFalse(self.index.on_topic("Will Henry Nowak be charged?",
+                                             {"text": "Henry Hub averages $4.", "entities": ["henry_hub"]}))
+        self.assertTrue(self.index.on_topic("Will GDP grow in 2026?", claim))
+        self.assertTrue(self.index.on_topic("Will pipeline capacity grow?",
+                                            {"text": "Pipeline capacity rises.", "entities": []}))
+
+    def test_ambiguous_names_need_their_context(self):
+        self.assertEqual(self.index.link("US-Iran nuclear deal by June 30?"), [])
+        self.assertEqual(self.index.link("Will nuclear generation rise?"), ["nuclear_power"])
+        self.assertEqual(self.index.link("Will the championship lead grow?"), [])
+        self.assertEqual(self.index.link("Will the lead price on the LME rise?"), ["lead_metal"])
+        self.assertEqual(self.index.link("US gas prices on Friday"), [])
+        self.assertEqual(self.index.link("Will US gas production set a record?"), ["natural_gas"])
+
+    def test_an_ambiguous_word_alone_is_not_on_topic(self):
+        claim = {"text": "Nuclear output rises.", "entities": ["nuclear_power"]}
+        self.assertFalse(self.index.on_topic("US-Iran nuclear deal by June 30?", claim))
+
+
 def make_rate_base(root: Path) -> Path:
     """Made-up central banks: the Bank of Ruritania's rate is tied by an alias ("BoR rates"), the
     Fenwick Monetary Authority's by a ``sets`` relation, and Freedonia's bank has no rate at all."""
