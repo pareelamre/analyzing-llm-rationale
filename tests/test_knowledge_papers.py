@@ -163,6 +163,28 @@ class CollectTests(unittest.TestCase):
             self.assertEqual(len(papers.all_cards(root)), 3)
 
 
+class SearchTests(unittest.TestCase):
+    def setUp(self):
+        def card(i, title, abstract, published="2024-05-01", pdf=True):
+            return papers.make_card(id=f"doi:{i}", title=title, abstract=abstract, authors=["A"], published=published,
+                                    venue="Journal", pdf_url="https://x/p.pdf" if pdf else None, found="2026-11-29")
+        self.index = papers.PaperIndex([
+            card(1, "Carry and the term structure of commodity futures", "We study backwardation in commodity futures."),
+            card(2, "Pairs trading with cointegration", "A commodity pairs strategy.", published="2012-01-01"),
+            card(3, "Predicting the World Cup", "Elo ratings and football.", pdf=False)])
+
+    def test_all_words_must_match_before_any_word(self):
+        self.assertEqual([c["id"] for c in self.index.search("commodity carry")], ["doi:1"])
+        self.assertEqual({c["id"] for c in self.index.search("commodity elo")}, {"doi:1", "doi:2", "doi:3"})
+
+    def test_filters_by_year_and_pdf(self):
+        self.assertNotIn("doi:2", [c["id"] for c in self.index.search("pairs commodity", since=2020)])  # 2012 is left out
+        self.assertEqual(self.index.search("World Cup", open_only=True), [])
+
+    def test_no_words_no_results(self):
+        self.assertEqual(self.index.search("  ?! "), [])
+
+
 class _Catalogue:
     """A stand-in for OpenAlex: one work per month going back, paged by cursor."""
 
