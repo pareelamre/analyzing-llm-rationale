@@ -37,3 +37,18 @@ blend by the same rule. Papers are not used: they taught nothing that changed a 
 ## Not planned
 
 More paper training; a bigger model for its own sake; training on licensed reports, Metaculus or Kalshi data.
+
+## Gate 1 result (2026-11-30): no lead
+
+3,000 settled markets in 1,256 events, price about 14 days before close (1,408 of the shuffled list were dropped: too young,
+no price near that time, or outside 2-98 cents). Fitted on closes to 2026-07-02, tested on the rest.
+
+- **No bucket qualifies.** On the fit months no price range has a 95% interval entirely above zero for buying YES or NO at
+  the price plus a cent, after clustering by event. The nearest were NO at 35-50 cents (+9.0%, -0.0% to +18%) and NO at 2-5
+  cents (+1.5%, -0.0% to +3%); neither clears, and on the test months they earned +3% and -0.5%.
+- **The price is well calibrated on average:** the mean price is 28.2 cents and 28.1% resolved yes; a logistic recalibration
+  of the price fits slope 0.98 and does not improve the test Brier (0.1371 against 0.1372). Longshots at 2-5 cents
+  resolved yes 2.0% of the time against 3.5% paid, but at a cent of cost that is not a trade.
+
+**Decision:** there is no price-bias rule worth a fund test, and no calibration model worth building. Gate 2 needs
+the model to know something the price does not; nothing found here suggests it would, so it is not run unless the owner asks.
