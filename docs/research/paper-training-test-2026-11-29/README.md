@@ -34,6 +34,9 @@ finance improve its probability forecasts on questions it could not have seen se
   the papers as plain text: 1,024-token windows, learning rate 1e-4 with cosine decay, batch 2 with
   4-step accumulation, papers best score first. Training stops after 60 minutes (cost control); the
   number of steps is set by the measured speed, not tuned. One run, no second try after the score.
+- GPU (amended 2026-11-29 13:05, before any score: the A100 was busy): A100 in bfloat16, else a G4 in
+  bfloat16, else an L4 with the model in 4-bit (both models the same way; Foresea serves a 4-bit
+  model). A short check run with 10 questions comes first and only proves the script works.
 - Forecasts, both models, greedy, one question at a time: "Reply with only your probability that the
   answer is Yes, as a whole number from 0 to 100." No market price and no news. The stated probability
   is clipped to 1-99%; an unreadable answer counts as 50%. Secondary: the Yes/No logit.
