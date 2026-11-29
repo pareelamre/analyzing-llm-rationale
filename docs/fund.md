@@ -1835,6 +1835,19 @@ realized volatility over the 20 sessions to that day. No threshold is fitted.
 above the mean of all trades, the pooled 95% interval of that difference (4,000 bootstrap draws over trades) is
 entirely above zero, and at least half of the trades stay. Otherwise NO-GO: the sleeve keeps selling every time.
 
+### Result (2026-11-30): NO-GO
+
+| | Trades (kept) | Mean, every trade | Mean, on premium | Difference | Mean, off premium |
+|---|---|---|---|---|---|
+| Nasdaq-100 | 283 (220) | +10.3% | +12.9% | **+2.6 points** | +1.3% |
+| Nifty | 194 (171) | +7.1% | +8.9% | +1.8 points | -6.2% |
+| Bank Nifty | 195 (162) | +6.8% | +7.7% | +0.9 points | +2.4% |
+
+Pooled difference 95% interval +0.3 to +3.4 points: the effect is positive in every index, but the rule asked for at
+least 2 points on each and only the Nasdaq-100 reached it. The skipped trades also earned little rather than losing
+(except Nifty's), so filtering would mostly give up trades: the sum earned is a bit lower, not higher. The sleeve keeps
+selling every time. (Nifty's -6.2% on 23 off-premium trades is too few to act on.)
+
 ## Graceful exits from losing positions (pre-registered 2026-11-29, before any price was read)
 
 **Why.** The owner asked that "there will be cases in the future where the positions we take might go

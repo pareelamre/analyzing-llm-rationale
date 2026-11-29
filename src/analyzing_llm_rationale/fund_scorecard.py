@@ -77,6 +77,8 @@ TESTED = (
      "verdict": "NO-GO", "result": "-44.5% per dollar after fees (range -49.9% to -38.9%)"},
     {"idea": "Market makers' opening prices, hourly markets", "market": "Prediction markets", "date": "2026-11-12",
      "verdict": "NO-GO", "result": "14 loose ladders in 5,816 hours; the model at the open lost 58.9% per dollar"},
+    {"idea": "Volatility-premium timing of put spreads", "market": "Index options", "date": "2026-11-30",
+     "verdict": "NO-GO", "result": "+2.6, +1.8 and +0.9 points a trade (bar was 2 points on each); total earned a bit lower"},
     {"idea": "Trend following, indices and commodities", "market": "Indices and commodities", "date": "2026-11-15",
      "verdict": "NO-GO", "result": "+0.3% a year (range -1.9% to +2.7%), Sharpe 0.06"},
 )
