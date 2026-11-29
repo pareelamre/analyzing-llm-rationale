@@ -1799,6 +1799,39 @@ Pair legs are left alone. The risk and cash a cycle's sales free count for its e
 trim and the trade it makes room for can happen in the same cycle. Trims wait for their venue's
 hours like every other order.
 
+## Graceful exits from losing positions (pre-registered 2026-11-29, before any price was read)
+
+**Why.** The owner asked that "there will be cases in the future where the positions we take might go
+against them, we should also be able to gracefully exit from them" and to use the fund's risk methods.
+Today a losing prediction-market position is only flagged: nothing sells it until a fresh forecast values
+it below its bid, or it settles at zero (a NO bought at 94 cents lost all of its 5.9% of the fund
+on 2026-11-24). The 3% limit (held positions too, since 2026-11-25) caps the size, not the way out.
+
+**Question.** Would selling a losing position in stages, instead of holding it to settlement, cut the worst
+losses enough to be worth the spread and the chance the market comes back?
+
+**Data.** Settled Polymarket Yes/No markets from its public API: closed 2026-06-01 to 2026-11-25, volume at
+least $50,000, life at least 21 days; a random 600 (seed 20261129). Daily price history of the YES token.
+No model input: this tests the exit, not the choice of market.
+
+**Simulation.** Entry 14 days before close, both sides of every market with a YES price in 5-95 cents
+(side cost = price plus half a cent). One check a day, as the fund trades prediction markets once a day.
+Sell at the side's price less one cent. Rules against holding to settlement (R0):
+
+- R1: sell everything when the side is at or below half its entry price.
+- R2: sell half at or below 65% of entry, the rest at or below 40%.
+- each with a confirmation of one day (a) or two days in a row (b) below the level.
+
+**Measured** on dollars staked: mean return, the average of the worst 5% of outcomes (CVaR), and the share of
+total losses over 60% of the stake; for all, favorites (side at least 80 cents), and longshots (under 30).
+Bootstrap over events (10,000 draws, seed 20261129).
+
+**Decision, fixed now.** Adopt the rule with the best worst-5% improvement among those where, on all entries,
+(1) the worst-5% average improves by at least 15 points of the stake and (2) the mean return falls by at
+most 1.0 point. If several qualify, prefer R2 (staged). If none does, positions keep being held, with an
+alert only. The rule then applies to held prediction-market positions only, in the venue's trading hours,
+never to a position the owner holds (`holds`), and not to option spreads or pairs, which have their own exits.
+
 ## Futures contracts and rolls (2026-11-28)
 
 The fund's list of contracts (`static/fund_universe.json`) was built on 2026-11-09 with each
