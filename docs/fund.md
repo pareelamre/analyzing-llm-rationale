@@ -1832,6 +1832,25 @@ most 1.0 point. If several qualify, prefer R2 (staged). If none does, positions 
 alert only. The rule then applies to held prediction-market positions only, in the venue's trading hours,
 never to a position the owner holds (`holds`), and not to option spreads or pairs, which have their own exits.
 
+### Result 1 (2026-11-29): NO-GO, daily checks
+
+600 markets, 660 entries in 273 events. No rule improved the worst-5% average at all (it is -100% with
+or without an exit), so none qualifies. Mean change against holding: R1a +1.3 points (95% -3.2 to +4.7),
+R1b -0.5, R2a -2.8, R2b -1.8. A losing market usually jumps past the level between two daily checks, so a
+daily exit fires too late. The worst-5% measure was also a poor one here: half of all entries lose
+everything, so the worst 5% are all -100%. **As fixed beforehand: nothing is adopted from this test.**
+
+### Amendment: hourly checks (pre-registered 2026-11-29, before any hourly price was read)
+
+A second, separate test on a different random 600 of the same market list (seed 20261130, markets not in
+the first sample), hourly price history. Same entries. One rule, R1h: sell everything when the side is at or
+below half its entry price for two checks in a row, at the side's price less one cent.
+**Measured:** the average loss on bets that lose if held (-100%), and the mean return.
+**Decision, fixed now:** GO only if, on all entries, the average loss on those bets falls by at least
+15 points and the mean return falls by at most 1.0 point (point estimates), and the 95% interval of the
+mean change includes no loss over 4 points. Otherwise there is no price-based exit for prediction markets
+and the way to limit a loss is size (3% of the fund per position) and, later, a cap on linked bets.
+
 ## Futures contracts and rolls (2026-11-28)
 
 The fund's list of contracts (`static/fund_universe.json`) was built on 2026-11-09 with each
