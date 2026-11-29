@@ -55,3 +55,32 @@ settlement.
 A pass would lead to a bigger test with a control (the same training on unrelated papers) on
 questions with evidence, before anything touches Foresea. NO PASS means we stop. Nothing in the
 fund, the site or the model changes from this test either way. Cost cap: 15 Colab units.
+
+## Result (2026-11-29): NO PASS
+
+One run on an A100 in bfloat16, 2,530 steps, 5.1M tokens, 45 minutes. Two earlier launches failed
+before any score (no GPU free, then a dropped connection); the run itself was started as a background
+process on the machine, with training set to stop after 50 minutes instead of 60 to leave time for
+the final scoring. The check run's 10 questions were seen first; it had not trained a real step.
+
+| 429 questions | Before | After | Difference (95% interval) |
+|---|---|---|---|
+| Brier, stated probability (**the pass mark**) | 0.2904 | 0.2926 | +0.0022 (-0.0195 to +0.0229) |
+| Brier, stated probability, fund-relevant (321) | 0.2858 | 0.2827 | -0.0031 (-0.0272 to +0.0207) |
+| Brier, Yes/No logit | 0.4204 | 0.3628 | -0.0575 (-0.0677 to -0.0477) |
+| Accuracy of the stated probability | 56.4% | 58.3% | |
+| AUC of the stated probability | 0.597 | 0.615 | |
+
+Answers were readable in all cases. Held-out paper loss fell from 1.784 to 1.684, so the model did
+learn the papers' text. The Yes/No logit moved because it started far off (average 7% yes, 48% of the
+questions resolve yes) and training pushed it toward the middle; it stays much worse than always saying
+50% (0.25), so it is not a forecasting gain. The stated probability is also worse than 0.25, with or
+without training: with no price and no news this model does not forecast these questions well, while
+the market price near settlement scores 0.051.
+
+**Limits.** The interval is about +/-0.02, so this run could not have shown a gain as small as the
+0.005 pass mark; it shows no sign of one, and a gain up to about 0.02 cannot be ruled out. The score
+is question-only, unlike Foresea's use (price and news).
+
+**Decision:** stop here, as planned. Nothing in Foresea changes. The papers stay useful for ideas that
+get their own tests (`papers/ideas.md`). Units used: about 8.1 on the real run.
