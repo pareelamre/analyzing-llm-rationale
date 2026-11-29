@@ -169,6 +169,11 @@ Two jobs in the data repo keep the base growing toward what Foresea is asked:
   titles and abstract-less search hits are left out). Each new paper becomes a card in
   `papers/cards/<YYYY-MM>.jsonl` with its abstract, links, licence, forecasting topics and a
   relevance score for Foresea (main topic first, so an essay naming every topic does not win).
+  Every run also walks back through the whole open catalogue on forecasting, prediction markets,
+  pairs, options, commodity futures, trading and LLM forecasting (`papers.backfill`, no time limit,
+  newest first, a credit budget per run; cards in `papers/backfill/*.jsonl.gz`). Without an OpenAlex key
+  a window must fit on one page of 200 works and the free budget is $0.10 a day per IP address; with a free
+  key in `OPENALEX_API_KEY` it pages and goes faster. At most three of the six weekly reads are old papers.
   First run (2026-11-28, a Saturday with empty arXiv feeds): 290 cards. **Mondays**: the six best
   unread papers with an open PDF whose main topic is core to Foresea (prediction markets, LLM
   forecasting, calibration, pairs, commodities, options) go to `inbox.jsonl` as reports, so the
