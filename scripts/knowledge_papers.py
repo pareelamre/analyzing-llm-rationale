@@ -34,9 +34,20 @@ def main(argv=None) -> int:
     parser.add_argument("--per-week", type=int, default=papers.PER_WEEK)
     parser.add_argument("--backfill-credits", type=int, default=None,
                         help="OpenAlex credits for the back catalogue this run (0 skips it)")
+    parser.add_argument("--search", metavar="WORDS", help="search the collected papers instead of collecting (title and abstract)")
+    parser.add_argument("--k", type=int, default=10, help="how many papers --search shows")
+    parser.add_argument("--since", type=int, help="--search: published in this year or later")
+    parser.add_argument("--open", action="store_true", dest="open_only", help="--search: only papers with a PDF link")
     args = parser.parse_args(argv)
     root = Path(args.kb).expanduser()
     today = datetime.now(timezone.utc).date()
+    if args.search:
+        index = papers.PaperIndex(papers.all_cards(root))
+        for c in index.search(args.search, k=args.k, since=args.since, open_only=args.open_only):
+            print(f"- {c['title']} ({str(c.get('published') or '')[:4]}, {c.get('venue') or 'no venue'}; "
+                  f"{', '.join(c.get('topics') or []) or 'no topic'}) {c['id']} {c.get('url') or ''}")
+            print("  " + " ".join(str(c.get("abstract") or "").split())[:400])
+        return 0
 
     result = papers.collect(root, watch.Crawler(), today)
     rows = [f"| {name} | {r['status']} | {r.get('papers', '')} | {r.get('new', '')} | {r.get('why', '')} |"

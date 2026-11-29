@@ -36,6 +36,7 @@ import gzip
 import json
 import os
 import re
+import sqlite3
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -115,6 +116,8 @@ UNREVIEWED = re.compile(r"zenodo|figshare|researchgate|qeios|preprints\.org|auth
 KEEP_TYPES = {"article", "preprint", "review", "book-chapter"}
 READ_WINDOW_DAYS = 21
 ABSTRACT_CHARS = 2000
+#: A word in a search query (letters and digits, so "2026" and "put-call" parts count).
+WORDS = re.compile(r"[a-z0-9]+")
 
 FORECASTING = re.compile(
     r"\b(forecast\w*|nowcast\w*|prediction markets?|betting markets?|predictive distributions?|"
@@ -348,6 +351,44 @@ def all_cards(root: Path) -> list[dict]:
         with gzip.open(p, "rt", encoding="utf-8") as fh:
             cards += [json.loads(line) for line in fh if line.strip()]
     return cards
+
+
+class PaperIndex:
+    """Full-text search over every paper card (title and abstract), for finding ideas to test.
+
+    It is a library to look things up in, not evidence for a forecast: abstracts are unreviewed, so
+    nothing from it enters ``/predict`` or a trade directly. A paper's idea reaches the fund only through
+    its own pre-registered test. Building it over 20,000 cards takes under a second."""
+
+    def __init__(self, cards: Sequence[Mapping[str, Any]]) -> None:
+        self.cards = list(cards)
+        self.db = sqlite3.connect(":memory:")
+        self.db.execute("CREATE VIRTUAL TABLE c USING fts5(title, abstract, tokenize='porter unicode61')")
+        self.db.executemany("INSERT INTO c(rowid, title, abstract) VALUES (?, ?, ?)",
+                            [(i + 1, c.get("title") or "", c.get("abstract") or "") for i, c in enumerate(self.cards)])
+
+    def search(self, text: str, *, k: int = 10, since: Optional[int] = None, open_only: bool = False) -> list[dict[str, Any]]:
+        """The best matching cards. Words must all appear; if none do, any of them may. ``since`` keeps
+        papers published in that year or later, ``open_only`` those with a PDF link."""
+        words = [w for w in WORDS.findall(text.lower()) if len(w) > 1]
+        if not words:
+            return []
+        quoted = [f'"{w}"' for w in words]
+        for query in (" AND ".join(quoted), " OR ".join(quoted)):
+            hits = self.db.execute("SELECT rowid, bm25(c, 3.0, 1.0) AS s FROM c WHERE c MATCH ? ORDER BY s LIMIT ?",
+                                   (query, k * 8)).fetchall()
+            out = []
+            for rowid, s in hits:
+                card = self.cards[rowid - 1]
+                year = int(str(card.get("published") or "0")[:4] or 0)
+                if (since and year < since) or (open_only and not card.get("pdf_url")):
+                    continue
+                out.append({**card, "rank": round(-s, 2)})
+                if len(out) == k:
+                    break
+            if out:
+                return out
+        return []
 
 
 def collect(root: Path, crawler: watch.Crawler, today: date) -> dict[str, Any]:

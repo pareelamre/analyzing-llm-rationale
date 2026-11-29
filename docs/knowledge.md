@@ -174,6 +174,10 @@ Two jobs in the data repo keep the base growing toward what Foresea is asked:
   newest first, a credit budget per run; cards in `papers/backfill/*.jsonl.gz`). Without an OpenAlex key
   a window must fit on one page of 200 works and the free budget is $0.10 a day per IP address; with a free
   key in `OPENALEX_API_KEY` it pages and goes faster. At most three of the six weekly reads are old papers.
+  **Search** (`python scripts/knowledge_papers.py --kb DIR --search "commodity futures carry" [--since YEAR]
+  [--open]`, `papers.PaperIndex`): full text over every collected card, for finding ideas to test. Abstracts are
+  unreviewed, so nothing from the search enters `/predict` or a trade; an idea reaches the fund only through its own
+  pre-registered test (the Tuesday ideas step uses it).
   First run (2026-11-28, a Saturday with empty arXiv feeds): 290 cards. **Mondays**: the six best
   unread papers with an open PDF whose main topic is core to Foresea (prediction markets, LLM
   forecasting, calibration, pairs, commodities, options) go to `inbox.jsonl` as reports, so the
