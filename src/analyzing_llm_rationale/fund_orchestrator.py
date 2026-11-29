@@ -68,6 +68,12 @@ MIN_LEAD_DAYS = 1.0
 #: edge per dollar: on a 6c contract a 2-point gap reads as a 30% edge, yet it is noise for a
 #: model with no graded record. Exits need the same gap as entries.
 MIN_GAP = 0.05
+#: Graceful exits (docs/fund.md, 2026-11-29): a prediction-market side at or below this share of its
+#: entry price on two checks at least this far apart is sold, whatever the trading window. Nothing is
+#: sold for pennies.
+EXIT_FRACTION = 0.5
+EXIT_CONFIRM_MINUTES = 60
+EXIT_MIN_PRICE = 0.02
 #: Option structures (fund_options): the most one may lose, as a share of the fund at trust
 #: 0.25 (it scales with trust like the pairs budget), and the most all of them together may.
 OPTION_RISK = 0.02
@@ -364,6 +370,42 @@ def legacy_pair_signals(tracker: Mapping[str, Any], universe_pairs: Sequence[Map
             signals.append(Signal(analyst=analyst, instrument=dict(pair[leg]), side=side, price=0.0,
                                   edge=edge, trust=trust * size, facts=facts, pair_key=pair["key"]))
     return signals, skipped
+
+
+def graceful_exits(snapshot: Mapping[str, Any], watch: Mapping[str, Mapping[str, Any]], now: datetime, *,
+                   owner_holds: Sequence[Mapping[str, Any]] = ()) -> tuple[list[Order], dict[str, dict]]:
+    """Sales of held prediction-market sides that have lost half their price, and the new watch list.
+
+    The rule (docs/fund.md, "Graceful exits"): at or below EXIT_FRACTION of the entry price on two
+    checks at least EXIT_CONFIRM_MINUTES apart. ``watch`` maps "instrument|side" to when a side was
+    first seen below the level (the last board's ``exit_watch``). A side that recovers leaves the watch.
+    Option spreads, futures pairs, sides already worth pennies and markets the owner holds
+    (``owner_holds`` entries with an ``instrument_id``) are left alone."""
+    held = {h.get("instrument_id") for h in owner_holds if h.get("instrument_id")}
+    orders: list[Order] = []
+    out: dict[str, dict] = {}
+    for pos in snapshot.get("positions") or []:
+        entry, mark = float(pos.get("entry_price") or 0.0), pos.get("mark")
+        if pos.get("kind") != "binary" or mark is None or entry <= 0 or not float(pos.get("quantity") or 0):
+            continue
+        mark, key = float(mark), f"{pos['instrument_id']}|{pos['side']}"
+        if pos["instrument_id"] in held or mark > EXIT_FRACTION * entry or mark < EXIT_MIN_PRICE:
+            continue
+        since = str((watch.get(key) or {}).get("since") or now.isoformat())
+        out[key] = {"since": since, "entry_price": entry, "mark": mark}
+        waited = (now - datetime.fromisoformat(since)).total_seconds()
+        if key not in watch or waited < EXIT_CONFIRM_MINUTES * 60:
+            continue
+        level = EXIT_FRACTION * entry
+        orders.append(Order("sell", {"id": pos["instrument_id"], "label": pos.get("label")}, pos["side"],
+                            pos["quantity"], mark, "exit", pos.get("attribution") or {},
+                            [_fact("position", f"{pos['side']} {pos.get('label') or pos['instrument_id']}", "fund ledger"),
+                             _fact("entry price", _cents(entry), "fund ledger"),
+                             _fact("price now", _cents(mark), "order book"),
+                             _fact("exit level", f"{_cents(level)}, half the entry price", "risk limits"),
+                             _fact("below it since", since[:16].replace("T", " ") + " UTC", "risk limits")],
+                            reason="price at or below half its entry on two checks in a row: out before it can lose the rest"))
+    return orders, out
 
 
 def pair_exit_reason(row: Mapping[str, Any], entry: Mapping[str, Any], *, rv_rule: Optional[Mapping[str, Any]],

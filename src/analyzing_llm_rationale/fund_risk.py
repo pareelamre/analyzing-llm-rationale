@@ -14,8 +14,9 @@ Every position and every new order now has a worst-case loss:
 
 New orders are sized so one position's worst case is at most MAX_LOSS_PER_POSITION of the
 fund, and so the worst cases of everything held stay under MAX_LOSS_TOTAL. Held positions are
-never sold by these rules: selling a prediction market at its bid on a scare locks in the loss
-(the Millennium market can still settle No). Instead `review` flags them on the board.
+not sold by the limits themselves: selling a prediction market at its bid on a scare locks in the
+loss (the Millennium market can still settle No). `review` flags them on the board, and the
+orchestrator's graceful exits (fund_orchestrator.graceful_exits) sell a side that has lost half its price.
 """
 from __future__ import annotations
 

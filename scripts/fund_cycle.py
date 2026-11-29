@@ -83,6 +83,8 @@ OWNER_ACTIONS_PATH = ROOT / "configs" / "fund_owner_actions.json"
 CORRECTIONS_PATH = ROOT / "configs" / "fund_corrections.json"
 #: Trades alone (at the marks the cycle used) should barely move the fund's value: fees and the
 #: gap between a fill and its mark. A bigger move is an accounting error, and the cycle trades nothing.
+#: A market left by a graceful exit is not bought again for this long.
+EXIT_KEEP_OUT_DAYS = 30
 ACCOUNTING_TOLERANCE = float(os.environ.get("FUND_ACCOUNTING_TOLERANCE", "0.02"))
 CHECKS_PATH = ROOT / "static" / "fund_rationale_checks.json"
 #: Rationale checks older than this no longer describe a live forecast.
@@ -503,6 +505,71 @@ def _sessions_since(stamp: str, today: date) -> int:
     return sum(1 for d in range((today - start).days) if (start + timedelta(days=d + 1)).weekday() < 5)
 
 
+def place_orders(conn: sqlite3.Connection, orders: list, snapshot: dict, quotes: dict, rates: dict[str, float],
+                 now: datetime, stamp: str) -> tuple[list[dict], list[dict]]:
+    """Carry out ``orders`` at their own prices inside the books check: (executed, passed with why)."""
+    executed: list[dict] = []
+    passed: list[dict] = []
+    writer = note_writer()
+    cycle_id = f"fund-{now:%Y%m%dT%H%M}"
+    value_before = ledger.nav(conn, FUND_ID, quotes, rates)["nav_usd"]
+    conn.execute("SAVEPOINT fund_orders")
+    for order in orders:
+        body = dataclasses.asdict(order)
+        note = fund_notes.write_note(body, writer)
+        rate = rates.get(order.instrument.get("currency", "USD"), 1.0)
+        try:
+            if order.action == "buy":
+                fee = fw.kalshi_fee(order.price) * order.quantity if order.instrument.get("venue") == "kalshi" else 0.0
+                ledger.buy(conn, FUND_ID, order.instrument, order.side, order.quantity, order.price, fx=rate,
+                           fee_usd=fee, attribution=order.attribution, purpose=order.purpose,
+                           pair_key=order.pair_key, cycle_id=cycle_id, now=stamp, **note)
+            else:
+                held = next(p for p in snapshot["positions"]
+                            if p["instrument_id"] == order.instrument["id"] and p["side"] == order.side)
+                ledger.sell(conn, FUND_ID, order.instrument["id"], order.side, order.quantity, order.price,
+                            fx=rates.get(held.get("currency", "USD"), rate), purpose=order.purpose,
+                            pair_key=order.pair_key, cycle_id=cycle_id, now=stamp, **note)
+            executed.append({**body, **note})
+        except (ledger.LedgerError, StopIteration) as exc:
+            passed.append({"instrument": order.instrument["id"], "reason": str(exc)})
+    why_not = accounting_check(value_before, ledger.nav(conn, FUND_ID, quotes, rates)["nav_usd"])
+    if why_not:
+        conn.execute("ROLLBACK TO fund_orders")
+        print(f"  {why_not}", file=sys.stderr)
+        passed += [{"instrument": o["instrument"]["id"], "label": o["instrument"].get("label"), "reason": why_not}
+                   for o in executed]
+        executed = []
+    conn.execute("RELEASE fund_orders")
+    conn.commit()
+    return executed, passed
+
+
+def recent_exits(board: dict, now: datetime) -> list[dict]:
+    """Graceful exits of the last EXIT_KEEP_OUT_DAYS, from the last published board."""
+    out = []
+    for e in board.get("exited") or []:
+        ts = _instant(e.get("ts"))
+        if ts is not None and now - ts <= timedelta(days=EXIT_KEEP_OUT_DAYS):
+            out.append(e)
+    return out
+
+
+def keep_out(signals: list, exits: list[dict], now: datetime) -> tuple[list, list[dict]]:
+    """Signals on markets the fund left by a graceful exit are held back, with why."""
+    gone = {e["instrument_id"]: e for e in exits}
+    kept, left = [], []
+    for s in signals:
+        e = gone.get(s.instrument["id"])
+        if e is None:
+            kept.append(s)
+        else:
+            left.append({"instrument": s.instrument["id"], "label": s.instrument.get("label"),
+                         "reason": f"left on {str(e['ts'])[:10]} by a graceful exit; not bought again for "
+                                   f"{EXIT_KEEP_OUT_DAYS} days"})
+    return kept, left
+
+
 def accounting_check(value_before: float, value_after: float) -> Optional[str]:
     """Why a cycle's trades must be undone, or None. Trading at the cycle's own marks barely moves
     the fund's value (fees, fills off the mark); a bigger move is a booking error, such as a rupee
@@ -565,6 +632,7 @@ def run(now: Optional[datetime] = None) -> dict:
     quotes.update(fo.structure_quotes({k: v for k, v in option_specs.items() if v.get("legs")}, quote_fn))
     snapshot = ledger.nav(conn, FUND_ID, quotes, rates)
 
+    prior_exits = recent_exits(_load_json(PAYLOAD_PATH), now)
     can_trade, why = trading_window(conn, now)
     executed, passed = [], []
     rolled, roll_waiting = [], []
@@ -607,6 +675,9 @@ def run(now: Optional[datetime] = None) -> dict:
         option_skips += unfunded
         signals, closed = fh.gate(signals, quotes, now, calendar)
         option_skips += closed
+        # A market left by a graceful exit is not bought again for a while.
+        signals, left = keep_out(signals, prior_exits, now)
+        option_skips += left
         result = orch.plan(snapshot, signals, quotes, hedges, forecasts=forecasts, held_pairs=held_pairs,
                            pair_rows=pair_rows, rates=rates, rv_rule=rv_rule, entries=not is_check(now),
                            option_values={k: v for k, v in options["values"].items() if k not in sleeve_ids},
@@ -616,39 +687,26 @@ def run(now: Optional[datetime] = None) -> dict:
         # Exits and hedges wait for their venue too; a pair's legs go or stay together.
         orders, closed = fh.gate(result["orders"], quotes, now, calendar)
         passed = result["passed"] + closed
-        writer = note_writer()
-        cycle_id = f"fund-{now:%Y%m%dT%H%M}"
-        value_before = ledger.nav(conn, FUND_ID, quotes, rates)["nav_usd"]
-        conn.execute("SAVEPOINT fund_orders")
-        for order in orders:
-            body = dataclasses.asdict(order)
-            note = fund_notes.write_note(body, writer)
-            rate = rates.get(order.instrument.get("currency", "USD"), 1.0)
-            try:
-                if order.action == "buy":
-                    fee = fw.kalshi_fee(order.price) * order.quantity if order.instrument.get("venue") == "kalshi" else 0.0
-                    ledger.buy(conn, FUND_ID, order.instrument, order.side, order.quantity, order.price, fx=rate,
-                               fee_usd=fee, attribution=order.attribution, purpose=order.purpose,
-                               pair_key=order.pair_key, cycle_id=cycle_id, now=stamp, **note)
-                else:
-                    held = next(p for p in snapshot["positions"]
-                                if p["instrument_id"] == order.instrument["id"] and p["side"] == order.side)
-                    ledger.sell(conn, FUND_ID, order.instrument["id"], order.side, order.quantity, order.price,
-                                fx=rates.get(held.get("currency", "USD"), rate), purpose=order.purpose,
-                                pair_key=order.pair_key, cycle_id=cycle_id, now=stamp, **note)
-                executed.append({**body, **note})
-            except (ledger.LedgerError, StopIteration) as exc:
-                passed.append({"instrument": order.instrument["id"], "reason": str(exc)})
-        why_not = accounting_check(value_before, ledger.nav(conn, FUND_ID, quotes, rates)["nav_usd"])
-        if why_not:
-            conn.execute("ROLLBACK TO fund_orders")
-            print(f"  {why_not}", file=sys.stderr)
-            passed += [{"instrument": o["instrument"]["id"], "label": o["instrument"].get("label"), "reason": why_not}
-                       for o in executed]
-            executed = []
-        conn.execute("RELEASE fund_orders")
-        conn.commit()
+        executed, missed = place_orders(conn, orders, snapshot, quotes, rates, now, stamp)
+        passed += missed
         snapshot = ledger.nav(conn, FUND_ID, quotes, rates)
+
+    # Prediction-market sides that have lost half their price leave on any cycle (docs/fund.md, "Graceful exits"):
+    # their venues never close, and waiting for the trading window is how a loss becomes total.
+    exit_watch: dict = {}
+    if os.environ.get("FUND_GRACEFUL_EXITS", "1") == "1":
+        exit_orders, exit_watch = orch.graceful_exits(snapshot, _load_json(PAYLOAD_PATH).get("exit_watch") or {}, now,
+                                                      owner_holds=_load_json(OWNER_ACTIONS_PATH).get("holds") or [])
+        exit_orders, closed = fh.gate(exit_orders, quotes, now, calendar)
+        passed += closed
+        if exit_orders:
+            done, missed = place_orders(conn, exit_orders, snapshot, quotes, rates, now, stamp)
+            executed += done
+            passed += missed
+            snapshot = ledger.nav(conn, FUND_ID, quotes, rates)
+            for o in done:
+                exit_watch.pop(f"{o['instrument']['id']}|{o['side']}", None)
+                prior_exits.append({"instrument_id": o["instrument"]["id"], "side": o["side"], "ts": stamp})
 
     guard = record_guard(conn, guard, now, stamp)
     ledger.record_nav(conn, snapshot, now=stamp)
@@ -675,6 +733,8 @@ def run(now: Optional[datetime] = None) -> dict:
                           "risk_per_structure": orch.OPTION_RISK * _scale(card, PUT_SLEEVE),
                           "class_cap": orch.OPTION_CLASS_CAP}
     # Each position's worst case and alerts against the last published board (fund_risk).
+    payload["exit_watch"] = exit_watch  # sides at or below half their price, waiting for a second check
+    payload["exited"] = prior_exits  # markets left by a graceful exit, kept out for EXIT_KEEP_OUT_DAYS
     payload["risk"] = fund_risk.review(snapshot, previous=_load_json(PAYLOAD_PATH))
     payload["owner_actions"] = _load_json(OWNER_ACTIONS_PATH).get("trims") or []
     payload["corrections"] = ledger.corrections(conn, FUND_ID)
