@@ -1818,6 +1818,23 @@ treated as held in three-month US Treasury bills: interest accrues daily at FRED
 (`fund_cash.py`), on paper. It is credited to cash, recorded in `fund_interest`, shown apart on the board
 (`cash_yield`), and never counted as trading profit or in any analyst's attribution. Money leaves for trades as before.
 
+## Volatility-premium timing for the put spreads (pre-registered 2026-11-30, before any result)
+
+**Why.** The owner wants the papers' knowledge to improve the Nifty option and commodity trading. Papers on the
+variance risk premium say selling options pays when implied volatility sits above realized. The sleeve sells every
+time, so the question is whether a simple filter would help it.
+
+**Rule.** At each decision day of the put-spread tests, the spread is "on premium" when that day's implied volatility
+(India VIX, times the candidate/Nifty realized ratio for Bank Nifty; VXN for the Nasdaq-100) is above the index's own
+realized volatility over the 20 sessions to that day. No threshold is fitted.
+
+**Data.** The same trades as the published tests: Nasdaq-100 (VXN, 2001-2026), Nifty and Bank Nifty, through 2026-11-27
+(`scripts/fund_put_vrp_timing_eval.py`).
+
+**Verdict.** GO only if, on each of the three, the mean return of the on-premium trades is at least 2 points per rupee
+above the mean of all trades, the pooled 95% interval of that difference (4,000 bootstrap draws over trades) is
+entirely above zero, and at least half of the trades stay. Otherwise NO-GO: the sleeve keeps selling every time.
+
 ## Graceful exits from losing positions (pre-registered 2026-11-29, before any price was read)
 
 **Why.** The owner asked that "there will be cases in the future where the positions we take might go
