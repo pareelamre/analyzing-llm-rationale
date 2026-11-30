@@ -13,16 +13,16 @@
     },
     "unrealized": {
       "agent_transfer": -27.0924,
-      "blend_model": -31.6345,
+      "blend_model": -29.2547,
       "event_model": 59.0089,
-      "pairs_model": -20.3776,
-      "put_premium": 51.5171
+      "pairs_model": -15.1417,
+      "put_premium": 52.7164
     }
   },
   "by_asset_class": {
-    "commodity": 956.5581,
-    "event": 2141.2055,
-    "option": 521.0051
+    "commodity": 961.794,
+    "event": 2143.5853,
+    "option": 522.2044
   },
   "cash_usd": 5835.4568,
   "cash_yield": {
@@ -1409,53 +1409,31 @@
     {
       "nav_usd": 9454.2255,
       "ts": "2026-11-30T04:01:09.592505+00:00"
+    },
+    {
+      "nav_usd": 9463.0405,
+      "ts": "2026-11-30T06:01:24.191603+00:00"
     }
   ],
   "cycle": {
-    "orders": 2,
-    "passed": [
-      {
-        "instrument": "mcx:ALUMINI",
-        "label": "Aluminium (MCX ALUMINI)",
-        "reason": "waiting to roll: no price from this session yet on the contract held"
-      },
-      {
-        "instrument": "mcx:COPPER",
-        "label": "Copper (MCX COPPER)",
-        "reason": "waiting to roll: no price from this session yet on the contract held"
-      },
-      {
-        "instrument": "copper-aluminium",
-        "label": "copper-aluminium",
-        "reason": "owner hold hold-copper-aluminium-2026-11-23: kept open although this trade needs the price ratio to move further from its 10-year normal (z +1.61): relative value says Copper is the dear leg, the one this trade holds"
-      }
-    ],
+    "orders": 0,
+    "passed": [],
     "seeded": null,
-    "signals": 2,
+    "signals": 4,
     "skipped": [
       {
         "instrument": "polymarket:israel-x-iran-ceasefire-continues-through-november-30",
         "label": "Israel x Iran ceasefire continues through November 30?",
         "reason": "closes within a day"
-      },
-      {
-        "instrument": "mcx:COPPER",
-        "label": "Copper (MCX COPPER)",
-        "reason": "no MCX price from this session yet"
-      },
-      {
-        "instrument": "mcx:ALUMINI",
-        "label": "Aluminium (MCX ALUMINI)",
-        "reason": "no MCX price from this session yet"
       }
     ],
-    "traded": true,
-    "window": "in window"
+    "traded": false,
+    "window": "11:31 IST is outside the trading hours"
   },
   "exit_watch": {},
   "exited": [],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-11-30T04:01:09.592505+00:00",
+  "generated_at": "2026-11-30T06:01:24.191603+00:00",
   "guard": {
     "board": 32,
     "checked": 32,
@@ -1657,7 +1635,7 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9454.2255,
+  "nav_usd": 9463.0405,
   "net_exposure_by_underlying": {
     "aluminium": -252.1122,
     "copper": 252.1122,
@@ -1717,16 +1695,16 @@
       "instrument_id": "mcx:ALUMINI",
       "kind": "linear",
       "label": "Aluminium (MCX ALUMINI)",
-      "mark": 321.8,
+      "mark": 315.0,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": 5.2811,
+      "pnl_usd": 10.5622,
       "quantity": 0.0722045798525614,
       "side": "SHORT",
       "underlying": "aluminium",
-      "value_usd": 257.3933,
+      "value_usd": 262.6744,
       "venue": "mcx"
     },
     {
@@ -1740,16 +1718,16 @@
       "instrument_id": "mcx:COPPER",
       "kind": "linear",
       "label": "Copper (MCX COPPER)",
-      "mark": 1176.85,
+      "mark": 1172.0,
       "marked": true,
       "multiplier": 2500.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": -25.6587,
+      "pnl_usd": -26.6047,
       "quantity": 0.007253569226399168,
       "side": "LONG",
       "underlying": "copper",
-      "value_usd": 226.4535,
+      "value_usd": 225.5075,
       "venue": "mcx"
     },
     {
@@ -1763,16 +1741,16 @@
       "instrument_id": "mcx:LEADMINI",
       "kind": "linear",
       "label": "Lead (MCX LEADMINI)",
-      "mark": 194.35,
+      "mark": 194.3,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 0.0,
+      "pnl_usd": -0.0608,
       "quantity": 0.1130653725523496,
       "side": "LONG",
       "underlying": "lead",
-      "value_usd": 236.3556,
+      "value_usd": 236.2948,
       "venue": "mcx"
     },
     {
@@ -1786,16 +1764,16 @@
       "instrument_id": "mcx:ZINCMINI",
       "kind": "linear",
       "label": "Zinc (MCX ZINCMINI)",
-      "mark": 368.7,
+      "mark": 367.2,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": -0.0,
+      "pnl_usd": 0.9616,
       "quantity": 0.05959928168036112,
       "side": "SHORT",
       "underlying": "zinc",
-      "value_usd": 236.3556,
+      "value_usd": 237.3172,
       "venue": "mcx"
     },
     {
@@ -1924,16 +1902,16 @@
       "instrument_id": "kalshi:KXZELENSKYPUTIN-29-VPUT",
       "kind": "binary",
       "label": "Volodymyr Zelenskyy and Vladimir Putin meet before Jan 20, 2029?",
-      "mark": 0.55,
+      "mark": 0.56,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-27T04:01:17.177237+00:00",
       "pair_key": null,
-      "pnl_usd": 4.2282,
+      "pnl_usd": 4.9328,
       "quantity": 70.46919089135656,
       "side": "NO",
       "underlying": "kalshi:KXZELENSKYPUTIN-29-VPUT",
-      "value_usd": 38.7581,
+      "value_usd": 39.4627,
       "venue": "kalshi"
     },
     {
@@ -1993,16 +1971,16 @@
       "instrument_id": "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
       "kind": "binary",
       "label": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-      "mark": 0.12,
+      "mark": 0.128,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-21T08:00:47.529834+00:00",
       "pair_key": null,
-      "pnl_usd": -5.2803,
+      "pnl_usd": -3.9602,
       "quantity": 165.0078676801452,
       "side": "YES",
       "underlying": "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
-      "value_usd": 19.8009,
+      "value_usd": 21.121,
       "venue": "polymarket"
     },
     {
@@ -2039,16 +2017,16 @@
       "instrument_id": "polymarket:will-magdalena-andersson-be-the-next-prime-minister-of-sweden",
       "kind": "binary",
       "label": "Will Magdalena Andersson be the next Prime Minister of Sweden?",
-      "mark": 0.989,
+      "mark": 0.993,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-26T04:00:57.944497+00:00",
       "pair_key": null,
-      "pnl_usd": 22.9902,
+      "pnl_usd": 23.3453,
       "quantity": 88.76525173135458,
       "side": "NO",
       "underlying": "polymarket:will-magdalena-andersson-be-the-next-prime-minister-of-sweden",
-      "value_usd": 87.7888,
+      "value_usd": 88.1439,
       "venue": "polymarket"
     },
     {
@@ -2108,16 +2086,16 @@
       "instrument_id": "nse_fo:BANKNIFTY:put_spread:2026-12-29:59300/57000",
       "kind": "option",
       "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-      "mark": 2203.489,
+      "mark": 2211.963,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": null,
-      "pnl_usd": 22.176,
+      "pnl_usd": 23.2962,
       "quantity": 12.289880162631071,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 291.2798,
+      "value_usd": 292.4,
       "venue": "nse_fo"
     },
     {
@@ -2131,16 +2109,16 @@
       "instrument_id": "nse_fo:NIFTY:put_spread:2026-12-08:24350/23600",
       "kind": "option",
       "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-      "mark": 746.424,
+      "mark": 746.6809999999999,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-10T20:01:18.295272+00:00",
       "pair_key": null,
-      "pnl_usd": 29.3411,
+      "pnl_usd": 29.4202,
       "quantity": 28.613537030612367,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 229.7254,
+      "value_usd": 229.8045,
       "venue": "nse_fo"
     }
   ],
@@ -2198,7 +2176,7 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -5.458,
+  "return_pct": -5.37,
   "risk": {
     "alerts": [
       {
@@ -2228,7 +2206,7 @@
       {
         "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
         "side": "NO",
-        "worst_case_share": 0.0314
+        "worst_case_share": 0.0313
       },
       {
         "label": "US announces end of Iranian blockade by November 30, 2026?",
@@ -2238,17 +2216,17 @@
       {
         "label": "Will 3 mg THC beverages qualify as hemp under federal law on Dec 10, 2026?",
         "side": "YES",
-        "worst_case_share": 0.0309
+        "worst_case_share": 0.0308
       },
       {
         "label": "Will the official trailer for Spider-Man: Beyond the Spider-Verse be released Worldwide before Dec 1, 2026?",
         "side": "NO",
-        "worst_case_share": 0.0306
+        "worst_case_share": 0.0305
       },
       {
         "label": "Will Delcy Rodr\u00edguez be the leader of Venezuela end of 2026?",
         "side": "NO",
-        "worst_case_share": 0.0306
+        "worst_case_share": 0.0305
       }
     ],
     "positions": [
@@ -2259,7 +2237,7 @@
         "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
         "pnl_usd": 4.27,
         "side": "NO",
-        "worst_case_share": 0.0314,
+        "worst_case_share": 0.0313,
         "worst_case_usd": 296.6
       },
       {
@@ -2274,23 +2252,23 @@
       },
       {
         "alerts": [],
+        "entry_worst_case_usd": 269.1,
+        "kind": "option",
+        "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
+        "pnl_usd": 23.3,
+        "side": "BULL",
+        "worst_case_share": 0.0309,
+        "worst_case_usd": 292.4
+      },
+      {
+        "alerts": [],
         "entry_worst_case_usd": 261.95,
         "kind": "binary",
         "label": "Will 3 mg THC beverages qualify as hemp under federal law on Dec 10, 2026?",
         "pnl_usd": 29.77,
         "side": "YES",
-        "worst_case_share": 0.0309,
-        "worst_case_usd": 291.71
-      },
-      {
-        "alerts": [],
-        "entry_worst_case_usd": 269.1,
-        "kind": "option",
-        "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-        "pnl_usd": 22.18,
-        "side": "BULL",
         "worst_case_share": 0.0308,
-        "worst_case_usd": 291.28
+        "worst_case_usd": 291.71
       },
       {
         "alerts": [],
@@ -2299,7 +2277,7 @@
         "label": "Will Delcy Rodr\u00edguez be the leader of Venezuela end of 2026?",
         "pnl_usd": -9.53,
         "side": "NO",
-        "worst_case_share": 0.0306,
+        "worst_case_share": 0.0305,
         "worst_case_usd": 288.94
       },
       {
@@ -2309,7 +2287,7 @@
         "label": "Will the official trailer for Spider-Man: Beyond the Spider-Verse be released Worldwide before Dec 1, 2026?",
         "pnl_usd": 3.07,
         "side": "NO",
-        "worst_case_share": 0.0306,
+        "worst_case_share": 0.0305,
         "worst_case_usd": 288.83
       },
       {
@@ -2319,7 +2297,7 @@
         "label": "Strait of Hormuz traffic returns to normal by December 31?",
         "pnl_usd": 19.83,
         "side": "NO",
-        "worst_case_share": 0.0298,
+        "worst_case_share": 0.0297,
         "worst_case_usd": 281.41
       },
       {
@@ -2327,10 +2305,10 @@
         "entry_worst_case_usd": 200.38,
         "kind": "option",
         "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-        "pnl_usd": 29.34,
+        "pnl_usd": 29.42,
         "side": "BULL",
         "worst_case_share": 0.0243,
-        "worst_case_usd": 229.73
+        "worst_case_usd": 229.8
       },
       {
         "alerts": [],
@@ -2339,7 +2317,7 @@
         "label": "Will Mojtaba Khamenei be head of state in Iran end of 2026?",
         "pnl_usd": -71.44,
         "side": "NO",
-        "worst_case_share": 0.0217,
+        "worst_case_share": 0.0216,
         "worst_case_usd": 204.79
       },
       {
@@ -2347,60 +2325,60 @@
         "entry_worst_case_usd": 64.8,
         "kind": "binary",
         "label": "Will Magdalena Andersson be the next Prime Minister of Sweden?",
-        "pnl_usd": 22.99,
+        "pnl_usd": 23.35,
         "side": "NO",
         "worst_case_share": 0.0093,
-        "worst_case_usd": 87.79
+        "worst_case_usd": 88.14
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 34.53,
         "kind": "binary",
         "label": "Volodymyr Zelenskyy and Vladimir Putin meet before Jan 20, 2029?",
-        "pnl_usd": 4.23,
+        "pnl_usd": 4.93,
         "side": "NO",
-        "worst_case_share": 0.0041,
-        "worst_case_usd": 38.76
+        "worst_case_share": 0.0042,
+        "worst_case_usd": 39.46
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 37.82,
         "kind": "linear",
         "label": "Aluminium (MCX ALUMINI)",
-        "pnl_usd": 5.28,
+        "pnl_usd": 10.56,
         "side": "SHORT",
-        "worst_case_share": 0.0041,
-        "worst_case_usd": 38.61
-      },
-      {
-        "alerts": [],
-        "entry_worst_case_usd": 35.45,
-        "kind": "linear",
-        "label": "Lead (MCX LEADMINI)",
-        "pnl_usd": 0.0,
-        "side": "LONG",
-        "worst_case_share": 0.0037,
-        "worst_case_usd": 35.45
+        "worst_case_share": 0.0042,
+        "worst_case_usd": 39.4
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Zinc (MCX ZINCMINI)",
-        "pnl_usd": 0.0,
+        "pnl_usd": 0.96,
         "side": "SHORT",
+        "worst_case_share": 0.0038,
+        "worst_case_usd": 35.6
+      },
+      {
+        "alerts": [],
+        "entry_worst_case_usd": 35.45,
+        "kind": "linear",
+        "label": "Lead (MCX LEADMINI)",
+        "pnl_usd": -0.06,
+        "side": "LONG",
         "worst_case_share": 0.0037,
-        "worst_case_usd": 35.45
+        "worst_case_usd": 35.44
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 37.82,
         "kind": "linear",
         "label": "Copper (MCX COPPER)",
-        "pnl_usd": -25.66,
+        "pnl_usd": -26.6,
         "side": "LONG",
         "worst_case_share": 0.0036,
-        "worst_case_usd": 33.97
+        "worst_case_usd": 33.83
       },
       {
         "alerts": [],
@@ -2417,10 +2395,10 @@
         "entry_worst_case_usd": 25.08,
         "kind": "binary",
         "label": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-        "pnl_usd": -5.28,
+        "pnl_usd": -3.96,
         "side": "YES",
-        "worst_case_share": 0.0021,
-        "worst_case_usd": 19.8
+        "worst_case_share": 0.0022,
+        "worst_case_usd": 21.12
       },
       {
         "alerts": [],
@@ -2445,8 +2423,8 @@
         "worst_case_usd": 0.0
       }
     ],
-    "worst_case_total_share": 0.2968,
-    "worst_case_total_usd": 2805.7
+    "worst_case_total_share": 0.297,
+    "worst_case_total_usd": 2810.05
   },
   "scorecard": {
     "retired_records": [
