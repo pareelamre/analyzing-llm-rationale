@@ -1853,6 +1853,63 @@ bought or sold at a fair price. The rule fixed beforehand keeps the sleeve at tw
 again in the future: the return test stands, and liquidity is the part that can change. (A first version of the
 script matched the held spreads by exact day and found no overlap; the correlations above price the Nifty and
 Bank Nifty spreads on each candidate's own decision days. The verdicts did not change.)
+## Volatility-premium timing for the put spreads (pre-registered 2026-11-30, before any result)
+
+**Why.** The owner wants the papers' knowledge to improve the Nifty option and commodity trading. Papers on the
+variance risk premium say selling options pays when implied volatility sits above realized. The sleeve sells every
+time, so the question is whether a simple filter would help it.
+
+**Rule.** At each decision day of the put-spread tests, the spread is "on premium" when that day's implied volatility
+(India VIX, times the candidate/Nifty realized ratio for Bank Nifty; VXN for the Nasdaq-100) is above the index's own
+realized volatility over the 20 sessions to that day. No threshold is fitted.
+
+**Data.** The same trades as the published tests: Nasdaq-100 (VXN, 2001-2026), Nifty and Bank Nifty, through 2026-11-27
+(`scripts/fund_put_vrp_timing_eval.py`).
+
+**Verdict.** GO only if, on each of the three, the mean return of the on-premium trades is at least 2 points per rupee
+above the mean of all trades, the pooled 95% interval of that difference (4,000 bootstrap draws over trades) is
+entirely above zero, and at least half of the trades stay. Otherwise NO-GO: the sleeve keeps selling every time.
+
+### Result (2026-11-30): NO-GO
+
+| | Trades (kept) | Mean, every trade | Mean, on premium | Difference | Mean, off premium |
+|---|---|---|---|---|---|
+| Nasdaq-100 | 283 (220) | +10.3% | +12.9% | **+2.6 points** | +1.3% |
+| Nifty | 194 (171) | +7.1% | +8.9% | +1.8 points | -6.2% |
+| Bank Nifty | 195 (162) | +6.8% | +7.7% | +0.9 points | +2.4% |
+
+Pooled difference 95% interval +0.3 to +3.4 points: the effect is positive in every index, but the rule asked for at
+least 2 points on each and only the Nasdaq-100 reached it. The skipped trades also earned little rather than losing
+(except Nifty's), so filtering would mostly give up trades: the sum earned is a bit lower, not higher. The sleeve keeps
+selling every time. (Nifty's -6.2% on 23 off-premium trades is too few to act on.)
+
+## Sizing put spreads by VIX (pre-registered 2026-11-30, before any result)
+
+**Why.** A paper on put-selling on index options stresses position sizing by volatility. The sleeve sells the same
+size every time; a volatility index above normal may mean richer premium, or only more risk.
+
+**Rule.** On each decision day of the published put-spread tests, the size is 1.25 times when the volatility index
+(India VIX; VXN for the Nasdaq-100) is above its median over the 252 sessions before that day, and 0.75 times
+otherwise. No other setting is tried. The comparison is the return per rupee at risk: the weighted average against
+selling the same size every time, so it measures whether money goes where it pays.
+
+**Data.** Nasdaq-100, Nifty and Bank Nifty trades, as in the timing test (`scripts/fund_put_vix_sizing_eval.py`).
+
+**Verdict.** GO only if the weighted return is at least 1 point per rupee higher on each of the three, and the pooled
+95% interval of the difference (4,000 bootstrap draws over trades) is entirely above zero. Otherwise NO-GO: the sleeve
+keeps its size.
+
+### Result (2026-11-30): NO-GO
+
+| | Trades | Mean, VIX above its median | Mean, below | Weighted minus same size (95%) |
+|---|---|---|---|---|
+| Nasdaq-100 | 283 | +11.7% | +9.3% | +0.3 points (-0.9 to +1.5) |
+| Nifty | 194 | +9.9% | +4.6% | +0.7 points (-0.6 to +2.0) |
+| Bank Nifty | 195 | +10.8% | +3.4% | +0.9 points (-0.3 to +2.2) |
+
+Pooled +0.6 points (-0.1 to +1.3): not entirely above zero, and no index reaches the 1 point the rule asked for. The
+trades in high-volatility months did better in all three, but a 25% lean either way is too small to turn that into
+money, and a bigger lean would be a setting chosen after seeing this. The sleeve keeps its size.
 
 ## Graceful exits from losing positions (pre-registered 2026-11-29, before any price was read)
 
