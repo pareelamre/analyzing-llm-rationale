@@ -12,19 +12,19 @@
       "put_premium": 8.8381
     },
     "unrealized": {
-      "agent_transfer": -27.6673,
-      "blend_model": -29.3244,
-      "event_model": 58.4203,
+      "agent_transfer": -27.0924,
+      "blend_model": -31.6345,
+      "event_model": 59.0089,
       "pairs_model": -20.3776,
-      "put_premium": 42.5251
+      "put_premium": 51.5171
     }
   },
   "by_asset_class": {
-    "commodity": 483.8468,
-    "event": 2142.3522,
-    "option": 512.0131
+    "commodity": 956.5581,
+    "event": 2141.2055,
+    "option": 521.0051
   },
-  "cash_usd": 6308.1681,
+  "cash_usd": 5835.4568,
   "cash_yield": {
     "buffer_usd": 500.0,
     "earned_usd": 0.0,
@@ -1405,27 +1405,57 @@
     {
       "nav_usd": 9446.3801,
       "ts": "2026-11-30T02:01:12.414744+00:00"
+    },
+    {
+      "nav_usd": 9454.2255,
+      "ts": "2026-11-30T04:01:09.592505+00:00"
     }
   ],
   "cycle": {
-    "orders": 0,
-    "passed": [],
+    "orders": 2,
+    "passed": [
+      {
+        "instrument": "mcx:ALUMINI",
+        "label": "Aluminium (MCX ALUMINI)",
+        "reason": "waiting to roll: no price from this session yet on the contract held"
+      },
+      {
+        "instrument": "mcx:COPPER",
+        "label": "Copper (MCX COPPER)",
+        "reason": "waiting to roll: no price from this session yet on the contract held"
+      },
+      {
+        "instrument": "copper-aluminium",
+        "label": "copper-aluminium",
+        "reason": "owner hold hold-copper-aluminium-2026-11-23: kept open although this trade needs the price ratio to move further from its 10-year normal (z +1.61): relative value says Copper is the dear leg, the one this trade holds"
+      }
+    ],
     "seeded": null,
-    "signals": 4,
+    "signals": 2,
     "skipped": [
       {
         "instrument": "polymarket:israel-x-iran-ceasefire-continues-through-november-30",
         "label": "Israel x Iran ceasefire continues through November 30?",
         "reason": "closes within a day"
+      },
+      {
+        "instrument": "mcx:COPPER",
+        "label": "Copper (MCX COPPER)",
+        "reason": "no MCX price from this session yet"
+      },
+      {
+        "instrument": "mcx:ALUMINI",
+        "label": "Aluminium (MCX ALUMINI)",
+        "reason": "no MCX price from this session yet"
       }
     ],
-    "traded": false,
-    "window": "07:31 IST is outside the trading hours"
+    "traded": true,
+    "window": "in window"
   },
   "exit_watch": {},
   "exited": [],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-11-30T02:01:12.414744+00:00",
+  "generated_at": "2026-11-30T04:01:09.592505+00:00",
   "guard": {
     "board": 32,
     "checked": 32,
@@ -1442,16 +1472,16 @@
     "holiday_list": true,
     "venues": {
       "bse_fo": {
-        "open": false,
-        "why": "BSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
+        "open": true,
+        "why": ""
       },
       "mcx": {
-        "open": false,
-        "why": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+        "open": true,
+        "why": ""
       },
       "nse_fo": {
-        "open": false,
-        "why": "NSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
+        "open": true,
+        "why": ""
       }
     }
   },
@@ -1627,7 +1657,7 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9446.3801,
+  "nav_usd": 9454.2255,
   "net_exposure_by_underlying": {
     "aluminium": -252.1122,
     "copper": 252.1122,
@@ -1638,13 +1668,15 @@
     "kalshi:KXUKCHAGOS-28JAN01-26DEC01": 18.4,
     "kalshi:KXUSAEXPANDTERRITORY-29JAN21": 292.3297,
     "kalshi:KXZELENSKYPUTIN-29-VPUT": 34.5299,
+    "lead": 236.3556,
     "polymarket:strait-of-hormuz-traffic-returns-to-normal-by-december-31": 261.5735,
     "polymarket:us-announces-end-of-iranian-blockade-by-november-30-2026": 238.379,
     "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573": 25.0812,
     "polymarket:will-delcy-rodrguez-be-the-leader-of-venezuela-end-of-2026": 298.461,
     "polymarket:will-magdalena-andersson-be-the-next-prime-minister-of-sweden": 64.7986,
     "polymarket:will-mojtaba-khamenei-be-head-of-state-in-iran-end-of-2026": 276.2351,
-    "polymarket:will-puma-shen-win-the-next-taipei-mayor-election-20260813125857102": 29.8552
+    "polymarket:will-puma-shen-win-the-next-taipei-mayor-election-20260813125857102": 29.8552,
+    "zinc": -236.3556
   },
   "options": {
     "class_cap": 0.1,
@@ -1718,6 +1750,52 @@
       "side": "LONG",
       "underlying": "copper",
       "value_usd": 226.4535,
+      "venue": "mcx"
+    },
+    {
+      "asset_class": "commodity",
+      "attribution": {
+        "pairs_model": 1.0
+      },
+      "collateral_usd": 236.3556375,
+      "currency": "INR",
+      "entry_price": 194.35,
+      "instrument_id": "mcx:LEADMINI",
+      "kind": "linear",
+      "label": "Lead (MCX LEADMINI)",
+      "mark": 194.35,
+      "marked": true,
+      "multiplier": 1000.0,
+      "opened_at": "2026-11-30T04:01:09.592505+00:00",
+      "pair_key": "zinc-lead",
+      "pnl_usd": 0.0,
+      "quantity": 0.1130653725523496,
+      "side": "LONG",
+      "underlying": "lead",
+      "value_usd": 236.3556,
+      "venue": "mcx"
+    },
+    {
+      "asset_class": "commodity",
+      "attribution": {
+        "pairs_model": 1.0
+      },
+      "collateral_usd": 236.3556375,
+      "currency": "INR",
+      "entry_price": 368.7,
+      "instrument_id": "mcx:ZINCMINI",
+      "kind": "linear",
+      "label": "Zinc (MCX ZINCMINI)",
+      "mark": 368.7,
+      "marked": true,
+      "multiplier": 1000.0,
+      "opened_at": "2026-11-30T04:01:09.592505+00:00",
+      "pair_key": "zinc-lead",
+      "pnl_usd": -0.0,
+      "quantity": 0.05959928168036112,
+      "side": "SHORT",
+      "underlying": "zinc",
+      "value_usd": 236.3556,
       "venue": "mcx"
     },
     {
@@ -1869,16 +1947,16 @@
       "instrument_id": "polymarket:strait-of-hormuz-traffic-returns-to-normal-by-december-31",
       "kind": "binary",
       "label": "Strait of Hormuz traffic returns to normal by December 31?",
-      "mark": 0.977,
+      "mark": 0.979,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-08T23:10:50.271479+00:00",
       "pair_key": null,
-      "pnl_usd": 19.2587,
+      "pnl_usd": 19.8336,
       "quantity": 287.443442,
       "side": "NO",
       "underlying": "polymarket:strait-of-hormuz-traffic-returns-to-normal-by-december-31",
-      "value_usd": 280.8322,
+      "value_usd": 281.4071,
       "venue": "polymarket"
     },
     {
@@ -1892,16 +1970,16 @@
       "instrument_id": "polymarket:us-announces-end-of-iranian-blockade-by-november-30-2026",
       "kind": "binary",
       "label": "US announces end of Iranian blockade by November 30, 2026?",
-      "mark": 0.994,
+      "mark": 0.996,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-09T20:01:19.050785+00:00",
       "pair_key": null,
-      "pnl_usd": 54.1503,
+      "pnl_usd": 54.7389,
       "quantity": 294.2950976609043,
       "side": "NO",
       "underlying": "polymarket:us-announces-end-of-iranian-blockade-by-november-30-2026",
-      "value_usd": 292.5293,
+      "value_usd": 293.1179,
       "venue": "polymarket"
     },
     {
@@ -1915,16 +1993,16 @@
       "instrument_id": "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
       "kind": "binary",
       "label": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-      "mark": 0.134,
+      "mark": 0.12,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-21T08:00:47.529834+00:00",
       "pair_key": null,
-      "pnl_usd": -2.9701,
+      "pnl_usd": -5.2803,
       "quantity": 165.0078676801452,
       "side": "YES",
       "underlying": "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
-      "value_usd": 22.1111,
+      "value_usd": 19.8009,
       "venue": "polymarket"
     },
     {
@@ -2030,16 +2108,16 @@
       "instrument_id": "nse_fo:BANKNIFTY:put_spread:2026-12-29:59300/57000",
       "kind": "option",
       "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-      "mark": 2151.763,
+      "mark": 2203.489,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": null,
-      "pnl_usd": 15.3384,
+      "pnl_usd": 22.176,
       "quantity": 12.289880162631071,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 284.4421,
+      "value_usd": 291.2798,
       "venue": "nse_fo"
     },
     {
@@ -2053,16 +2131,16 @@
       "instrument_id": "nse_fo:NIFTY:put_spread:2026-12-08:24350/23600",
       "kind": "option",
       "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-      "mark": 739.4240000000001,
+      "mark": 746.424,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-10T20:01:18.295272+00:00",
       "pair_key": null,
-      "pnl_usd": 27.1867,
+      "pnl_usd": 29.3411,
       "quantity": 28.613537030612367,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 227.571,
+      "value_usd": 229.7254,
       "venue": "nse_fo"
     }
   ],
@@ -2120,7 +2198,7 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -5.536,
+  "return_pct": -5.458,
   "risk": {
     "alerts": [
       {
@@ -2189,10 +2267,10 @@
         "entry_worst_case_usd": 238.38,
         "kind": "binary",
         "label": "US announces end of Iranian blockade by November 30, 2026?",
-        "pnl_usd": 54.15,
+        "pnl_usd": 54.74,
         "side": "NO",
         "worst_case_share": 0.031,
-        "worst_case_usd": 292.53
+        "worst_case_usd": 293.12
       },
       {
         "alerts": [],
@@ -2203,6 +2281,16 @@
         "side": "YES",
         "worst_case_share": 0.0309,
         "worst_case_usd": 291.71
+      },
+      {
+        "alerts": [],
+        "entry_worst_case_usd": 269.1,
+        "kind": "option",
+        "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
+        "pnl_usd": 22.18,
+        "side": "BULL",
+        "worst_case_share": 0.0308,
+        "worst_case_usd": 291.28
       },
       {
         "alerts": [],
@@ -2226,33 +2314,23 @@
       },
       {
         "alerts": [],
-        "entry_worst_case_usd": 269.1,
-        "kind": "option",
-        "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-        "pnl_usd": 15.34,
-        "side": "BULL",
-        "worst_case_share": 0.0301,
-        "worst_case_usd": 284.44
-      },
-      {
-        "alerts": [],
         "entry_worst_case_usd": 261.57,
         "kind": "binary",
         "label": "Strait of Hormuz traffic returns to normal by December 31?",
-        "pnl_usd": 19.26,
+        "pnl_usd": 19.83,
         "side": "NO",
-        "worst_case_share": 0.0297,
-        "worst_case_usd": 280.83
+        "worst_case_share": 0.0298,
+        "worst_case_usd": 281.41
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 200.38,
         "kind": "option",
         "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-        "pnl_usd": 27.19,
+        "pnl_usd": 29.34,
         "side": "BULL",
-        "worst_case_share": 0.0241,
-        "worst_case_usd": 227.57
+        "worst_case_share": 0.0243,
+        "worst_case_usd": 229.73
       },
       {
         "alerts": [],
@@ -2296,6 +2374,26 @@
       },
       {
         "alerts": [],
+        "entry_worst_case_usd": 35.45,
+        "kind": "linear",
+        "label": "Lead (MCX LEADMINI)",
+        "pnl_usd": 0.0,
+        "side": "LONG",
+        "worst_case_share": 0.0037,
+        "worst_case_usd": 35.45
+      },
+      {
+        "alerts": [],
+        "entry_worst_case_usd": 35.45,
+        "kind": "linear",
+        "label": "Zinc (MCX ZINCMINI)",
+        "pnl_usd": 0.0,
+        "side": "SHORT",
+        "worst_case_share": 0.0037,
+        "worst_case_usd": 35.45
+      },
+      {
+        "alerts": [],
         "entry_worst_case_usd": 37.82,
         "kind": "linear",
         "label": "Copper (MCX COPPER)",
@@ -2319,10 +2417,10 @@
         "entry_worst_case_usd": 25.08,
         "kind": "binary",
         "label": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-        "pnl_usd": -2.97,
+        "pnl_usd": -5.28,
         "side": "YES",
-        "worst_case_share": 0.0023,
-        "worst_case_usd": 22.11
+        "worst_case_share": 0.0021,
+        "worst_case_usd": 19.8
       },
       {
         "alerts": [],
@@ -2347,8 +2445,8 @@
         "worst_case_usd": 0.0
       }
     ],
-    "worst_case_total_share": 0.2887,
-    "worst_case_total_usd": 2726.94
+    "worst_case_total_share": 0.2968,
+    "worst_case_total_usd": 2805.7
   },
   "scorecard": {
     "retired_records": [
@@ -2588,6 +2686,136 @@
   "shadow": {},
   "starting_value": 10000.0,
   "trades": [
+    {
+      "action": "open",
+      "attribution": {
+        "pairs_model": 1.0
+      },
+      "cycle_id": "fund-20261130T0401",
+      "evidence": [
+        {
+          "figure": "pair: Zinc / Lead (MCX)",
+          "source": "fund universe"
+        },
+        {
+          "figure": "relative value: Zinc dear against Lead: price ratio 2.0464 against a 10-year normal of 1.363 (z +2.87, 98th percentile)",
+          "source": "pairs tracker long view, data through 2026-11-27"
+        },
+        {
+          "figure": "entry rule: |z| >= 1.5 against the 10-year normal, betting toward it; out back inside |z| < 0.5 or after 24 months",
+          "source": "pairs tracker (commodity_pairs.RV_*)"
+        },
+        {
+          "figure": "expected return per trade after costs: 6.3%",
+          "source": "unseen-years average counted as 20 trades, plus 14 backtest and 0 live trades of this pair"
+        },
+        {
+          "figure": "relative-value backtest: on 2005-2026, unseen when the settings were picked: 72 trades, won 64%, +5.8% a trade on average",
+          "source": "World Bank Pink Sheet monthly prices, 1975-2026, nine pairs (scripts/pair_rv_backtest.py)"
+        },
+        {
+          "figure": "this pair's backtest: 14 trades, won 71%, +6.9% a trade",
+          "source": "scripts/pair_rv_backtest.py"
+        },
+        {
+          "figure": "cause: (temporary) A shortage of zinc ore: the fees smelters charge to process it fell below zero to record lows, while lead stayed well supplied",
+          "source": "data/pair_episodes.json"
+        },
+        {
+          "figure": "60-session stretch: z -1.53 (shown, not traded)",
+          "source": "pairs tracker, data through 2026-11-27"
+        },
+        {
+          "figure": "knowledge base view: World Bank, Oct 2026 forecasts imply zinc/lead moving from 1.83 (2026) to 1.61 (2027), -12.1%: agrees with buying lead",
+          "source": "World Bank, Oct 2026"
+        },
+        {
+          "figure": "size: 2.5% of the fund",
+          "source": "orchestrator"
+        },
+        {
+          "figure": "worst case: $35 (0.4% of the fund), on a 15% move",
+          "source": "risk limits"
+        }
+      ],
+      "instrument_id": "mcx:ZINCMINI",
+      "label": "Zinc (MCX ZINCMINI)",
+      "note": "This trade involves buying a position that profits if the price of zinc falls relative to lead, based on the fact that zinc is currently priced significantly higher than its historical average. The decision is driven by a temporary shortage of zinc ore and a forecast suggesting the zinc-to-lead price ratio will drop by 12.1% over the next year.",
+      "note_source": "model",
+      "notional_usd": 236.3556375,
+      "pair_key": "zinc-lead",
+      "price": 368.7,
+      "purpose": "view",
+      "quantity": 0.05959928168036112,
+      "realized_pnl_usd": 0.0,
+      "side": "SHORT",
+      "ts": "2026-11-30T04:01:09.592505+00:00"
+    },
+    {
+      "action": "open",
+      "attribution": {
+        "pairs_model": 1.0
+      },
+      "cycle_id": "fund-20261130T0401",
+      "evidence": [
+        {
+          "figure": "pair: Zinc / Lead (MCX)",
+          "source": "fund universe"
+        },
+        {
+          "figure": "relative value: Zinc dear against Lead: price ratio 2.0464 against a 10-year normal of 1.363 (z +2.87, 98th percentile)",
+          "source": "pairs tracker long view, data through 2026-11-27"
+        },
+        {
+          "figure": "entry rule: |z| >= 1.5 against the 10-year normal, betting toward it; out back inside |z| < 0.5 or after 24 months",
+          "source": "pairs tracker (commodity_pairs.RV_*)"
+        },
+        {
+          "figure": "expected return per trade after costs: 6.3%",
+          "source": "unseen-years average counted as 20 trades, plus 14 backtest and 0 live trades of this pair"
+        },
+        {
+          "figure": "relative-value backtest: on 2005-2026, unseen when the settings were picked: 72 trades, won 64%, +5.8% a trade on average",
+          "source": "World Bank Pink Sheet monthly prices, 1975-2026, nine pairs (scripts/pair_rv_backtest.py)"
+        },
+        {
+          "figure": "this pair's backtest: 14 trades, won 71%, +6.9% a trade",
+          "source": "scripts/pair_rv_backtest.py"
+        },
+        {
+          "figure": "cause: (temporary) A shortage of zinc ore: the fees smelters charge to process it fell below zero to record lows, while lead stayed well supplied",
+          "source": "data/pair_episodes.json"
+        },
+        {
+          "figure": "60-session stretch: z -1.53 (shown, not traded)",
+          "source": "pairs tracker, data through 2026-11-27"
+        },
+        {
+          "figure": "knowledge base view: World Bank, Oct 2026 forecasts imply zinc/lead moving from 1.83 (2026) to 1.61 (2027), -12.1%: agrees with buying lead",
+          "source": "World Bank, Oct 2026"
+        },
+        {
+          "figure": "size: 2.5% of the fund",
+          "source": "orchestrator"
+        },
+        {
+          "figure": "worst case: $35 (0.4% of the fund), on a 15% move",
+          "source": "risk limits"
+        }
+      ],
+      "instrument_id": "mcx:LEADMINI",
+      "label": "Lead (MCX LEADMINI)",
+      "note": "This trade involves buying Lead because current market data shows Zinc is significantly overpriced relative to Lead, a situation caused by a temporary shortage of zinc ore. The strategy expects the price ratio between the two metals to return to its historical average, which would result in a profit if the market moves as forecasted by World Bank predictions.",
+      "note_source": "model",
+      "notional_usd": 236.3556375,
+      "pair_key": "zinc-lead",
+      "price": 194.35,
+      "purpose": "view",
+      "quantity": 0.1130653725523496,
+      "realized_pnl_usd": 0.0,
+      "side": "LONG",
+      "ts": "2026-11-30T04:01:09.592505+00:00"
+    },
     {
       "action": "open",
       "attribution": {
