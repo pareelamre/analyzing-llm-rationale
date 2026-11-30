@@ -1,0 +1,87 @@
+name: Weekly learning
+
+# Mondays: refit the fund's blended odds on every settled market, keep the new fit only if it beats the one in
+# use on markets it was not fitted on, and write what the model got wrong (docs/fund.md, "Learning every week").
+# It reads the track-record store and commits configs/fund_blend.json (only when adopted) and reports/learning/.
+
+on:
+  schedule:
+    - cron: "40 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Report only; never change the blend"
+        default: "false"
+
+env:
+  FORESEA_STORAGE_BACKEND: ${{ vars.FORESEA_STORAGE_BACKEND || 'gcs' }}
+  R2_STATE_BUCKET: ${{ vars.R2_STATE_BUCKET }}
+  R2_ENDPOINT_URL: ${{ vars.R2_ENDPOINT_URL }}
+  PYTHONPATH: src
+  TRACK_STORE_BUCKET: gs://brave-drive-471109-d9-track-record-store
+  TRACK_STORE_OBJECT: track_record_store.duckdb
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-learning
+  cancel-in-progress: false
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: >-
+          pip install --quiet 'boto3>=1.35,<2' google-cloud-storage requests duckdb numpy scikit-learn pyyaml
+          opentelemetry-sdk opentelemetry-instrumentation-requests
+
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Download the track record store (read only)
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python -m analyzing_llm_rationale.r2_store cp "$TRACK_STORE_BUCKET/$TRACK_STORE_OBJECT" data/track_record_store.duckdb
+
+      - name: Learn
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          flag=""
+          if [ "$DRY_RUN" = "true" ]; then flag="--dry-run"; fi
+          python scripts/fund_learn.py data/track_record_store.duckdb $flag
+          cat reports/learning/latest.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit what changed
+        if: inputs.dry_run != 'true'
+        env:
+          MTM_PUBLISH_DEPLOY_KEY_B64: ${{ secrets.MTM_PUBLISH_DEPLOY_KEY_B64 }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p ~/.ssh
+          printf '%s' "$MTM_PUBLISH_DEPLOY_KEY_B64" | base64 --decode > ~/.ssh/mtm_publish_deploy_key
+          chmod 600 ~/.ssh/mtm_publish_deploy_key
+          ssh-keyscan github.com >> ~/.ssh/known_hosts
+          git config core.sshCommand "ssh -i ~/.ssh/mtm_publish_deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          git remote set-url origin git@github.com:pareelamre/analyzing-llm-rationale.git
+          git add configs/fund_blend.json reports/learning
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "Weekly learning [skip ci]"
+          bash .github/scripts/push_with_rebase_retry.sh origin main
