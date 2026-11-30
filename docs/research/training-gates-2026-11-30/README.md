@@ -52,3 +52,62 @@ no price near that time, or outside 2-98 cents). Fitted on closes to 2026-07-02,
 
 **Decision:** there is no price-bias rule worth a fund test, and no calibration model worth building. Gate 2 needs
 the model to know something the price does not; nothing found here suggests it would, so it is not run unless the owner asks.
+
+## Gate 2, exact method (added 2026-11-30, before any model output)
+
+- **Questions:** 2,500 of gate 1's 3,000 markets, drawn at random (seed 20261201), each asked as of 14 days before its close:
+  "The question below was asked on {date}. Question: {title}. Reply with only your probability that the answer is Yes, as a
+  whole number from 0 to 100." No price, no news. Greedy, one at a time, clipped to 1-99% (unreadable: 50%).
+- **Model:** Qwen/Qwen3.5-9B in bfloat16, untrained (Apache-2.0).
+- **Split:** by close date, the first 60% of the 2,500 fits, the last 40% tests. On the fit part, a logistic blend
+  p = sigmoid(a + b logit(price) + c logit(model)), fitted by maximum likelihood; the price alone gets the same treatment
+  without the model term.
+- **Pass:** on the test part, the blend's Brier is at least 0.001 lower than that of the fitted price-only model, and the
+  95% bootstrap interval (by event, 4,000 draws) of the difference is entirely below zero. Anything else is NO PASS.
+- **Reported, not decisive:** the model's own Brier, its correlation with the price, the fitted weights, fund-relevant
+  markets. One run; nothing is tuned after the answers are seen. Cap: 6 units.
+
+## Past-questions test (pre-registered 2026-11-30, before any result)
+
+Owner, 2026-11-30: take the resolved questions of Kalshi and Polymarket and use them. **Kalshi is left out:** its Developer
+Agreement allows storing API data only for one's own trading on Kalshi and no sharing. Polymarket's settled questions are
+used as reference classes, not for training: for a question, how often did similar questions resolve yes?
+
+- **Data:** gate 1's 3,000 questions (as of 14 days before close) and the pool of all 5,082 settled Polymarket markets.
+- **Feature:** TF-IDF (word 1-2 grams) similarity between titles; the 20 most similar markets that closed **before** the
+  question's as-of date, from a different event, with similarity at least 0.2, weighted by similarity. The base rate is their
+  weighted yes share, shrunk to the yes share of all markets closed before that date by 5 pseudo-markets.
+- **Test:** as in gate 2: fit on the first 60% by close date a logistic blend of logit(price) and logit(base rate); on the last
+  40% compare its Brier with the fitted price-only model. Pass: at least 0.001 better and the 95% interval (bootstrap by event)
+  entirely below zero. Nothing is tuned; one run.
+- **If it passes,** the lookup joins the event forecasts; if not, past questions are not used.
+
+## Gate 2 result (2026-11-30): NO PASS
+
+2,500 markets in 1,167 events, all answers readable, fitted on closes to 2026-07-03, tested on the last 1,000 (611 events).
+L4, 17 minutes, 0.65 units (116.01 to 115.36); the machine is stopped.
+
+| On the 1,000 test markets | Brier |
+|---|---|
+| price alone, fitted | 0.14035 |
+| price and model, fitted | 0.14093 |
+| the model alone | 0.26530 |
+| always the overall yes rate | 0.23672 |
+
+- The blend is **0.00058 worse** than the price, 95% interval -0.00113 to +0.00238. The bar was 0.001 better.
+- On its own the model is worse than always answering the overall rate; its correlation with the price is 0.315, and the
+  fitted blend gives it a weight of 0.10 against 0.94 for the price.
+- The result covers the bare model with no news. What it adds in production, where it reads evidence first, is judged on
+  settled fund questions by the weekly learning step, not here.
+
+**Decision:** gate 3 (training on outcomes) is not run.
+
+## Past-questions result (2026-11-30): NO PASS
+
+3,000 questions, 1,684 with at least one similar earlier market (median 2 similar). On the last 1,200: price 0.13725, with the
+past rate 0.13688, difference -0.00037, 95% interval -0.00125 to +0.00047. The bar was 0.001 better with the interval below zero.
+The past rate alone (0.2395) is no better than the overall rate (0.2367). Questions with ten or more similar past ones (614)
+differed by -0.00090, which was not the test and is not used.
+
+**Decision:** past questions are not added to the forecasts or the knowledge base. Only titles and outcomes were tried; a
+lookup by event type with the price path is a different test and would need its own rules.
