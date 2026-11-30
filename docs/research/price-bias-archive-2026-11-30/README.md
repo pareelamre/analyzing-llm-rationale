@@ -33,7 +33,7 @@ picked. With no chosen cell the answer is no lead.
 **If it passes,** the rule goes to a second test on the fund's own rules (size limits, one per event, at most 30 positions) before
 any paper trade. **If not,** no rule is made from price alone, and the archive stays as a lookup for later tests.
 
-## Corrections before any price was read (2026-11-30, 21:55 CET)
+## Corrections before any price was read (2026-11-30)
 
 The list is complete: 2,905,588 Polymarket and 5,343,051 Kalshi questions, settled and traded. No price history has been read.
 Reading the rules above against it found four faults. What replaces them:
@@ -54,3 +54,7 @@ Reading the rules above against it found four faults. What replaces them:
 Topics: Kalshi's own category (Elections and Politics together; Economics, Financials, Commodities and Companies together;
 Entertainment and Mentions together). Polymarket: its sports flag, a weather pattern, then `market_data._market_category`.
 "Opened" is the later of the created and start times on Polymarket, the open time on Kalshi.
+5. **Survival.** "The last close before the age" would drop questions that closed between that close and the age. The price is
+   instead the **first daily close at or after** 1, 7 or 28 days, within the next day, if the question was still open at it.
+
+`score.py` is committed with this, before the download ends; nobody has looked at a price (only how many points came back).
