@@ -639,6 +639,7 @@ def run(now: Optional[datetime] = None) -> dict:
     can_trade, why = trading_window(conn, now)
     executed, passed = [], []
     rolled, roll_waiting = [], []
+    earn_keep = _load_json(PAYLOAD_PATH).get("earn_keep") or {}
     if can_trade:
         # Futures near expiry move to the next contract first (fund_universe.ROLL_DAYS).
         rolled, roll_waiting = roll_contracts(conn, universe, quotes, now, stamp, rates, calendar)
@@ -678,6 +679,11 @@ def run(now: Optional[datetime] = None) -> dict:
         option_skips += unfunded
         signals, closed = fh.gate(signals, quotes, now, calendar)
         option_skips += closed
+        # An analyst whose bets have lost enough opens nothing new until it recovers (docs/fund.md, "Earn your keep").
+        signals, held_back, earn_keep = orch.earn_your_keep(
+            signals, snapshot["realized_pnl_by_analyst"], snapshot["unrealized_pnl_by_analyst"], snapshot["nav_usd"],
+            _load_json(PAYLOAD_PATH).get("earn_keep") or {}, now)
+        option_skips += held_back
         # A market left by a graceful exit is not bought again for a while.
         signals, left = keep_out(signals, prior_exits, now)
         option_skips += left
@@ -742,6 +748,7 @@ def run(now: Optional[datetime] = None) -> dict:
     payload["owner_actions"] = _load_json(OWNER_ACTIONS_PATH).get("trims") or []
     payload["corrections"] = ledger.corrections(conn, FUND_ID)
     payload["cash_yield"] = cash_yield
+    payload["earn_keep"] = earn_keep  # analysts paused for losing money, with when
     PAYLOAD_PATH.write_text(json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
     conn.close()
     return payload

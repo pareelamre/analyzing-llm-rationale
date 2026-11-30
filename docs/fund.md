@@ -1911,6 +1911,22 @@ Pooled +0.6 points (-0.1 to +1.3): not entirely above zero, and no index reaches
 trades in high-volatility months did better in all three, but a 25% lean either way is too small to turn that into
 money, and a bigger lean would be a setting chosen after seeing this. The sleeve keeps its size.
 
+## Earn your keep (owner, 2026-11-30)
+
+**Why.** The owner: "I just want to earn money from prediction markets. I don't care if we have an edge or not, as long as
+the trades we make are genuinely making us money." A bet has no guarantee of paying, but the fund can let results decide
+who may keep betting and stop what keeps losing.
+
+**Rule.** The blend analyst (the only one opening prediction-market bets) may lose at most 0.5% of the fund, closed and
+open profit together. At that loss it opens nothing new; it starts again when the loss is back under 0.2%. Held bets go on
+under their own rules (graceful exits). On 2026-11-30 its bets had lost $33 (0.35% of the fund), so it is not paused; Bill
+Belichick (a YES at 8 cents) alone was -$54.
+
+**No longshots.** A side under 5 cents is never bought (`PRICE_BAND`): on 3,000 settled Polymarket markets
+(`docs/research/training-gates-2026-11-30`), YES bought at 2-5 cents plus a cent of cost lost 58% of the money (95%
+-82% to -29%). The earlier floor was 3 cents. What this cannot do is make a losing bet pay: without an edge the
+average result is a small loss after costs, and the rule only limits how much of it is paid for.
+
 ## Graceful exits from losing positions (pre-registered 2026-11-29, before any price was read)
 
 **Why.** The owner asked that "there will be cases in the future where the positions we take might go
