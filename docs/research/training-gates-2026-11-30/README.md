@@ -52,3 +52,17 @@ no price near that time, or outside 2-98 cents). Fitted on closes to 2026-07-02,
 
 **Decision:** there is no price-bias rule worth a fund test, and no calibration model worth building. Gate 2 needs
 the model to know something the price does not; nothing found here suggests it would, so it is not run unless the owner asks.
+
+## Gate 2, exact method (added 2026-11-30, before any model output)
+
+- **Questions:** 2,500 of gate 1's 3,000 markets, drawn at random (seed 20261201), each asked as of 14 days before its close:
+  "The question below was asked on {date}. Question: {title}. Reply with only your probability that the answer is Yes, as a
+  whole number from 0 to 100." No price, no news. Greedy, one at a time, clipped to 1-99% (unreadable: 50%).
+- **Model:** Qwen/Qwen3.5-9B in bfloat16, untrained (Apache-2.0).
+- **Split:** by close date, the first 60% of the 2,500 fits, the last 40% tests. On the fit part, a logistic blend
+  p = sigmoid(a + b logit(price) + c logit(model)), fitted by maximum likelihood; the price alone gets the same treatment
+  without the model term.
+- **Pass:** on the test part, the blend's Brier is at least 0.001 lower than that of the fitted price-only model, and the
+  95% bootstrap interval (by event, 4,000 draws) of the difference is entirely below zero. Anything else is NO PASS.
+- **Reported, not decisive:** the model's own Brier, its correlation with the price, the fitted weights, fund-relevant
+  markets. One run; nothing is tuned after the answers are seen. Cap: 6 units.
