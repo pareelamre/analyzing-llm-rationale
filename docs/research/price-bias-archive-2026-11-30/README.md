@@ -32,3 +32,25 @@ picked. With no chosen cell the answer is no lead.
 
 **If it passes,** the rule goes to a second test on the fund's own rules (size limits, one per event, at most 30 positions) before
 any paper trade. **If not,** no rule is made from price alone, and the archive stays as a lookup for later tests.
+
+## Corrections before any price was read (2026-11-30, 21:55 CET)
+
+The list is complete: 2,905,588 Polymarket and 5,343,051 Kalshi questions, settled and traded. No price history has been read.
+Reading the rules above against it found four faults. What replaces them:
+
+1. **"Open at least 3 days" and "$1,000 traded in all" are known only afterwards.** The second leans: a longshot that comes in
+   draws more trading, so a volume floor flatters cheap bets. Both are dropped. A question counts at an age if it was still
+   open then and, on Kalshi, at least 50 contracts traded in that day's candle and 100 by then. Polymarket's
+   history has no volume, so nothing is asked there.
+2. **Costs.** Kalshi's candles carry the bid and ask: Yes is bought at the closing ask, No at one minus the closing bid, plus the
+   fee; a candle without both sides of the book, or wider than 10 cents, is skipped. Polymarket has no book history: price + 2
+   cents (not 1), because thin markets cannot be told apart.
+3. **Events are not independent on one day** (a grid of bitcoin strikes, an election night). Every interval and test clusters by
+   venue, topic and settlement day, not by event. A cell needs 300 events and 60 settlement days in the fit period; the pass needs 200 events and 60
+   days in the test period.
+4. **Size.** At most 3 questions per event, then at most 15,000 per venue and topic, both at random (seed 20261130, without
+   looking at outcomes), so that sports does not drown the rest.
+
+Topics: Kalshi's own category (Elections and Politics together; Economics, Financials, Commodities and Companies together;
+Entertainment and Mentions together). Polymarket: its sports flag, a weather pattern, then `market_data._market_category`.
+"Opened" is the later of the created and start times on Polymarket, the open time on Kalshi.
