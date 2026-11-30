@@ -81,3 +81,33 @@ used as reference classes, not for training: for a question, how often did simil
   40% compare its Brier with the fitted price-only model. Pass: at least 0.001 better and the 95% interval (bootstrap by event)
   entirely below zero. Nothing is tuned; one run.
 - **If it passes,** the lookup joins the event forecasts; if not, past questions are not used.
+
+## Gate 2 result (2026-11-30): NO PASS
+
+2,500 markets in 1,167 events, all answers readable, fitted on closes to 2026-07-03, tested on the last 1,000 (611 events).
+L4, 17 minutes, 0.65 units (116.01 to 115.36); the machine is stopped.
+
+| On the 1,000 test markets | Brier |
+|---|---|
+| price alone, fitted | 0.14035 |
+| price and model, fitted | 0.14093 |
+| the model alone | 0.26530 |
+| always the overall yes rate | 0.23672 |
+
+- The blend is **0.00058 worse** than the price, 95% interval -0.00113 to +0.00238. The bar was 0.001 better.
+- On its own the model is worse than always answering the overall rate; its correlation with the price is 0.315, and the
+  fitted blend gives it a weight of 0.10 against 0.94 for the price.
+- The result covers the bare model with no news. What it adds in production, where it reads evidence first, is judged on
+  settled fund questions by the weekly learning step, not here.
+
+**Decision:** gate 3 (training on outcomes) is not run.
+
+## Past-questions result (2026-11-30): NO PASS
+
+3,000 questions, 1,684 with at least one similar earlier market (median 2 similar). On the last 1,200: price 0.13725, with the
+past rate 0.13688, difference -0.00037, 95% interval -0.00125 to +0.00047. The bar was 0.001 better with the interval below zero.
+The past rate alone (0.2395) is no better than the overall rate (0.2367). Questions with ten or more similar past ones (614)
+differed by -0.00090, which was not the test and is not used.
+
+**Decision:** past questions are not added to the forecasts or the knowledge base. Only titles and outcomes were tried; a
+lookup by event type with the price path is a different test and would need its own rules.
