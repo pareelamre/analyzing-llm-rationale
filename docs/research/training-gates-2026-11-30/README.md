@@ -66,3 +66,18 @@ the model to know something the price does not; nothing found here suggests it w
   95% bootstrap interval (by event, 4,000 draws) of the difference is entirely below zero. Anything else is NO PASS.
 - **Reported, not decisive:** the model's own Brier, its correlation with the price, the fitted weights, fund-relevant
   markets. One run; nothing is tuned after the answers are seen. Cap: 6 units.
+
+## Past-questions test (pre-registered 2026-11-30, before any result)
+
+Owner, 2026-11-30: take the resolved questions of Kalshi and Polymarket and use them. **Kalshi is left out:** its Developer
+Agreement allows storing API data only for one's own trading on Kalshi and no sharing. Polymarket's settled questions are
+used as reference classes, not for training: for a question, how often did similar questions resolve yes?
+
+- **Data:** gate 1's 3,000 questions (as of 14 days before close) and the pool of all 5,082 settled Polymarket markets.
+- **Feature:** TF-IDF (word 1-2 grams) similarity between titles; the 20 most similar markets that closed **before** the
+  question's as-of date, from a different event, with similarity at least 0.2, weighted by similarity. The base rate is their
+  weighted yes share, shrunk to the yes share of all markets closed before that date by 5 pseudo-markets.
+- **Test:** as in gate 2: fit on the first 60% by close date a logistic blend of logit(price) and logit(base rate); on the last
+  40% compare its Brier with the fitted price-only model. Pass: at least 0.001 better and the 95% interval (bootstrap by event)
+  entirely below zero. Nothing is tuned; one run.
+- **If it passes,** the lookup joins the event forecasts; if not, past questions are not used.
