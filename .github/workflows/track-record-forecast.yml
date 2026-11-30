@@ -138,6 +138,8 @@ jobs:
           TRACK_FORECAST_MAX_TARGETS: ${{ github.event.inputs.max_targets || '48' }}
           PER_VENUE: "2"
           CONVERGENCE_PER_VENUE: "100"
+          # On top of the 48: new questions closing within two weeks, forecast once to learn from.
+          TRACK_LEARN_PER_NIGHT: "40"
           REFORECAST_EACH_TICK: ${{ github.event.inputs.reforecast_each_tick || '0' }}
         run: |
           python scripts/track_record_tick.py --prepare-targets-only tmp/prepare-targets/targets.json
@@ -154,9 +156,10 @@ jobs:
     if: ${{ needs.roster.outputs.run == 'true' }}
     name: forecast (${{ matrix.model }})
     runs-on: ubuntu-latest
-    # Up to 48 targets. A forecast takes about 25 s on the Mac (9 in under 4
-    # minutes on 2026-11-15), so a full night is about 20 minutes; the 50-minute
-    # forecast budget below keeps a slow night inside the hour and the timeout.
+    # Up to 48 board targets and 40 to learn from. A forecast takes about 24 s on
+    # the Mac (46 in 18 minutes on 2026-11-29), so a full night is about 35
+    # minutes; the 50-minute forecast budget below keeps a slow night inside the
+    # hour and the timeout. Board targets come first in the list.
     timeout-minutes: 120
     continue-on-error: true
     strategy:

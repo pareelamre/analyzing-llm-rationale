@@ -223,6 +223,8 @@ PER_VENUE = max(1, min(int(os.environ.get("PER_VENUE", "5") or 5), 25))
 # Dedicated convergence-window discovery: markets specifically at 7-14d lead time.
 # Higher limit than PER_VENUE since this is the target data-collection window.
 CONVERGENCE_PER_VENUE = max(0, int(os.environ.get("CONVERGENCE_PER_VENUE", "20") or 20))
+# Questions closing within two weeks, forecast once each to learn from (learning_questions.py).
+LEARN_PER_NIGHT = max(0, int(os.environ.get("TRACK_LEARN_PER_NIGHT", "0") or 0))
 PREDICT_API_KEY = os.environ.get("PREDICT_API_KEY") or None
 # Gates the evolution-loop bridge (pending-markets / mark-enrolled). When unset,
 # the tick simply doesn't pull agent-enrolled seeds (discovery still runs).
@@ -1175,11 +1177,13 @@ async def main() -> int:
             target_shard_index=TRACK_TARGET_SHARD_INDEX,
             max_targets=TRACK_FORECAST_MAX_TARGETS,
             fetch_venue_candles=_fetch_venue_candles_batch,
+            learn_per_night=LEARN_PER_NIGHT,
         )
         out_path = Path(TARGETS_OUTPUT_PATH or "tmp/forecast_targets.json")
         serialized = trl.serialize_forecast_targets(targets)
         _write_text_file(out_path, serialized)
-        print(f"saved {len(targets)} unified target contexts to {out_path}")
+        learning = sum(1 for t in targets if t.get("learning"))
+        print(f"saved {len(targets)} unified target contexts to {out_path} ({learning} to learn from)")
         return 0
 
     run_snapshots = not (PRICE_ONLY or MARK_TO_MARKET_ONLY or RESOLVED_ONLY)
