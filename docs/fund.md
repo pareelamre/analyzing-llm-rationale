@@ -1934,7 +1934,9 @@ but the fund's blended odds (`configs/fund_blend.json`) were fitted once, on 202
 
 **Every Monday** (`.github/workflows/weekly-learning.yml`, `scripts/fund_learn.py`), on a copy of the track-record store:
 
-1. Refit the blend on every settled market except the newest 20% (at least 60 markets).
+1. Hold out the newest half (at least 60) of the markets that settled **after the blend in use was fitted**, and refit on
+   every other settled market. With fewer than 60 such markets nothing is judged and nothing changes. (Until 2026-11-30 the
+   newest 20% of all markets was held out; the first dry run showed that about 128 of those 142 had been in the fit in use.)
 2. On those held-out markets compare the new fit with the one in use by market-level Brier (each market once, however often it
    was snapshotted). **Keep it only if it is at least 0.0005 better and better in at least 90% of 2,000 bootstrap draws.**
    Then refit on everything settled and save it to `configs/fund_blend.json`; otherwise the file is untouched.
