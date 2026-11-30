@@ -1927,6 +1927,23 @@ Belichick (a YES at 8 cents) alone was -$54.
 -82% to -29%). The earlier floor was 3 cents. What this cannot do is make a losing bet pay: without an edge the
 average result is a small loss after costs, and the rule only limits how much of it is paid for.
 
+## Learning every week (owner, 2026-11-30)
+
+**Why.** The owner: "I just want Foresea to get smarter with time." The scorecard, paper reading and reviews learn already,
+but the fund's blended odds (`configs/fund_blend.json`) were fitted once, on 2026-11-07, and losses fed no rule.
+
+**Every Monday** (`.github/workflows/weekly-learning.yml`, `scripts/fund_learn.py`), on a copy of the track-record store:
+
+1. Refit the blend on every settled market except the newest 20% (at least 60 markets).
+2. On those held-out markets compare the new fit with the one in use by market-level Brier (each market once, however often it
+   was snapshotted). **Keep it only if it is at least 0.0005 better and better in at least 90% of 2,000 bootstrap draws.**
+   Then refit on everything settled and save it to `configs/fund_blend.json`; otherwise the file is untouched.
+3. Write `reports/learning/<date>.json` and `latest.md`: whether the blend changed, where the model is worse than the price
+   by topic on markets settled in 60 days, and the week's losses of more than $5 with who made them.
+
+**What it may not do.** It changes only the blend's numbers, and only through that test. A lesson in the report becomes a
+pre-registered test before it becomes a rule. A dry run (workflow_dispatch, `dry_run: true`) reports without saving.
+
 ## Graceful exits from losing positions (pre-registered 2026-11-29, before any price was read)
 
 **Why.** The owner asked that "there will be cases in the future where the positions we take might go
