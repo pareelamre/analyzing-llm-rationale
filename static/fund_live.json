@@ -12,8 +12,8 @@
       "put_premium": 8.8381
     },
     "unrealized": {
-      "agent_transfer": -28.8171,
-      "blend_model": -28.061,
+      "agent_transfer": -27.6673,
+      "blend_model": -27.8072,
       "event_model": 57.2431,
       "pairs_model": -20.3776,
       "put_premium": 42.5251
@@ -21,10 +21,19 @@
   },
   "by_asset_class": {
     "commodity": 483.8468,
-    "event": 2141.2886,
+    "event": 2142.6922,
     "option": 512.0131
   },
   "cash_usd": 6308.1681,
+  "cash_yield": {
+    "buffer_usd": 500.0,
+    "earned_usd": 0.0,
+    "last": "2026-11-30T00:01:29.767681+00:00",
+    "less": 0.1,
+    "note": "Paper interest on idle cash as if held in 3-month T-bills; not a trading result.",
+    "rate": 4.16,
+    "series": "FRED DTB3"
+  },
   "corrections": [
     {
       "applied": "2026-11-25T11:22:45.586888+00:00",
@@ -1384,6 +1393,10 @@
     {
       "nav_usd": 9445.3166,
       "ts": "2026-11-29T22:01:16.407081+00:00"
+    },
+    {
+      "nav_usd": 9446.7201,
+      "ts": "2026-11-30T00:01:29.767681+00:00"
     }
   ],
   "cycle": {
@@ -1399,17 +1412,17 @@
       }
     ],
     "traded": false,
-    "window": "03:31 IST is outside the trading hours"
+    "window": "05:31 IST is outside the trading hours"
   },
   "exit_watch": {},
   "exited": [],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-11-29T22:01:16.407081+00:00",
+  "generated_at": "2026-11-30T00:01:29.767681+00:00",
   "guard": {
     "board": 32,
     "checked": 32,
     "checker": "Open-Jev 2B (Qwen3.5-2B base)",
-    "days_recorded": 21,
+    "days_recorded": 22,
     "dropped": [],
     "flags": [],
     "kind": "checker",
@@ -1606,7 +1619,7 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9445.3166,
+  "nav_usd": 9446.7201,
   "net_exposure_by_underlying": {
     "aluminium": -252.1122,
     "copper": 252.1122,
@@ -1650,16 +1663,7 @@
     "risk_per_structure": 0.041344000000000006,
     "settled": []
   },
-  "owner_actions": [
-    {
-      "id": "trim-banknifty-put-spread-2026-11-22",
-      "instrument_id": "nse_fo:BANKNIFTY:put_spread:2026-12-29:59300/57000",
-      "max_worst_case_share": 0.03,
-      "reason": "Owner: bring the Nifty Bank put credit spread inside the 3% risk limit (it could lose 4.6% of the fund).",
-      "requested": "2026-11-22",
-      "side": "BULL"
-    }
-  ],
+  "owner_actions": [],
   "paper": true,
   "positions": [
     {
@@ -1857,16 +1861,16 @@
       "instrument_id": "polymarket:strait-of-hormuz-traffic-returns-to-normal-by-december-31",
       "kind": "binary",
       "label": "Strait of Hormuz traffic returns to normal by December 31?",
-      "mark": 0.973,
+      "mark": 0.977,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-08T23:10:50.271479+00:00",
       "pair_key": null,
-      "pnl_usd": 18.109,
+      "pnl_usd": 19.2587,
       "quantity": 287.443442,
       "side": "NO",
       "underlying": "polymarket:strait-of-hormuz-traffic-returns-to-normal-by-december-31",
-      "value_usd": 279.6825,
+      "value_usd": 280.8322,
       "venue": "polymarket"
     },
     {
@@ -1903,16 +1907,16 @@
       "instrument_id": "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
       "kind": "binary",
       "label": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-      "mark": 0.139,
+      "mark": 0.14,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-21T08:00:47.529834+00:00",
       "pair_key": null,
-      "pnl_usd": -2.1451,
+      "pnl_usd": -1.9801,
       "quantity": 165.0078676801452,
       "side": "YES",
       "underlying": "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
-      "value_usd": 22.9361,
+      "value_usd": 23.1011,
       "venue": "polymarket"
     },
     {
@@ -1949,16 +1953,16 @@
       "instrument_id": "polymarket:will-magdalena-andersson-be-the-next-prime-minister-of-sweden",
       "kind": "binary",
       "label": "Will Magdalena Andersson be the next Prime Minister of Sweden?",
-      "mark": 0.986,
+      "mark": 0.987,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-26T04:00:57.944497+00:00",
       "pair_key": null,
-      "pnl_usd": 22.7239,
+      "pnl_usd": 22.8127,
       "quantity": 88.76525173135458,
       "side": "NO",
       "underlying": "polymarket:will-magdalena-andersson-be-the-next-prime-minister-of-sweden",
-      "value_usd": 87.5225,
+      "value_usd": 87.6113,
       "venue": "polymarket"
     },
     {
@@ -2108,7 +2112,7 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -5.547,
+  "return_pct": -5.533,
   "risk": {
     "alerts": [
       {
@@ -2123,6 +2127,9 @@
       "alert_drop": 0.01,
       "alert_loss": 0.02,
       "alert_stake_lost": 0.5,
+      "max_loss_by_analyst": {
+        "put_premium": 0.041
+      },
       "max_loss_per_position": 0.03,
       "max_loss_total": 0.4,
       "stress_move": {
@@ -2156,11 +2163,6 @@
         "label": "Will Delcy Rodr\u00edguez be the leader of Venezuela end of 2026?",
         "side": "NO",
         "worst_case_share": 0.0306
-      },
-      {
-        "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-        "side": "BULL",
-        "worst_case_share": 0.0301
       }
     ],
     "positions": [
@@ -2229,10 +2231,10 @@
         "entry_worst_case_usd": 261.57,
         "kind": "binary",
         "label": "Strait of Hormuz traffic returns to normal by December 31?",
-        "pnl_usd": 18.11,
+        "pnl_usd": 19.26,
         "side": "NO",
-        "worst_case_share": 0.0296,
-        "worst_case_usd": 279.68
+        "worst_case_share": 0.0297,
+        "worst_case_usd": 280.83
       },
       {
         "alerts": [],
@@ -2259,10 +2261,10 @@
         "entry_worst_case_usd": 64.8,
         "kind": "binary",
         "label": "Will Magdalena Andersson be the next Prime Minister of Sweden?",
-        "pnl_usd": 22.72,
+        "pnl_usd": 22.81,
         "side": "NO",
         "worst_case_share": 0.0093,
-        "worst_case_usd": 87.52
+        "worst_case_usd": 87.61
       },
       {
         "alerts": [],
@@ -2309,10 +2311,10 @@
         "entry_worst_case_usd": 25.08,
         "kind": "binary",
         "label": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-        "pnl_usd": -2.15,
+        "pnl_usd": -1.98,
         "side": "YES",
         "worst_case_share": 0.0024,
-        "worst_case_usd": 22.94
+        "worst_case_usd": 23.1
       },
       {
         "alerts": [],
@@ -2337,8 +2339,8 @@
         "worst_case_usd": 0.0
       }
     ],
-    "worst_case_total_share": 0.2886,
-    "worst_case_total_usd": 2725.87
+    "worst_case_total_share": 0.2887,
+    "worst_case_total_usd": 2727.27
   },
   "scorecard": {
     "retired_records": [
@@ -2556,6 +2558,20 @@
         "market": "Indices and commodities",
         "result": "+0.3% a year (range -1.9% to +2.7%), Sharpe 0.06",
         "verdict": "NO-GO"
+      },
+      {
+        "date": "2026-11-29",
+        "idea": "Put spreads on Nifty Next 50",
+        "market": "Index options",
+        "result": "+7.5% per rupee at risk (97.5% range +1.2% to +13.1%), but its options barely trade",
+        "verdict": "Not traded"
+      },
+      {
+        "date": "2026-11-29",
+        "idea": "Put spreads on Nifty Fin Service",
+        "market": "Index options",
+        "result": "+7.1% per rupee at risk (97.5% range +0.9% to +12.8%), but it moves with Bank Nifty (0.94)",
+        "verdict": "Not traded"
       }
     ],
     "unit": "return per dollar at risk per position, after costs"
