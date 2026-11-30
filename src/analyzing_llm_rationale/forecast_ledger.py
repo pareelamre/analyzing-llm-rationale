@@ -400,7 +400,8 @@ def sync_snapshot_ledger(store: LedgerStore) -> Dict[str, int]:
             # passed into record_forecast()/record_resolution(), never put()
             # back onto forecast_snapshot.
             snapshots = getattr(store, "hydrate_markets", lambda rows: rows)(
-                list(store.query(kind="ForecastSnapshot").fetch())
+                [s for s in store.query(kind="ForecastSnapshot").fetch()
+                 if not str(getattr(getattr(s, "key", None), "id", "") or "").endswith("_learn")]
             )
             ledger = ForecastLedger(store)
             forecast_events = 0

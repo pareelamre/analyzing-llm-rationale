@@ -1946,6 +1946,25 @@ but the fund's blended odds (`configs/fund_blend.json`) were fitted once, on 202
 **What it may not do.** It changes only the blend's numbers, and only through that test. A lesson in the report becomes a
 pre-registered test before it becomes a rule. A dry run (workflow_dispatch, `dry_run: true`) reports without saving.
 
+## Questions that settle soon (owner, 2026-11-30)
+
+**Why.** Learning needs answers, and almost none arrived: 14 markets settled between the blend's fit (2026-11-07) and
+2026-11-30. Three causes, all in the nightly pass (`track_record_live.discover_forecast_targets`):
+
+- All 48 places went to questions already tracked, and new ones were added after them and cut off.
+- About 13 of the 48 were the same Kalshi market under two or three stored names. Each market now takes one place.
+- The 7-14 day search took the venues' busiest lists and filtered by date afterwards: 1 question from Polymarket and 0 from
+  Kalshi out of 100 asked. The finder now sends the dates to the venue.
+
+**What.** Each night up to 40 new questions closing in 1.5 to 14 days (`learning_questions.py`), half from each venue, are
+forecast **once**, after the board's. They are priced 5-95 cents with a spread of at most 6 cents and some trading; one per
+event; at most 10% sports and 15% crypto; bets inside one game (exact score, totals) and machine-made grids are left out.
+
+**They are for learning only.** Their snapshot keys end in `_learn`, so they are not on the Edge board, give the fund no signal,
+are not in the public record or the forecast ledger, and are not re-forecast or price-tracked. They are looked up once
+their close has passed. The weekly learning step reads them with every other settled market. At 40 a night the 60 unseen markets
+it needs should be there in about two weeks. Whether the fund should trade such questions is a separate test.
+
 ## Graceful exits from losing positions (pre-registered 2026-11-29, before any price was read)
 
 **Why.** The owner asked that "there will be cases in the future where the positions we take might go

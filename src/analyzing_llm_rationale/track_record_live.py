@@ -32,10 +32,11 @@ import logging
 import math
 import os
 import random
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from statistics import NormalDist
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Tuple
 
+from analyzing_llm_rationale import learning_questions
 from analyzing_llm_rationale import trackrec_store as _ds
 from analyzing_llm_rationale.accounting import (
     simulate_market_follow_mark_to_market_account,
@@ -93,6 +94,15 @@ def _is_backfill_snapshot(row: Dict[str, Any]) -> bool:
         ent_key = getattr(row, "key", None)
         key = getattr(ent_key, "id", None) or getattr(ent_key, "name", None)
     return str(key or "").endswith("_backfill")
+
+
+def _is_side_snapshot(row: Dict[str, Any]) -> bool:
+    """A snapshot that is not part of the live record: a backfill, or a question forecast only to learn from."""
+    key = row.get("key")
+    if key is None:
+        ent_key = getattr(row, "key", None)
+        key = getattr(ent_key, "id", None) or getattr(ent_key, "name", None)
+    return str(key or "").endswith("_backfill") or learning_questions.is_learning_key(key)
 
 
 def _upsert_market(client, platform: Optional[str], ident: Optional[str], *,
@@ -563,6 +573,7 @@ def record_convergence_trades(store) -> int:
           AND fs.resolved = TRUE
           AND fs.outcome IS NOT NULL
           AND ct.key IS NULL
+          AND NOT ends_with(fs.key, '_learn')
     """).fetchall()
 
     written = 0
@@ -617,7 +628,7 @@ def _open_idents(client) -> Dict[Tuple[str, str], Dict[str, Any]]:
                    MAX(question)   AS question,
                    MAX(market_url) AS market_url
             FROM forecast_snapshot
-            WHERE resolved = false
+            WHERE resolved = false AND NOT ends_with(key, '_learn')
             GROUP BY platform, ident
         """).fetchall()
         return {
@@ -632,10 +643,20 @@ def _open_idents(client) -> Dict[Tuple[str, str], Dict[str, Any]]:
     query.add_filter("resolved", "=", False)
     seen: Dict[Tuple[str, str], Dict[str, Any]] = {}
     for e in query.fetch():
+        if _is_side_snapshot(e):
+            continue
         key = (e.get("platform") or "", e.get("ident") or "")
         seen.setdefault(key, {"platform": e.get("platform"), "ident": e.get("ident"),
                               "question": e.get("question"), "market_url": e.get("market_url")})
     return seen
+
+
+def _known_idents(client) -> set:
+    """Every (platform, ident) ever forecast, settled or not."""
+    con = _sql_con(client)
+    if con is not None:
+        return {(r[0] or "", r[1] or "") for r in con.execute("SELECT DISTINCT platform, ident FROM forecast_snapshot").fetchall()}
+    return {(e.get("platform") or "", e.get("ident") or "") for e in client.query(kind=SNAPSHOT_KIND).fetch()}
 
 
 def serialize_forecast_targets(targets: List[Dict[str, Any]]) -> str:
@@ -672,6 +693,7 @@ def discover_forecast_targets(
     fetch_venue_candles: Optional[Callable[[List[str]], Dict[Tuple[str, str], List[Dict[str, Any]]]]] = None,
     fetch_evidence_fn: Optional[Callable[[str, int], List[Dict[str, Any]]]] = None,
     evidence_top_k: int = 5,
+    learn_per_night: int = 0,
 ) -> List[Dict[str, Any]]:
     """Discover, enrich, and bundle all common parameters for target prediction markets.
 
@@ -684,11 +706,18 @@ def discover_forecast_targets(
     model_list = list(models) if models else [default_model]
 
     # 1) Markets we're already tracking that are still open → re-fetch live quote.
+    # One market can be stored under several idents (an old Kalshi "series/ticker", a short form) that
+    # all fetch the same quote: 13 of the 48 places went to repeats until 2026-11-30.
     targets: List[Dict[str, Any]] = []
+    tracked: set = set()
     if client is not None:
         for meta in _open_idents(client).values():
             quote = _fetch_current_quote(market_data, meta.get("platform") or "", meta.get("ident") or "")
-            if quote and quote.get("probability") is not None:
+            if not quote or quote.get("probability") is None:
+                continue
+            key = (quote.get("platform"), _quote_ident(quote))
+            if key not in tracked:
+                tracked.add(key)
                 targets.append(quote)
 
     # 1.5) Agent-enrolled seeds (explicit agent forecasts via the evolution-loop bridge).
@@ -780,6 +809,13 @@ def discover_forecast_targets(
         index=target_shard_index,
         max_targets=max_targets,
     )
+
+    # 3) Questions that settle soon, forecast once to learn from: on top of the board's places, never in them.
+    if learn_per_night > 0 and client is not None:
+        have = _known_idents(client) | {(q.get("platform"), _quote_ident(q)) for q in targets}
+        for quote in learning_questions.find(market_data, have, _quote_ident, limit=learn_per_night):
+            targets.append({**_refresh_quote_context(market_data, quote), "learning": True,
+                            "question": quote["question"], "category": quote.get("category")})
 
     # Real venue candle history
     venue_candles_by_market: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
@@ -967,7 +1003,8 @@ async def record_snapshots(
             _get_price_history(client, ident),
             venue_candles_by_market.get((str(quote.get("platform") or "").lower(), ident), []),
         )
-        slot = _snapshot_slot(
+        learning = bool(quote.get("learning"))
+        slot = f"{today}{learning_questions.KEY_SUFFIX}" if learning else _snapshot_slot(
             lead,
             now=tick_now,
             short_lead_days=short_horizon_reforecast_lead_days,
@@ -977,8 +1014,12 @@ async def record_snapshots(
             slot_minutes=snapshot_slot_minutes,
         )
         for model in model_list:
+            if learning and model == "crowd-follow":
+                continue  # the market's price is on the model's own row
             key = client.key(SNAPSHOT_KIND, f"{quote.get('platform')}:{ident}:{model}:{slot}")
             existing = client.get(key)
+            if learning and existing is not None:
+                continue
             if existing is not None and not reforecast_each_tick:
                 last_market_prob = float(existing.get("market_probability") or 0.0)
                 current_prob = float(market_prob) if market_prob is not None else last_market_prob
@@ -1044,11 +1085,23 @@ async def record_snapshots(
     return recorded
 
 
+def _is_learning_snapshot(row: Dict[str, Any]) -> bool:
+    return _is_side_snapshot(row) and not _is_backfill_snapshot(row)
+
+
+def _still_open(row: Dict[str, Any], now: datetime) -> bool:
+    """Whether a snapshot's market had not yet reached its close when ``now`` is."""
+    taken, lead = _parse_dt(row.get("snapshot_ts")), _optional_float(row.get("lead_time_days"))
+    return taken is not None and lead is not None and now < taken + timedelta(days=lead)
+
+
 def resolve_open_snapshots(client, market_data) -> int:
     """Score every still-open snapshot whose market has now resolved."""
     query = client.query(kind=SNAPSHOT_KIND)
     query.add_filter("resolved", "=", False)
-    open_snaps = list(query.fetch())
+    # A learning question is looked up only once it should have closed, so a few hundred open ones cost no calls.
+    now = _now()
+    open_snaps = [e for e in query.fetch() if not (_is_learning_snapshot(e) and _still_open(e, now))]
 
     # Resolve each distinct market once.
     outcomes: Dict[Tuple[str, str], Optional[int]] = {}
@@ -1176,7 +1229,7 @@ async def backfill_missing_model_snapshots(
                END AS ref_priority
         FROM forecast_snapshot fs
         LEFT JOIN markets m ON m.platform = fs.platform AND m.ident = fs.ident
-        WHERE fs.resolved = true AND fs.outcome IS NOT NULL AND fs.model = ?
+        WHERE fs.resolved = true AND fs.outcome IS NOT NULL AND fs.model = ? AND NOT ends_with(fs.key, '_learn')
         ORDER BY ref_priority, fs.snapshot_ts
     """, [default_model, default_model]):
         key = (r.get("platform") or "", r.get("ident") or "")
@@ -1193,7 +1246,7 @@ async def backfill_missing_model_snapshots(
                END AS ref_priority
         FROM forecast_snapshot fs
         LEFT JOIN markets m ON m.platform = fs.platform AND m.ident = fs.ident
-        WHERE fs.resolved = true AND fs.outcome IS NOT NULL
+        WHERE fs.resolved = true AND fs.outcome IS NOT NULL AND NOT ends_with(fs.key, '_learn')
         ORDER BY ref_priority, fs.snapshot_ts
     """, [default_model]):
         key = (r.get("platform") or "", r.get("ident") or "")
@@ -3231,13 +3284,13 @@ def aggregate(client, *, model: str, variant: str, temperature: float,
             SELECT {_snapshot_cols_sql('fs')} FROM forecast_snapshot fs
             LEFT JOIN markets m ON m.platform = fs.platform AND m.ident = fs.ident
             WHERE fs.resolved = true AND fs.outcome IS NOT NULL
-              AND fs.key NOT LIKE '%_backfill'
+              AND fs.key NOT LIKE '%_backfill' AND NOT ends_with(fs.key, '_learn')
             ORDER BY fs.resolved_ts
         """)
         open_rows = _sql_rows(con, f"""
             SELECT {_snapshot_cols_sql('fs')} FROM forecast_snapshot fs
             LEFT JOIN markets m ON m.platform = fs.platform AND m.ident = fs.ident
-            WHERE fs.resolved = false
+            WHERE fs.resolved = false AND NOT ends_with(fs.key, '_learn')
             ORDER BY fs.snapshot_ts DESC
         """)
         # Latest price per ident: arg_max picks the market_probability at max(ts).
@@ -3275,7 +3328,7 @@ def aggregate(client, *, model: str, variant: str, temperature: float,
         resolved = []
         open_rows = []
         for e in client.query(kind=SNAPSHOT_KIND).fetch():
-            if _is_backfill_snapshot(e):
+            if _is_side_snapshot(e):
                 continue
             if e.get("resolved") and e.get("outcome") is not None:
                 resolved.append(dict(e))
