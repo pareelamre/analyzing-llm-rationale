@@ -1244,6 +1244,21 @@ class CalibrationTests(unittest.TestCase):
         self.assertFalse(rep["applied"])
         self.assertEqual(rep["reason"], "insufficient_data")
 
+    def test_the_cross_check_holds_out_whole_markets(self):
+        # 60 markets, 20 snapshots each, the price says nothing about the outcome: a fit that has seen the
+        # same market's other snapshots knows the answer; one that has not cannot do better than the base rate.
+        import random as _random
+        rng = _random.Random(3)
+        rows = []
+        for m in range(60):
+            y, base = m % 2, rng.random()
+            rows += [{"platform": "p", "ident": f"m{m}", "model_probability": min(max(base + rng.uniform(-0.02, 0.02), 0.01), 0.99),
+                      "outcome": y, "market_brier": 0.25} for _ in range(20)]
+        by_market = trl._cv_calibrated_brier(rows, 5)
+        self.assertGreater(by_market, 0.2)          # no real signal, so near the 0.25 of always guessing
+        leaky = [dict(r, ident="", platform="") for r in rows]   # rows without a market key fall back to one per row
+        self.assertLess(trl._cv_calibrated_brier(leaky, 5), by_market)
+
     def test_gate_already_well_calibrated(self):
         # 40 rows at p=0.5 with 50% base rate -> ECE ~ 0 -> no need to calibrate.
         rep = trl._calibration_report(self._rows(0.5, [1, 0] * 20))

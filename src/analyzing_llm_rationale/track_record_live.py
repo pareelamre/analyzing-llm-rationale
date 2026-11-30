@@ -31,6 +31,7 @@ import json as _json
 import logging
 import math
 import os
+import random
 from datetime import datetime, timezone
 from statistics import NormalDist
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Tuple
@@ -3040,13 +3041,20 @@ def _apply_isotonic(breakpoints: Tuple[List[float], List[float]], x: float) -> f
 
 
 def _cv_calibrated_brier(rows: List[Dict[str, Any]], folds: int) -> Optional[float]:
-    """Honest (out-of-fold) calibrated Brier so we don't report in-sample optimism."""
+    """Honest (out-of-fold) calibrated Brier so we don't report in-sample optimism.
+
+    Folds are whole markets, not rows. A market is snapshotted many times with the same outcome, so a row-wise
+    split puts its other snapshots in the training folds and the fit half-knows the answer (2026-11-30: 497 markets
+    gave 9,657 rows, and the row-wise figure read 0.094 against a raw 0.117)."""
     n = len(rows)
-    folds = min(folds, n)
+    keys = [(str(r.get("platform")), str(r["ident"])) if r.get("ident") else ("row", str(i)) for i, r in enumerate(rows)]
+    markets = sorted(set(keys))
+    random.Random(0).shuffle(markets)
+    folds = min(folds, len(markets))
     if folds < 2:
         return None
-    order = sorted(range(n), key=lambda i: rows[i]["model_probability"])
-    fold_of = {i: k % folds for k, i in enumerate(order)}
+    market_fold = {m: k % folds for k, m in enumerate(markets)}
+    fold_of = {i: market_fold[keys[i]] for i in range(n)}
     se, cnt = 0.0, 0
     for f in range(folds):
         train = [(rows[i]["model_probability"], rows[i]["outcome"]) for i in range(n) if fold_of[i] != f]
@@ -3084,6 +3092,7 @@ def _calibration_report(resolved: List[Dict[str, Any]]) -> Dict[str, Any]:
         "raw_ece": round(raw_ece, 4),
         "raw_brier": round(raw_brier, 4),
         "calibrated_brier_cv": round(cal_brier_cv, 4) if cal_brier_cv is not None else None,
+        "cv_unit": "market",
         "raw_skill_vs_market": round(market_brier - raw_brier, 4),
         "breakpoints": [[round(x, 4), round(y, 4)] for x, y in zip(xs, ys)],
     }
