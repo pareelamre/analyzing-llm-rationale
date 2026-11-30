@@ -47,10 +47,42 @@ def _rows(n, weight, seed=1, per=3):
 class LearnTests(unittest.TestCase):
     def test_the_held_out_markets_are_the_newest_and_never_fitted_on(self):
         rows = _rows(300, 0.3)
-        fit, hold = learn.split(rows)
+        fit, hold, _ = learn.split(rows)
         self.assertGreaterEqual(len({r["market"] for r in hold}), learn.MIN_HOLDOUT)
         self.assertFalse({r["market"] for r in fit} & {r["market"] for r in hold})
         self.assertLessEqual(max(r["resolved"] for r in fit), max(r["resolved"] for r in hold))
+
+    def test_only_markets_settled_after_the_fit_in_use_are_held_out(self):
+        rows = _rows(500, 0.3)
+        days = sorted({r["resolved"][:10] for r in rows})
+        since = days[-40]                              # four markets settle a day: 156 after it
+        fit, hold, fresh = learn.split(rows, since)
+        self.assertEqual(fresh, 156)
+        self.assertTrue(all(r["resolved"][:10] > since for r in hold))
+        self.assertEqual(len({r["market"] for r in hold}), 78)
+        # Too few since the fit in use: nothing is held out, so nothing can be judged or adopted.
+        fit, hold, fresh = learn.split(rows, days[-5])
+        self.assertEqual((fresh, hold), (16, []))
+        self.assertEqual(len(fit), len(rows))
+
+    def test_too_few_new_markets_changes_nothing_and_says_so(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store, blend, out = Path(tmp) / "s.duckdb", Path(tmp) / "fund_blend.json", Path(tmp) / "learning"
+            rows = _rows(400, 0.9, seed=4, per=2)
+            newest = max(r["resolved"] for r in rows)[:10]
+            blend.write_text(json.dumps({"mode": "shadow", **CURRENT, "trained_on": {"resolved_through": newest}}))
+            con = duckdb.connect(str(store))
+            con.execute("""CREATE TABLE forecast_snapshot (platform TEXT, ident TEXT, key TEXT, model TEXT, model_probability DOUBLE,
+                market_probability DOUBLE, outcome DOUBLE, resolved BOOLEAN, resolved_ts TIMESTAMP, domain TEXT)""")
+            con.executemany("INSERT INTO forecast_snapshot VALUES (?,?,?,?,?,?,?,?,?,?)",
+                            [("k", r["market"], f"{r['market']}_{i}", "qwen", r["p"], r["m"], float(r["y"]), True, r["resolved"], "crypto")
+                             for i, r in enumerate(rows)])
+            con.close()
+            before = blend.read_text()
+            with mock.patch.object(learn, "BLEND", blend), mock.patch.object(learn, "OUT", out):
+                self.assertEqual(learn.main([str(store), "--today", "2026-12-20"]), 0)
+            self.assertEqual(blend.read_text(), before)
+            self.assertIn("0 markets settled since", (out / "latest.md").read_text())
 
     def test_a_market_counts_once_however_many_snapshots_it_has(self):
         rows = [{"market": "a", "p": .5, "m": .5, "y": 1}] * 9 + [{"market": "b", "p": .5, "m": .5, "y": 0}]
@@ -58,7 +90,7 @@ class LearnTests(unittest.TestCase):
 
     def test_a_fit_no_better_than_the_one_in_use_changes_nothing(self):
         rows = _rows(500, 0.05, seed=2)
-        fit, hold = learn.split(rows)
+        fit, hold, _ = learn.split(rows)
         model = learn._trainer().fit(fit)
         refit = {"coef": [float(c) for c in model.coef_[0]], "intercept": float(model.intercept_[0])}
         # Comparing a fit with itself can never adopt.
@@ -66,7 +98,7 @@ class LearnTests(unittest.TestCase):
 
     def test_a_clearly_better_fit_is_adopted(self):
         rows = _rows(800, 0.8, seed=3)
-        fit, hold = learn.split(rows)
+        fit, hold, _ = learn.split(rows)
         model = learn._trainer().fit(fit)
         refit = {"coef": [float(c) for c in model.coef_[0]], "intercept": float(model.intercept_[0])}
         bad = {"coef": [1.0, 0.0, 0.0], "intercept": 0.0}  # the price alone, which the model's odds now beat
