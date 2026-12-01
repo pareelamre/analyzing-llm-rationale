@@ -58,3 +58,33 @@ Entertainment and Mentions together). Polymarket: its sports flag, a weather pat
    instead the **first daily close at or after** 1, 7 or 28 days, within the next day, if the question was still open at it.
 
 `score.py` is committed with this, before the download ends; nobody has looked at a price (only how many points came back).
+
+## Result of the test as written (scored once, 2026-12-01 04:23 CET)
+
+79,730 Polymarket and 95,527 Kalshi questions gave 169,336 and 35,292 bets. 76 cells were big enough to judge; their mean fit return was
+-12.9%. Nine were chosen, **all of them "buy No" on Polymarket** (Sports, Other, Entertainment; 20 to 65 cents; 1 or 7 days after
+listing). None on Kalshi, where the real bid and ask were used. On the test period the nine earned +19.9% per dollar, 95% [+17.8%,
++22.3%], 12,114 bets, 8,031 events. By the rule written down this is a **PASS**.
+
+It is not believed yet. A lean of 20 cents in the dollar for months is far more likely to be a price nobody could trade at: the
+history does not say whether a price was a trade or the middle of a book with nothing in it, and the 2 cents added for cost was a
+guess. Two signs, looked at after the result: a third of these prices are within 1.5 cents of exactly 50, and the return falls with how much a question
+ended up trading (+29% under $50 in all; +2% at $25,000 to $100,000; below zero above that). The second is known only afterwards,
+so it proves nothing by itself. Hence one more check, written before any trade or order book was read.
+
+## The check: could anyone have bought No there? (written before any trade or order book was read)
+
+**A. Trades.** A random 3,000 (seed 20261201) of the questions behind the chosen test bets, one bet each (its earliest age). All trades
+in the 24 hours after the price was read and before the question closed, from Polymarket's documented trades feed (taker side).
+A taker buying No at c, or selling Yes at 1 - c, shows No could be had at c. The bet is the **first** such trade, at c plus the
+venue's fee of 0.05 x c x (1 - c). No such trade, no bet. This flatters the lean (the trader it copies may know something),
+so it can kill it but not prove it.
+
+**B. Live books.** Every open question that is in a chosen cell now (by age and displayed price, topic as in `sample.py`): the real
+cost of buying $50 of No from the book, fee included, against what the test assumed. A question with less than $50 on offer is
+counted as not tradable.
+
+**Verdict.** The lean is real enough to go on only if A's mean return is above zero with the 95% bootstrap interval (4,000 draws, by topic and
+settlement day) entirely above zero, on at least 200 events and 60 settlement days, **and** in B the median real cost is at most 5
+cents above the assumed one. Otherwise the PASS is a fault in the test and the answer is **no lead**. If both hold, the next step is
+not a trade but a forward record: real asks written down each night, scored as they settle.
