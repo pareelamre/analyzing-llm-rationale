@@ -13,19 +13,19 @@
       "put_premium": 8.8381
     },
     "unrealized": {
-      "agent_transfer": -24.5946,
-      "blend_model": -54.9548,
-      "event_model": 60.5487,
-      "pairs_model": -0.9099,
-      "put_premium": 56.3916
+      "agent_transfer": -29.3573,
+      "blend_model": -57.2202,
+      "event_model": 59.9601,
+      "pairs_model": 1.6686,
+      "put_premium": 55.5022
     }
   },
   "by_asset_class": {
-    "commodity": 944.6484,
-    "event": 2121.9229,
-    "option": 525.8796
+    "commodity": 1419.103,
+    "event": 2114.3062,
+    "option": 524.9902
   },
-  "cash_usd": 5850.9982,
+  "cash_usd": 5379.1221,
   "cash_yield": {
     "buffer_usd": 500.0,
     "earned_usd": 0.6,
@@ -1462,19 +1462,24 @@
     {
       "nav_usd": 9443.4491,
       "ts": "2026-12-01T02:01:11.937159+00:00"
+    },
+    {
+      "nav_usd": 9437.5214,
+      "ts": "2026-12-01T04:01:14.082691+00:00"
     }
   ],
   "cycle": {
-    "orders": 0,
-    "passed": [],
+    "orders": 2,
+    "passed": [
+      {
+        "instrument": "copper-aluminium",
+        "label": "copper-aluminium",
+        "reason": "owner hold hold-copper-aluminium-2026-11-23: kept open although this trade needs the price ratio to move further from its 10-year normal (z +1.61): relative value says Copper is the dear leg, the one this trade holds"
+      }
+    ],
     "seeded": null,
     "signals": 4,
     "skipped": [
-      {
-        "instrument": "polymarket:putin-out-before-2027-346",
-        "label": "Putin out as President of Russia by December 31, 2026?",
-        "reason": "its forecast points away from its own rationale (rationale checker), so the market prices it alone"
-      },
       {
         "instrument": "kalshi:KXNCAAFCOACHLEAVE-26DSWI-120126",
         "label": "Dabo Swinney out before Dec 1, 2026",
@@ -1496,32 +1501,25 @@
         "reason": "closes within a day"
       }
     ],
-    "traded": false,
-    "window": "07:31 IST is outside the trading hours"
+    "traded": true,
+    "window": "in window"
   },
   "earn_keep": {
     "blend_model": {
       "since": "2026-11-30T20:01:14.782140+00:00",
-      "total_usd": -53.49
+      "total_usd": -61.9
     }
   },
   "exit_watch": {},
   "exited": [],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-01T02:01:11.937159+00:00",
+  "generated_at": "2026-12-01T04:01:14.082691+00:00",
   "guard": {
     "board": 30,
     "checked": 30,
     "checker": "Open-Jev 2B (Qwen3.5-2B base)",
     "days_recorded": 23,
-    "dropped": [
-      {
-        "forecast": 0.01,
-        "forecasted_at": "2026-11-30T17:39:38.125689+00:00",
-        "label": "Putin out as President of Russia by December 31, 2026?",
-        "rationale_yes": 0.7947
-      }
-    ],
+    "dropped": [],
     "flags": [
       {
         "forecast": 0.010000000000000009,
@@ -1539,16 +1537,16 @@
     "holiday_list": true,
     "venues": {
       "bse_fo": {
-        "open": false,
-        "why": "BSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
+        "open": true,
+        "why": ""
       },
       "mcx": {
-        "open": false,
-        "why": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+        "open": true,
+        "why": ""
       },
       "nse_fo": {
-        "open": false,
-        "why": "NSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
+        "open": true,
+        "why": ""
       }
     }
   },
@@ -1724,10 +1722,10 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9443.4491,
+  "nav_usd": 9437.5214,
   "net_exposure_by_underlying": {
-    "aluminium": -244.6398,
-    "copper": 228.2072,
+    "aluminium": -8.7018,
+    "copper": -7.7308,
     "india_equity": 469.488,
     "kalshi:KXMEDIARELEASESPIDERMAN-DEC26": 285.7605,
     "kalshi:KXNCAAFCOACHLEAVE-26BBEL-120126": 53.5726,
@@ -1778,22 +1776,45 @@
       "attribution": {
         "pairs_model": 1.0
       },
+      "collateral_usd": 235.93803499999999,
+      "currency": "INR",
+      "entry_price": 300.95,
+      "instrument_id": "mcx:ALUMINI",
+      "kind": "linear",
+      "label": "Aluminium (MCX ALUMINI)",
+      "mark": 300.95,
+      "marked": true,
+      "multiplier": 1000.0,
+      "opened_at": "2026-12-01T04:01:14.082691+00:00",
+      "pair_key": "copper-aluminium",
+      "pnl_usd": 0.0,
+      "quantity": 0.07257454341532964,
+      "side": "LONG",
+      "underlying": "aluminium",
+      "value_usd": 235.938,
+      "venue": "mcx"
+    },
+    {
+      "asset_class": "commodity",
+      "attribution": {
+        "pairs_model": 1.0
+      },
       "collateral_usd": 244.63979347241164,
       "currency": "INR",
       "entry_price": 303.0,
       "instrument_id": "mcx:ALUMINI",
       "kind": "linear",
       "label": "Aluminium (MCX ALUMINI)",
-      "mark": 302.25,
+      "mark": 300.95,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": 0.6082,
+      "pnl_usd": 1.6623,
       "quantity": 0.07506416717345492,
       "side": "SHORT",
       "underlying": "aluminium",
-      "value_usd": 245.2479,
+      "value_usd": 246.3021,
       "venue": "mcx"
     },
     {
@@ -1807,16 +1828,39 @@
       "instrument_id": "mcx:COPPER",
       "kind": "linear",
       "label": "Copper (MCX COPPER)",
-      "mark": 1153.55,
+      "mark": 1153.85,
       "marked": true,
       "multiplier": 2500.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": -1.4315,
+      "pnl_usd": -1.3722,
       "quantity": 0.0073110578867048815,
       "side": "LONG",
       "underlying": "copper",
-      "value_usd": 226.7758,
+      "value_usd": 226.835,
+      "venue": "mcx"
+    },
+    {
+      "asset_class": "commodity",
+      "attribution": {
+        "pairs_model": 1.0
+      },
+      "collateral_usd": 235.93803499999996,
+      "currency": "INR",
+      "entry_price": 1153.85,
+      "instrument_id": "mcx:COPPER",
+      "kind": "linear",
+      "label": "Copper (MCX COPPER)",
+      "mark": 1153.85,
+      "marked": true,
+      "multiplier": 2500.0,
+      "opened_at": "2026-12-01T04:01:14.082691+00:00",
+      "pair_key": "copper-aluminium",
+      "pnl_usd": -0.0,
+      "quantity": 0.007571628492730754,
+      "side": "SHORT",
+      "underlying": "copper",
+      "value_usd": 235.938,
       "venue": "mcx"
     },
     {
@@ -1830,16 +1874,16 @@
       "instrument_id": "mcx:LEADMINI",
       "kind": "linear",
       "label": "Lead (MCX LEADMINI)",
-      "mark": 194.2,
+      "mark": 193.95,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": -0.1832,
+      "pnl_usd": -0.4885,
       "quantity": 0.1130653725523496,
       "side": "LONG",
       "underlying": "lead",
-      "value_usd": 236.1724,
+      "value_usd": 235.8671,
       "venue": "mcx"
     },
     {
@@ -1853,16 +1897,16 @@
       "instrument_id": "mcx:ZINCMINI",
       "kind": "linear",
       "label": "Zinc (MCX ZINCMINI)",
-      "mark": 368.55,
+      "mark": 365.8,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 0.0966,
+      "pnl_usd": 1.8671,
       "quantity": 0.05959928168036112,
       "side": "SHORT",
       "underlying": "zinc",
-      "value_usd": 236.4522,
+      "value_usd": 238.2227,
       "venue": "mcx"
     },
     {
@@ -1991,16 +2035,16 @@
       "instrument_id": "kalshi:KXZELENSKYPUTIN-29-VPUT",
       "kind": "binary",
       "label": "Volodymyr Zelenskyy and Vladimir Putin meet before Jan 20, 2029?",
-      "mark": 0.55,
+      "mark": 0.56,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-27T04:01:17.177237+00:00",
       "pair_key": null,
-      "pnl_usd": 4.2282,
+      "pnl_usd": 4.9328,
       "quantity": 70.46919089135656,
       "side": "NO",
       "underlying": "kalshi:KXZELENSKYPUTIN-29-VPUT",
-      "value_usd": 38.7581,
+      "value_usd": 39.4627,
       "venue": "kalshi"
     },
     {
@@ -2037,16 +2081,16 @@
       "instrument_id": "polymarket:us-announces-end-of-iranian-blockade-by-november-30-2026",
       "kind": "binary",
       "label": "US announces end of Iranian blockade by November 30, 2026?",
-      "mark": 0.999,
+      "mark": 0.997,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-09T20:01:19.050785+00:00",
       "pair_key": null,
-      "pnl_usd": 55.6218,
+      "pnl_usd": 55.0332,
       "quantity": 294.2950976609043,
       "side": "NO",
       "underlying": "polymarket:us-announces-end-of-iranian-blockade-by-november-30-2026",
-      "value_usd": 294.0008,
+      "value_usd": 293.4122,
       "venue": "polymarket"
     },
     {
@@ -2060,16 +2104,16 @@
       "instrument_id": "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
       "kind": "binary",
       "label": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-      "mark": 0.118,
+      "mark": 0.1,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-21T08:00:47.529834+00:00",
       "pair_key": null,
-      "pnl_usd": -5.6103,
+      "pnl_usd": -8.5804,
       "quantity": 165.0078676801452,
       "side": "YES",
       "underlying": "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
-      "value_usd": 19.4709,
+      "value_usd": 16.5008,
       "venue": "polymarket"
     },
     {
@@ -2129,16 +2173,16 @@
       "instrument_id": "polymarket:will-mojtaba-khamenei-be-head-of-state-in-iran-end-of-2026",
       "kind": "binary",
       "label": "Will Mojtaba Khamenei be head of state in Iran end of 2026?",
-      "mark": 0.04300000000000004,
+      "mark": 0.04200000000000004,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-08T23:10:50.271479+00:00",
       "pair_key": null,
-      "pnl_usd": -71.4401,
+      "pnl_usd": -76.2028,
       "quantity": 4762.675204545904,
       "side": "NO",
       "underlying": "polymarket:will-mojtaba-khamenei-be-head-of-state-in-iran-end-of-2026",
-      "value_usd": 204.795,
+      "value_usd": 200.0324,
       "venue": "polymarket"
     },
     {
@@ -2175,16 +2219,16 @@
       "instrument_id": "nse_fo:BANKNIFTY:put_spread:2026-12-29:59300/57000",
       "kind": "option",
       "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-      "mark": 2220.819,
+      "mark": 2212.734,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": null,
-      "pnl_usd": 25.732,
+      "pnl_usd": 24.6586,
       "quantity": 12.289880162631071,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 294.8357,
+      "value_usd": 293.7624,
       "venue": "nse_fo"
     },
     {
@@ -2198,16 +2242,16 @@
       "instrument_id": "nse_fo:NIFTY:put_spread:2026-12-08:24350/23600",
       "kind": "option",
       "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-      "mark": 747.487,
+      "mark": 748.082,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-10T20:01:18.295272+00:00",
       "pair_key": null,
-      "pnl_usd": 30.6596,
+      "pnl_usd": 30.8435,
       "quantity": 28.613537030612367,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 231.0439,
+      "value_usd": 231.2278,
       "venue": "nse_fo"
     }
   ],
@@ -2265,7 +2309,7 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -5.566,
+  "return_pct": -5.625,
   "risk": {
     "alerts": [
       {
@@ -2334,20 +2378,20 @@
         "entry_worst_case_usd": 269.1,
         "kind": "option",
         "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-        "pnl_usd": 25.73,
+        "pnl_usd": 24.66,
         "side": "BULL",
-        "worst_case_share": 0.0312,
-        "worst_case_usd": 294.84
+        "worst_case_share": 0.0311,
+        "worst_case_usd": 293.76
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 238.38,
         "kind": "binary",
         "label": "US announces end of Iranian blockade by November 30, 2026?",
-        "pnl_usd": 55.62,
+        "pnl_usd": 55.03,
         "side": "NO",
         "worst_case_share": 0.0311,
-        "worst_case_usd": 294.0
+        "worst_case_usd": 293.41
       },
       {
         "alerts": [],
@@ -2386,7 +2430,7 @@
         "label": "Strait of Hormuz traffic returns to normal by December 31?",
         "pnl_usd": 19.26,
         "side": "NO",
-        "worst_case_share": 0.0297,
+        "worst_case_share": 0.0298,
         "worst_case_usd": 280.83
       },
       {
@@ -2394,20 +2438,20 @@
         "entry_worst_case_usd": 200.38,
         "kind": "option",
         "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-        "pnl_usd": 30.66,
+        "pnl_usd": 30.84,
         "side": "BULL",
         "worst_case_share": 0.0245,
-        "worst_case_usd": 231.04
+        "worst_case_usd": 231.23
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 276.24,
         "kind": "binary",
         "label": "Will Mojtaba Khamenei be head of state in Iran end of 2026?",
-        "pnl_usd": -71.44,
+        "pnl_usd": -76.2,
         "side": "NO",
-        "worst_case_share": 0.0217,
-        "worst_case_usd": 204.79
+        "worst_case_share": 0.0212,
+        "worst_case_usd": 200.03
       },
       {
         "alerts": [],
@@ -2424,50 +2468,70 @@
         "entry_worst_case_usd": 34.53,
         "kind": "binary",
         "label": "Volodymyr Zelenskyy and Vladimir Putin meet before Jan 20, 2029?",
-        "pnl_usd": 4.23,
+        "pnl_usd": 4.93,
         "side": "NO",
-        "worst_case_share": 0.0041,
-        "worst_case_usd": 38.76
+        "worst_case_share": 0.0042,
+        "worst_case_usd": 39.46
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 36.7,
         "kind": "linear",
         "label": "Aluminium (MCX ALUMINI)",
-        "pnl_usd": 0.61,
+        "pnl_usd": 1.66,
         "side": "SHORT",
         "worst_case_share": 0.0039,
-        "worst_case_usd": 36.79
+        "worst_case_usd": 36.95
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Zinc (MCX ZINCMINI)",
-        "pnl_usd": 0.1,
+        "pnl_usd": 1.87,
         "side": "SHORT",
         "worst_case_share": 0.0038,
-        "worst_case_usd": 35.47
+        "worst_case_usd": 35.73
+      },
+      {
+        "alerts": [],
+        "entry_worst_case_usd": 35.39,
+        "kind": "linear",
+        "label": "Aluminium (MCX ALUMINI)",
+        "pnl_usd": 0.0,
+        "side": "LONG",
+        "worst_case_share": 0.0037,
+        "worst_case_usd": 35.39
+      },
+      {
+        "alerts": [],
+        "entry_worst_case_usd": 35.39,
+        "kind": "linear",
+        "label": "Copper (MCX COPPER)",
+        "pnl_usd": 0.0,
+        "side": "SHORT",
+        "worst_case_share": 0.0037,
+        "worst_case_usd": 35.39
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Lead (MCX LEADMINI)",
-        "pnl_usd": -0.18,
+        "pnl_usd": -0.49,
         "side": "LONG",
-        "worst_case_share": 0.0038,
-        "worst_case_usd": 35.43
+        "worst_case_share": 0.0037,
+        "worst_case_usd": 35.38
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 34.23,
         "kind": "linear",
         "label": "Copper (MCX COPPER)",
-        "pnl_usd": -1.43,
+        "pnl_usd": -1.37,
         "side": "LONG",
         "worst_case_share": 0.0036,
-        "worst_case_usd": 34.02
+        "worst_case_usd": 34.03
       },
       {
         "alerts": [],
@@ -2494,10 +2558,10 @@
         "entry_worst_case_usd": 25.08,
         "kind": "binary",
         "label": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-        "pnl_usd": -5.61,
+        "pnl_usd": -8.58,
         "side": "YES",
-        "worst_case_share": 0.0021,
-        "worst_case_usd": 19.47
+        "worst_case_share": 0.0017,
+        "worst_case_usd": 16.5
       },
       {
         "alerts": [
@@ -2512,8 +2576,8 @@
         "worst_case_usd": 0.0
       }
     ],
-    "worst_case_total_share": 0.2954,
-    "worst_case_total_usd": 2789.52
+    "worst_case_total_share": 0.3022,
+    "worst_case_total_usd": 2852.17
   },
   "scorecard": {
     "retired_records": [
@@ -2767,6 +2831,136 @@
   "shadow": {},
   "starting_value": 10000.0,
   "trades": [
+    {
+      "action": "open",
+      "attribution": {
+        "pairs_model": 1.0
+      },
+      "cycle_id": "fund-20261201T0401",
+      "evidence": [
+        {
+          "figure": "pair: Copper / Aluminium (MCX)",
+          "source": "fund universe"
+        },
+        {
+          "figure": "relative value: Copper dear against Aluminium: price ratio 4.1443 against a 10-year normal of 3.5228 (z +1.61, 96th percentile)",
+          "source": "pairs tracker long view, data through 2026-11-27"
+        },
+        {
+          "figure": "entry rule: |z| >= 1.5 against the 10-year normal, betting toward it; out back inside |z| < 0.5 or after 24 months",
+          "source": "pairs tracker (commodity_pairs.RV_*)"
+        },
+        {
+          "figure": "expected return per trade after costs: 3.7%",
+          "source": "unseen-years average counted as 20 trades, plus 15 backtest and 0 live trades of this pair"
+        },
+        {
+          "figure": "relative-value backtest: on 2005-2026, unseen when the settings were picked: 72 trades, won 64%, +5.8% a trade on average",
+          "source": "World Bank Pink Sheet monthly prices, 1975-2026, nine pairs (scripts/pair_rv_backtest.py)"
+        },
+        {
+          "figure": "this pair's backtest: 15 trades, won 47%, +0.9% a trade",
+          "source": "scripts/pair_rv_backtest.py"
+        },
+        {
+          "figure": "cause: (mixed) Copper set records on mine outages (the Grasberg mud rush of September 2025, with repairs expected to run to the end of 2027, and Kamoa-Kakula), US tariff plans that pulled metal into US warehouses, and demand from grids and data centers",
+          "source": "data/pair_episodes.json"
+        },
+        {
+          "figure": "60-session stretch: z -1.26 (shown, not traded)",
+          "source": "pairs tracker, data through 2026-11-27"
+        },
+        {
+          "figure": "knowledge base view: World Bank, Oct 2026 forecasts imply copper/aluminium moving from 4.06 (2026) to 4.19 (2027), +3.2%: against buying aluminium",
+          "source": "World Bank, Oct 2026"
+        },
+        {
+          "figure": "size: 2.5% of the fund",
+          "source": "orchestrator"
+        },
+        {
+          "figure": "worst case: $35 (0.4% of the fund), on a 15% move",
+          "source": "risk limits"
+        }
+      ],
+      "instrument_id": "mcx:COPPER",
+      "label": "Copper (MCX COPPER)",
+      "note": "This trade involves betting that the price ratio between copper and aluminium will fall from its current high level back toward its historical average. The decision is based on the fact that copper prices have recently surged due to mine outages and demand, while forecasts suggest the ratio will naturally decrease over the coming year.",
+      "note_source": "model",
+      "notional_usd": 235.93803499999996,
+      "pair_key": "copper-aluminium",
+      "price": 1153.85,
+      "purpose": "view",
+      "quantity": 0.007571628492730754,
+      "realized_pnl_usd": 0.0,
+      "side": "SHORT",
+      "ts": "2026-12-01T04:01:14.082691+00:00"
+    },
+    {
+      "action": "open",
+      "attribution": {
+        "pairs_model": 1.0
+      },
+      "cycle_id": "fund-20261201T0401",
+      "evidence": [
+        {
+          "figure": "pair: Copper / Aluminium (MCX)",
+          "source": "fund universe"
+        },
+        {
+          "figure": "relative value: Copper dear against Aluminium: price ratio 4.1443 against a 10-year normal of 3.5228 (z +1.61, 96th percentile)",
+          "source": "pairs tracker long view, data through 2026-11-27"
+        },
+        {
+          "figure": "entry rule: |z| >= 1.5 against the 10-year normal, betting toward it; out back inside |z| < 0.5 or after 24 months",
+          "source": "pairs tracker (commodity_pairs.RV_*)"
+        },
+        {
+          "figure": "expected return per trade after costs: 3.7%",
+          "source": "unseen-years average counted as 20 trades, plus 15 backtest and 0 live trades of this pair"
+        },
+        {
+          "figure": "relative-value backtest: on 2005-2026, unseen when the settings were picked: 72 trades, won 64%, +5.8% a trade on average",
+          "source": "World Bank Pink Sheet monthly prices, 1975-2026, nine pairs (scripts/pair_rv_backtest.py)"
+        },
+        {
+          "figure": "this pair's backtest: 15 trades, won 47%, +0.9% a trade",
+          "source": "scripts/pair_rv_backtest.py"
+        },
+        {
+          "figure": "cause: (mixed) Copper set records on mine outages (the Grasberg mud rush of September 2025, with repairs expected to run to the end of 2027, and Kamoa-Kakula), US tariff plans that pulled metal into US warehouses, and demand from grids and data centers",
+          "source": "data/pair_episodes.json"
+        },
+        {
+          "figure": "60-session stretch: z -1.26 (shown, not traded)",
+          "source": "pairs tracker, data through 2026-11-27"
+        },
+        {
+          "figure": "knowledge base view: World Bank, Oct 2026 forecasts imply copper/aluminium moving from 4.06 (2026) to 4.19 (2027), +3.2%: against buying aluminium",
+          "source": "World Bank, Oct 2026"
+        },
+        {
+          "figure": "size: 2.5% of the fund",
+          "source": "orchestrator"
+        },
+        {
+          "figure": "worst case: $35 (0.4% of the fund), on a 15% move",
+          "source": "risk limits"
+        }
+      ],
+      "instrument_id": "mcx:ALUMINI",
+      "label": "Aluminium (MCX ALUMINI)",
+      "note": "This trade involves buying Aluminium because the price ratio between Copper and Aluminium is currently unusually high, suggesting the ratio will likely fall back toward its historical average. The strategy expects a small profit of 3.7% per trade, with a maximum potential loss of $35 if the price moves against the position by 15%.",
+      "note_source": "model",
+      "notional_usd": 235.93803499999999,
+      "pair_key": "copper-aluminium",
+      "price": 300.95,
+      "purpose": "view",
+      "quantity": 0.07257454341532964,
+      "realized_pnl_usd": 0.0,
+      "side": "LONG",
+      "ts": "2026-12-01T04:01:14.082691+00:00"
+    },
     {
       "action": "close",
       "attribution": {
