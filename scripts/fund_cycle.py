@@ -216,8 +216,9 @@ def event_quote(raw: dict) -> dict:
 
 def _same_market(raw: dict, key: str) -> dict:
     """``raw``, unless the venue answered with another market of the same event."""
-    ident = str(raw.get("ident") or key)
-    if ident.lower() != key.lower():
+    # An old Kalshi id may carry its series in front ("series/ticker").
+    ident = str(raw.get("ident") or key.rsplit("/", 1)[-1])
+    if ident.lower() != key.rsplit("/", 1)[-1].lower():
         raise market_data.MarketDataError(f"asked for {key}, got {ident}")
     return raw
 
