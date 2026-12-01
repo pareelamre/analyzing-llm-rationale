@@ -1984,6 +1984,14 @@ The owner asked why the fund was losing money: the page said -9.2%. Two faults m
 With both put right the fund stood at about $9,429 (-5.7%). The bets inherited on 8 November account for -$634 of that; everything
 the fund chose itself is +$63.
 
+## Owner closes (2026-12-01)
+
+The owner asked to close the four bets still inherited from the old agent (THC drinks YES, Hormuz NO, Delcy NO, Mojtaba NO): no model
+of the fund's chose them, and all $1,051 of them could be lost. An entry in `closes` (`configs/fund_owner_actions.json`)
+sells a held prediction-market side in full on the next cycle, whatever the trading window, at the average of the bids it
+sells into (not the best bid alone); a thin book sells the rest later. Only a position opened before the request is
+sold, and the market is not bought again for 30 days. The inherited Spider-Man bet cannot be sold (closed, waiting for its result).
+
 ## No trivia (owner, 2026-12-01)
 
 "Avoid trades on trivia questions." The fund opens no new bet on sports, entertainment or a novelty: a trailer, a wedding,

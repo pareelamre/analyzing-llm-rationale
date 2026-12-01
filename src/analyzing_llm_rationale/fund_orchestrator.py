@@ -443,6 +443,38 @@ def graceful_exits(snapshot: Mapping[str, Any], watch: Mapping[str, Mapping[str,
     return orders, out
 
 
+def owner_closes(snapshot: Mapping[str, Any], closes: Sequence[Mapping[str, Any]],
+                 fills: Mapping[str, Mapping[str, float]]) -> tuple[list[Order], list[dict]]:
+    """Sales of the positions the owner asked to close, and those that cannot be sold yet, with why.
+
+    ``closes`` are entries of configs/fund_owner_actions.json: ``instrument_id``, ``side`` and ``requested_at``. Only a
+    position opened before the request is sold, so an entry never sells a later bet. ``fills`` gives, per instrument,
+    the quantity its bids take now and the average price (a thin book sells the rest on a later cycle)."""
+    held = {(p["instrument_id"], p["side"]): p for p in snapshot.get("positions") or []}
+    orders: list[Order] = []
+    waiting: list[dict] = []
+    for c in closes:
+        pos = held.get((c.get("instrument_id"), c.get("side")))
+        if pos is None or pos.get("kind") != "binary" or not float(pos.get("quantity") or 0):
+            continue
+        if datetime.fromisoformat(str(pos.get("opened_at"))) > datetime.fromisoformat(str(c["requested_at"])):
+            continue
+        fill = fills.get(pos["instrument_id"])
+        if pos.get("awaiting_result") or not fill or not fill["quantity"] > 0:
+            waiting.append({"instrument": pos["instrument_id"], "label": pos.get("label"),
+                            "reason": "owner asked to close it; nothing is bidding for it now"})
+            continue
+        quantity = min(float(pos["quantity"]), float(fill["quantity"]))
+        orders.append(Order("sell", {"id": pos["instrument_id"], "label": pos.get("label")}, pos["side"], quantity,
+                            float(fill["price"]), "exit", pos.get("attribution") or {},
+                            [_fact("position", f"{pos['side']} {pos.get('label') or pos['instrument_id']}", "fund ledger"),
+                             _fact("entry price", _cents(float(pos["entry_price"])), "fund ledger"),
+                             _fact("price", f"{_cents(round(float(fill['price']), 4))}, the average of the bids it sells into", "order book"),
+                             _fact("owner's instruction", str(c.get("reason") or "close it"), str(c.get("id") or ""))],
+                            reason=str(c.get("reason") or "owner: close it")))
+    return orders, waiting
+
+
 def _share_text(share: float) -> str:
     """3% as "3%", 4.1% as "4.1%"."""
     return f"{share * 100:g}%"

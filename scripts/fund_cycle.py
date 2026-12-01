@@ -590,6 +590,43 @@ def recent_exits(board: dict, now: datetime) -> list[dict]:
     return out
 
 
+def exit_fill(pos: dict) -> Optional[dict]:
+    """How much of a held Kalshi or Polymarket side its bids take now, and at what average price."""
+    venue, _, key = pos["instrument_id"].partition(":")
+    yes = pos["side"] == "YES"
+    if venue == "kalshi":
+        book = market_data.fetch_kalshi_orderbook(key)
+        book = book.get("orderbook_fp") or book
+        bids = [(float(p), float(s)) for p, s in book.get("yes_dollars" if yes else "no_dollars") or []]
+    else:
+        token = market_data.fetch_polymarket(slug=key).get("token_id")
+        book = market_data.fetch_polymarket_orderbook(token) if token else {}
+        # One book for both sides: a No bid is the mirror of a Yes ask.
+        bids = [(float(x["price"]) if yes else 1.0 - float(x["price"]), float(x["size"])) for x in book.get("bids" if yes else "asks") or []]
+    left, got = float(pos["quantity"]), 0.0
+    for price, size in sorted(bids, reverse=True):
+        take = min(left, size)
+        got, left = got + take * price, left - take
+        if left <= 1e-9:
+            break
+    sold = float(pos["quantity"]) - left
+    return {"quantity": sold, "price": got / sold} if sold > 0 else None
+
+
+def owner_close_orders(snapshot: dict, closes: list) -> tuple[list, list[dict]]:
+    """The owner's closes as orders, priced by walking each market's book."""
+    wanted = {(c.get("instrument_id"), c.get("side")) for c in closes}
+    fills = {}
+    for pos in snapshot["positions"]:
+        if (pos["instrument_id"], pos["side"]) not in wanted or pos.get("awaiting_result"):
+            continue
+        try:
+            fills[pos["instrument_id"]] = exit_fill(pos)
+        except (market_data.MarketDataError, requests.RequestException, KeyError, TypeError, ValueError) as exc:
+            print(f"  no order book for {pos['instrument_id']}: {exc}", file=sys.stderr)
+    return orch.owner_closes(snapshot, closes, fills)
+
+
 def keep_out(signals: list, exits: list[dict], now: datetime) -> tuple[list, list[dict]]:
     """Signals on markets the fund left by a graceful exit are held back, with why."""
     gone = {e["instrument_id"]: e for e in exits}
@@ -600,7 +637,7 @@ def keep_out(signals: list, exits: list[dict], now: datetime) -> tuple[list, lis
             kept.append(s)
         else:
             left.append({"instrument": s.instrument["id"], "label": s.instrument.get("label"),
-                         "reason": f"left on {str(e['ts'])[:10]} by a graceful exit; not bought again for "
+                         "reason": f"left on {str(e['ts'])[:10]} by {e.get('by') or 'a graceful exit'}; not bought again for "
                                    f"{EXIT_KEEP_OUT_DAYS} days"})
     return kept, left
 
@@ -735,6 +772,17 @@ def run(now: Optional[datetime] = None) -> dict:
         executed, missed = place_orders(conn, orders, snapshot, quotes, rates, now, stamp)
         passed += missed
         snapshot = ledger.nav(conn, FUND_ID, quotes, rates)
+
+    # Bets the owner asked to close are sold on any cycle: prediction markets never close.
+    close_orders, waiting = owner_close_orders(snapshot, _load_json(OWNER_ACTIONS_PATH).get("closes") or [])
+    close_orders, closed = fh.gate(close_orders, quotes, now, calendar)
+    passed += waiting + closed
+    if close_orders:
+        done, missed = place_orders(conn, close_orders, snapshot, quotes, rates, now, stamp)
+        executed += done
+        passed += missed
+        snapshot = ledger.nav(conn, FUND_ID, quotes, rates)
+        prior_exits += [{"instrument_id": o["instrument"]["id"], "side": o["side"], "ts": stamp, "by": "the owner's instruction"} for o in done]
 
     # Prediction-market sides that have lost half their price leave on any cycle (docs/fund.md, "Graceful exits"):
     # their venues never close, and waiting for the trading window is how a loss becomes total.
