@@ -254,6 +254,17 @@ class FundCycleTests(unittest.TestCase):
         with mock.patch.object(cycle.market_data, "fetch_kalshi", return_value={"ident": "KXX-B", "yes_bid": 0.4, "yes_ask": 0.5}):
             self.assertEqual(cycle.fetch_quotes({"kalshi:KXX-A"}, {}, datetime(2026, 12, 1, 8, 0, tzinfo=timezone.utc)), {})
 
+    def test_both_venues_charge_their_fee_on_both_sides(self):
+        self.assertAlmostEqual(cycle.event_fee("kalshi:K", 0.5, {}), 0.07 * 0.25)
+        # Polymarket: the market's own rate; the top rate when it does not say; free when it charges none.
+        self.assertAlmostEqual(cycle.event_fee("polymarket:p", 0.5, {"polymarket:p": {"fee_rate": 0.01}}), 0.01 * 0.25)
+        self.assertEqual(cycle.event_fee("polymarket:p", 0.5, {"polymarket:p": {"fee_rate": 0.0}}), 0.0)
+        self.assertAlmostEqual(cycle.event_fee("polymarket:p", 0.5, {"polymarket:p": {}}), 0.05 * 0.25)
+        self.assertEqual(cycle.event_fee("mcx:COPPER", 1150.0, {}), 0.0)
+        raw = {"yes_bid": 0.4, "yes_ask": 0.5, "fee_rate": 0.0}
+        self.assertEqual(cycle.event_quote(raw)["fee_rate"], 0.0)
+        self.assertNotIn("fee_rate", cycle.event_quote({"yes_bid": 0.4, "yes_ask": 0.5}))
+
     def test_trivia_is_not_traded(self):
         # Owner, 2026-12-01: "avoid trades on trivia questions".
         now = datetime(2026, 12, 1, 9, 0, tzinfo=timezone.utc)

@@ -40,6 +40,48 @@ UNIVERSE_PAIRS = [{"key": "copper-aluminium", "label": "Copper / Aluminium (MCX)
                   {"key": "copper-gold", "label": "Copper / Gold (MCX)", "a": COPPER, "b": ALUMINIUM}]
 
 
+class PairEntryTests(unittest.TestCase):
+    """A pair is opened whole or not at all, and never against itself (2026-12-01)."""
+
+    ZINC = {**ALUMINIUM, "id": "mcx:ZINCMINI", "label": "Zinc (MCX)", "underlying": "zinc"}
+    QUOTES = {i: {"bid": 100.0, "ask": 100.0} for i in ("mcx:COPPER", "mcx:ALUMINI", "mcx:ZINCMINI")}
+
+    def _pair(self, key, a, a_side, b):
+        sides = (a_side, "SHORT" if a_side == "LONG" else "LONG")
+        return [orch.Signal(analyst="pairs_model", instrument=leg, side=side, price=0.0, edge=0.04, trust=0.25, facts=[], pair_key=key)
+                for leg, side in zip((a, b), sides)]
+
+    def _held(self, instrument, side, key):
+        return {"instrument_id": instrument["id"], "side": side, "label": instrument["label"], "kind": "linear", "asset_class": "commodity", "pair_key": key,
+                "collateral_usd": 250.0, "value_usd": 250.0, "pnl_usd": 0.0, "quantity": 1.0, "mark": 100.0, "entry_price": 100.0, "attribution": {}}
+
+    def _plan(self, signals, positions=(), quotes=None):
+        return orch.plan(_snapshot(positions=positions), signals, quotes or self.QUOTES, {}, rates={"USD": 1.0, "INR": 90.0})
+
+    def test_the_held_pair_is_not_opened_the_other_way_round(self):
+        held = [self._held(COPPER, "LONG", "copper-aluminium"), self._held(ALUMINIUM, "SHORT", "copper-aluminium")]
+        out = self._plan(self._pair("copper-aluminium", COPPER, "SHORT", ALUMINIUM), held)
+        self.assertEqual([o for o in out["orders"] if o.action == "buy"], [])
+        self.assertEqual({p["reason"] for p in out["passed"]}, {"the fund holds this pair the other way round"})
+
+    def test_a_new_pair_sharing_a_held_leg_does_not_open_its_other_leg_alone(self):
+        held = [self._held(COPPER, "SHORT", "copper-aluminium"), self._held(ALUMINIUM, "LONG", "copper-aluminium")]
+        out = self._plan(self._pair("copper-zinc", COPPER, "SHORT", self.ZINC), held)
+        self.assertEqual([o for o in out["orders"] if o.action == "buy"], [])
+        self.assertIn("one of its legs is already held, and a leg is not opened alone", {p["reason"] for p in out["passed"]})
+
+    def test_a_leg_with_no_price_leaves_its_partner_out(self):
+        out = self._plan(self._pair("copper-zinc", COPPER, "SHORT", self.ZINC), quotes={"mcx:COPPER": self.QUOTES["mcx:COPPER"]})
+        self.assertEqual(out["orders"], [])
+        self.assertIn("the pair's other leg could not be opened", {p["reason"] for p in out["passed"]})
+
+    def test_a_free_pair_opens_both_legs_and_a_held_one_is_left_as_it_is(self):
+        out = self._plan(self._pair("copper-zinc", COPPER, "SHORT", self.ZINC))
+        self.assertEqual({(o.instrument["id"], o.side) for o in out["orders"]}, {("mcx:COPPER", "SHORT"), ("mcx:ZINCMINI", "LONG")})
+        held = [self._held(COPPER, "SHORT", "copper-zinc"), self._held(self.ZINC, "LONG", "copper-zinc")]
+        self.assertEqual(self._plan(self._pair("copper-zinc", COPPER, "SHORT", self.ZINC), held)["orders"], [])
+
+
 class EventSignalTests(unittest.TestCase):
     def test_a_forecast_beating_the_ask_after_costs_is_a_signal(self):
         signals, _ = orch.event_signals([_row("hamas", 0.02, 0.20, 0.22)], NOW)

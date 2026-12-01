@@ -238,6 +238,14 @@ def _primary_outcome(options: List[Dict[str, Any]]) -> tuple[str, Optional[float
     return (options[0]["label"], options[0].get("probability")) if options else ("", None)
 
 
+def _polymarket_fee(market: Dict[str, Any]) -> Optional[float]:
+    """The market's own taker rate: 0 when it charges none, None when the venue does not say."""
+    if market.get("feesEnabled") is False:
+        return 0.0
+    schedule = market.get("feeSchedule")
+    return _to_float(schedule.get("rate")) if isinstance(schedule, dict) else None
+
+
 def _polymarket_quote(market: Dict[str, Any]) -> Dict[str, Any]:
     labels = _as_list(market.get("outcomes"))
     prices = [_to_float(p) for p in _as_list(market.get("outcomePrices"))]
@@ -304,6 +312,8 @@ def _polymarket_quote(market: Dict[str, Any]) -> Dict[str, Any]:
         "venue_news_articles": _venue_news_articles(market, "Polymarket"),
         "category": market.get("category"),
         "token_id": token_id,
+        # The taker's fee is rate x p x (1 - p) a share, set by the venue for each market.
+        "fee_rate": _polymarket_fee(market),
         # A market that has closed has an empty book: its bid and ask are not prices.
         "trading": not bool(market.get("closed")),
     }
@@ -338,7 +348,8 @@ def resolve_polymarket(slug: str) -> Optional[int]:
     prices = [_to_float(p) for p in _as_list(market.get("outcomePrices"))]
     for i, label in enumerate(labels):
         if str(label).strip().lower() == "yes" and i < len(prices) and prices[i] is not None:
-            return 1 if prices[i] >= 0.5 else 0
+            # A market resolved 50-50 answered neither way: it is not scored (about 3 in 10,000).
+            return 1 if prices[i] >= 0.95 else 0 if prices[i] <= 0.05 else None
     return None
 
 
