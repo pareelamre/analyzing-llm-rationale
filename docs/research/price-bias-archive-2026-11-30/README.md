@@ -88,3 +88,23 @@ counted as not tradable.
 settlement day) entirely above zero, on at least 200 events and 60 settlement days, **and** in B the median real cost is at most 5
 cents above the assumed one. Otherwise the PASS is a fault in the test and the answer is **no lead**. If both hold, the next step is
 not a trade but a forward record: real asks written down each night, scored as they settle.
+
+## Result of the check (2026-12-01, `check.py` run once): NO LEAD
+
+**A fails.** In 3,000 questions, 2,453 (82%) had nobody buying No in the 24 hours after the price; 77% had no trade of any kind. In
+the other 547 the return was +19.0% per dollar, 95% [-11.3%, +64.8%], so the interval does not clear zero (526 events, 170 days).
+The average comes from three bets at a few cents that paid 23, 47 and 94 times; looked at after the
+result, without the top five it is -12.4%. No cost 72.9 cents on average and won 68.4% of the time, a loss of 4.5 cents a share, against the 61.5 cents the
+test assumed. No was worth about what real traders paid for it.
+
+**B fails.** 138 open questions were in a chosen cell. The median gap between bid and ask was 78 cents. 126 had $50 of No on offer, at a median of 37
+cents above the assumed cost; 13.5% were within 5 cents.
+
+**What this means.** The PASS was a fault in the test: Polymarket's price history shows a number near 50 for questions nobody trades,
+and a 2-cent cost cannot stand in for a book with a 78-cent gap. Kalshi, with real bids and asks and a volume floor, gave 0 chosen
+cells. There is no lean in prices alone that could have been traded, so no rule is made and nothing goes to the fund, which already buys at the real
+asking price. The archive stays as a private lookup.
+
+**For later tests.** A Polymarket price without a book or a trade next to it is not a price one can trade at, nor a fair mark
+to beat: a model that "beats" it on new, thin questions has beaten an empty book. Use bids and asks, or trades, or leave the question out. (Gates 1 and 2 read
+the same history; gate 2's model did not beat even that price, so its NO PASS stands.)
