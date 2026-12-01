@@ -136,6 +136,7 @@ class Order:
     facts: list[dict]
     pair_key: Optional[str] = None
     reason: str = ""
+    limit: Optional[float] = None  # the worst price it may fill at (prediction markets fill level by level)
 
     @property
     def notional(self) -> float:
@@ -171,6 +172,16 @@ def event_instrument(row: Mapping[str, Any]) -> dict:
     return {"id": f"{platform}:{ident}", "label": row.get("question") or ident, "venue": platform,
             "asset_class": "event", "underlying": f"{platform}:{ident}", "currency": "USD", "multiplier": 1.0,
             "key": ident}
+
+
+def buy_limit(prob: float) -> float:
+    """The most a side worth ``prob`` may cost: the entry bar (MIN_EDGE after costs, and MIN_GAP) solved for the price."""
+    return min(prob - MIN_GAP, prob / (1.0 + MIN_EDGE + EVENT_COST), PRICE_BAND[1])
+
+
+def sell_limit(worth: float) -> float:
+    """The least a held side worth ``worth`` may be sold for: the exit bar solved for the bid."""
+    return max(worth + MIN_GAP, worth / (1.0 - MIN_EDGE - EVENT_COST))
 
 
 def is_trivia(row: Mapping[str, Any]) -> bool:
@@ -691,7 +702,8 @@ def plan(snapshot: Mapping[str, Any], signals: Sequence[Signal], quotes: Mapping
                              _fact(f"model probability of {side}", _pct(worth), source),
                              _fact("bid now", _cents(bid), "order book"),
                              _fact("bid above the model's value", f"{(bid - worth) * 100:.1f} points", "orchestrator")],
-                            reason="the latest forecast values this side well below what it sells for"))
+                            reason="the latest forecast values this side well below what it sells for",
+                            limit=sell_limit(worth)))
     holds = {str(h["pair_key"]): h for h in owner_holds if h.get("pair_key")}
     for key, entry in dict(held_pairs).items():
         row = dict(pair_rows).get(key) or {}
@@ -853,7 +865,8 @@ def plan(snapshot: Mapping[str, Any], signals: Sequence[Signal], quotes: Mapping
                                        _fact("worst case", f"${worst:,.0f} ({worst / nav:.1%} of the fund)"
                                              + ("" if kind != "linear" else f", on a {per_dollar:.0%} move"),
                                              "risk limits")],
-                            pair_key=s.pair_key, reason=s.reason or f"edge {_pct(s.edge)} per dollar after costs"))
+                            pair_key=s.pair_key, reason=s.reason or f"edge {_pct(s.edge)} per dollar after costs",
+                            limit=buy_limit(price * (1.0 + s.edge + EVENT_COST)) if cls == "event" else None))
         budget -= target
         worst_total += worst
         by_class[cls] = by_class.get(cls, 0.0) + target

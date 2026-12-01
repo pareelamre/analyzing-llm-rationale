@@ -2007,7 +2007,11 @@ sold, and the market is not bought again for 30 days. The inherited Spider-Man b
 - **A leg alone.** Copper is in four pairs; a leg already held was skipped and its partner opened by itself. Now both legs open or neither.
 - **Fees.** Only Kalshi buys paid a fee. Both venues now charge both ways, Polymarket at the market's own rate.
 - **Ties.** A Polymarket market resolved 50-50 was scored as Yes on the track record; it is not scored now.
-- **Known, not changed:** paper buys and rule exits fill in full at the best price; about 20 tracked Kalshi questions no longer exist on the venue
+- **Fills at depth** (owner, 2026-12-01: "Yes, do it"): paper orders filled in full at the best price, however little was there. Every prediction-market
+  buy, exit and trim now walks the venue's order book (`fill_at_depth`): it pays the average of the levels it reaches, takes only what is there at
+  a price that still meets the entry or exit bar (`buy_limit`, `sell_limit`), and is not placed with no book or under $5 to buy. A partly sold
+  exit sells the rest later. Trims and graceful exits have no price limit. Futures and option spreads still fill at the last trade (no book without a broker token).
+- **Known, not changed:** about 20 tracked Kalshi questions no longer exist on the venue
   and are looked up every five minutes.
 
 ## No trivia (owner, 2026-12-01)
