@@ -62,6 +62,64 @@ class OwnerCloseTests(unittest.TestCase):
         [order], waiting = cycle.owner_close_orders({"positions": [leg, other]}, [close])
         self.assertEqual((order.side, order.price, order.pair_key, waiting), ("SHORT", 1167.7, "copper-aluminium", []))
 
+    def _order(self, **kw):
+        return orch.Order(**{"action": "buy", "instrument": {"id": "kalshi:KXX", "label": "X?", "venue": "kalshi"}, "side": "YES", "quantity": 100.0, "price": 0.40,
+                             "purpose": "view", "attribution": {}, "facts": [], **kw})
+
+    KALSHI = {"orderbook_fp": {"yes_dollars": [["0.3500", "30"], ["0.3800", "20"]], "no_dollars": [["0.5500", "40"], ["0.6000", "25"]]}}
+
+    def _fill(self, order, book=None):
+        with mock.patch.object(cycle.market_data, "fetch_kalshi_orderbook", return_value=book or self.KALSHI):
+            return cycle.fill_at_depth([order])
+
+    def test_a_buy_pays_the_average_of_the_asks_it_reaches(self):
+        # YES asks are the mirror of NO bids: 25 at 40 cents, then 40 at 45. $19 buys 25 + 20.
+        [order], missed = self._fill(self._order(quantity=47.5))
+        self.assertEqual(missed, [])
+        self.assertAlmostEqual(order.quantity, 25 + 9.0 / 0.45)
+        self.assertAlmostEqual(order.notional, 19.0)
+        self.assertAlmostEqual(order.price, 19.0 / 45)
+
+    def test_a_buy_stops_where_the_price_stops_being_worth_paying(self):
+        [order], _ = self._fill(self._order(limit=0.42))
+        self.assertAlmostEqual((order.quantity, order.price), (25.0, 0.40))
+        orders, [missed] = self._fill(self._order(limit=0.39))
+        self.assertEqual(orders, [])
+        self.assertIn("only $0.00 on offer", missed["reason"])
+        # Under the smallest order it is not worth placing: 5 contracts at 40 cents is $2.
+        thin = {"orderbook_fp": {"yes_dollars": [], "no_dollars": [["0.6000", "5"]]}}
+        self.assertEqual(self._fill(self._order(), thin)[0], [])
+
+    def test_an_exit_sells_into_the_bids_above_its_limit_and_keeps_the_rest(self):
+        [order], _ = self._fill(self._order(action="sell", quantity=40.0, limit=0.37))
+        self.assertAlmostEqual((order.quantity, order.price), (20.0, 0.38))
+        [order], _ = self._fill(self._order(action="sell", quantity=40.0))  # a trim has no limit
+        self.assertAlmostEqual(order.price, (20 * 0.38 + 20 * 0.35) / 40)
+
+    def test_other_venues_pass_through_and_no_book_is_no_order(self):
+        future = self._order(instrument={"id": "mcx:COPPER", "label": "Copper"}, side="LONG")
+        self.assertEqual(cycle.fill_at_depth([future]), ([future], []))
+        with mock.patch.object(cycle.market_data, "fetch_kalshi_orderbook", side_effect=cycle.market_data.MarketDataError("down")):
+            orders, [missed] = cycle.fill_at_depth([self._order()])
+        self.assertEqual(orders, [])
+        self.assertIn("no order book", missed["reason"])
+
+    def test_the_limits_are_the_entry_and_exit_bars(self):
+        for prob in (0.1, 0.3, 0.6, 0.9):
+            p = orch.buy_limit(prob)
+            self.assertGreaterEqual(prob - p, orch.MIN_GAP - 1e-9)
+            self.assertGreaterEqual((prob - p) / p - orch.EVENT_COST, orch.MIN_EDGE - 1e-9)
+            bid = orch.sell_limit(prob)
+            self.assertGreaterEqual(bid - prob, orch.MIN_GAP - 1e-9)
+            self.assertGreaterEqual((bid - prob) / bid - orch.EVENT_COST, orch.MIN_EDGE - 1e-9)
+
+    def test_a_planned_buy_carries_its_limit(self):
+        signal = orch.Signal(analyst="blend_model", instrument={"id": "kalshi:KXX", "label": "X?", "venue": "kalshi", "asset_class": "event", "underlying": "kalshi:KXX"},
+                             side="YES", price=0.40, edge=(0.6 - 0.4) / 0.4 - orch.EVENT_COST, trust=0.25, kelly=1 / 3)
+        snap = {"nav_usd": 10_000.0, "cash_usd": 9_000.0, "positions": [], "by_asset_class": {}, "net_exposure_by_underlying": {}}
+        [order] = orch.plan(snap, [signal], {}, {})["orders"]
+        self.assertAlmostEqual(order.limit, orch.buy_limit(0.6))
+
     def test_no_book_means_no_sale(self):
         with mock.patch.object(cycle.market_data, "fetch_kalshi_orderbook", side_effect=cycle.market_data.MarketDataError("down")):
             orders, waiting = cycle.owner_close_orders({"positions": [_pos()]}, [CLOSE])

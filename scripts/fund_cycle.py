@@ -625,27 +625,83 @@ def recent_exits(board: dict, now: datetime) -> list[dict]:
     return out
 
 
-def exit_fill(pos: dict) -> Optional[dict]:
-    """How much of a held Kalshi or Polymarket side its bids take now, and at what average price."""
-    venue, _, key = pos["instrument_id"].partition(":")
-    yes = pos["side"] == "YES"
+def book_levels(instrument_id: str, side: str) -> tuple[list, list]:
+    """(bids, asks) for one side of a Kalshi or Polymarket market, best first, as (price, contracts).
+
+    Each venue keeps one book for both sides: a No bid is the mirror of a Yes ask."""
+    venue, _, key = instrument_id.partition(":")
     if venue == "kalshi":
         book = market_data.fetch_kalshi_orderbook(key)
         book = book.get("orderbook_fp") or book
-        bids = [(float(p), float(s)) for p, s in book.get("yes_dollars" if yes else "no_dollars") or []]
+        yes = [(float(p), float(n)) for p, n in book.get("yes_dollars") or []]
+        no = [(float(p), float(n)) for p, n in book.get("no_dollars") or []]
+        bids, other = (yes, no) if side == "YES" else (no, yes)
+        asks = [(1.0 - p, n) for p, n in other]
     else:
         token = market_data.fetch_polymarket(slug=key).get("token_id")
-        book = market_data.fetch_polymarket_orderbook(token) if token else {}
-        # One book for both sides: a No bid is the mirror of a Yes ask.
-        bids = [(float(x["price"]) if yes else 1.0 - float(x["price"]), float(x["size"])) for x in book.get("bids" if yes else "asks") or []]
+        if not token:
+            raise market_data.MarketDataError("no order book token")
+        book = market_data.fetch_polymarket_orderbook(token)
+        bids = [(float(x["price"]), float(x["size"])) for x in book.get("bids") or []]
+        asks = [(float(x["price"]), float(x["size"])) for x in book.get("asks") or []]
+        if side == "NO":
+            bids, asks = [(1.0 - p, n) for p, n in asks], [(1.0 - p, n) for p, n in bids]
+    return sorted(bids, reverse=True), sorted(asks)
+
+
+def exit_fill(pos: dict, limit: Optional[float] = None) -> Optional[dict]:
+    """How much of a held Kalshi or Polymarket side its bids (at ``limit`` or better) take now, and the average price."""
+    bids, _asks = book_levels(pos["instrument_id"], pos["side"])
     left, got = float(pos["quantity"]), 0.0
-    for price, size in sorted(bids, reverse=True):
+    for price, size in bids:
+        if left <= 1e-9 or (limit is not None and price < limit - 1e-9):
+            break
         take = min(left, size)
         got, left = got + take * price, left - take
-        if left <= 1e-9:
-            break
     sold = float(pos["quantity"]) - left
     return {"quantity": sold, "price": got / sold} if sold > 0 else None
+
+
+def entry_fill(instrument_id: str, side: str, dollars: float, limit: Optional[float] = None) -> Optional[dict]:
+    """What ``dollars`` buys of a side from its asks at ``limit`` or better, and the average price."""
+    _bids, asks = book_levels(instrument_id, side)
+    spent = quantity = 0.0
+    for price, size in asks:
+        if dollars - spent <= 1e-9 or price <= 0 or (limit is not None and price > limit + 1e-9):
+            break
+        take = min(size, (dollars - spent) / price)
+        spent, quantity = spent + take * price, quantity + take
+    return {"quantity": quantity, "price": spent / quantity} if quantity > 0 else None
+
+
+def fill_at_depth(orders: list) -> tuple[list, list[dict]]:
+    """Prediction-market orders at what their order book really gives: the average price over the levels they reach,
+    and only as much as is there at the order's limit or better. Other venues' orders pass through: the
+    fund has no order book for them. An order with no book, or less than MIN_ORDER_USD of it to buy, is not placed."""
+    filled, missed = [], []
+    for o in orders:
+        iid = o.instrument["id"]
+        if iid.split(":")[0] not in ("kalshi", "polymarket"):
+            filled.append(o)
+            continue
+        try:
+            if o.action == "buy":
+                fill = entry_fill(iid, o.side, o.notional, o.limit)
+            else:
+                fill = exit_fill({"instrument_id": iid, "side": o.side, "quantity": o.quantity}, o.limit)
+        except (market_data.MarketDataError, requests.RequestException, KeyError, TypeError, ValueError) as exc:
+            missed.append({"instrument": iid, "label": o.instrument.get("label"), "reason": f"no order book now: {exc}"})
+            continue
+        worth = fill["quantity"] * fill["price"] if fill else 0.0
+        if not fill or (o.action == "buy" and worth < orch.MIN_ORDER_USD):
+            missed.append({"instrument": iid, "label": o.instrument.get("label"),
+                           "reason": f"only ${worth:,.2f} on offer at a price worth {'paying' if o.action == 'buy' else 'taking'}"})
+            continue
+        part = worth / o.notional if o.action == "buy" else fill["quantity"] / o.quantity
+        facts = o.facts + [{"label": "fill", "value": f"{fill['price'] * 100:.2f} cents on average, {min(part, 1.0):.0%} of the order",
+                            "source": "order book"}]
+        filled.append(dataclasses.replace(o, quantity=fill["quantity"], price=fill["price"], facts=facts))
+    return filled, missed
 
 
 def owner_close_orders(snapshot: dict, closes: list) -> tuple[list, list[dict]]:
@@ -809,8 +865,9 @@ def run(now: Optional[datetime] = None) -> dict:
         # Exits and hedges wait for their venue too; a pair's legs go or stay together.
         orders, closed = fh.gate(result["orders"], quotes, now, calendar)
         passed = result["passed"] + closed
+        orders, thin = fill_at_depth(orders)
         executed, missed = place_orders(conn, orders, snapshot, quotes, rates, now, stamp)
-        passed += missed
+        passed += thin + missed
         snapshot = ledger.nav(conn, FUND_ID, quotes, rates)
 
     # Bets the owner asked to close are sold on any cycle: prediction markets never close.
@@ -832,7 +889,8 @@ def run(now: Optional[datetime] = None) -> dict:
         exit_orders, exit_watch = orch.graceful_exits(snapshot, _load_json(PAYLOAD_PATH).get("exit_watch") or {}, now,
                                                       owner_holds=_load_json(OWNER_ACTIONS_PATH).get("holds") or [])
         exit_orders, closed = fh.gate(exit_orders, quotes, now, calendar)
-        passed += closed
+        exit_orders, thin = fill_at_depth(exit_orders)
+        passed += closed + thin
         if exit_orders:
             done, missed = place_orders(conn, exit_orders, snapshot, quotes, rates, now, stamp)
             executed += done
