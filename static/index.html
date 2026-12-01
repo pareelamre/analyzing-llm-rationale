@@ -8366,7 +8366,7 @@ function renderFundBoard(d) {
       const qty = Number(p.quantity || 0).toLocaleString(undefined, { maximumFractionDigits: 2 });
       const cents = x => `${Math.round(Number(x) * 100)}¢`;
       const price = p.kind === 'binary' && p.entry_price != null && p.mark != null
-        ? `<span>${qty} at ${cents(p.entry_price)}, now ${cents(p.mark)}</span>` : `<span>${qty} units</span>`;
+        ? `<span>${qty} at ${cents(p.entry_price)}, now ${cents(p.mark)}${p.awaiting_result ? ' (closed, waiting for its result)' : ''}</span>` : `<span>${qty} units</span>`;
       return `<tr>
         <td><div class="fund-name">${_fundSide(p.side)} ${escHtml(_fundName(p))}</div><div class="fund-sub">${who}${price}</div></td>
         <td class="fund-num">${_fundMoney(p.value_usd)}</td>

@@ -1965,6 +1965,33 @@ are not in the public record or the forecast ledger, and are not re-forecast or 
 their close has passed. The weekly learning step reads them with every other settled market. At 40 a night the 60 unseen markets
 it needs should be there in about two weeks. Whether the fund should trade such questions is a separate test.
 
+## Closed markets and settlements (2026-12-01)
+
+The owner asked why the fund was losing money: the page said -9.2%. Two faults made it look worse than it was.
+
+- **A closed market was valued at zero.** Kalshi's Spider-Man trailer market closed at 04:59 UTC with no result yet. A closed
+  market's book is empty (bid 0, ask 1), and the fund read that as a price: its 307 NO contracts fell from $301 to $0 while Yes had
+  last traded at 2 cents. Now a market that has stopped trading is valued at its last trade, is marked "closed, waiting for its
+  result", and none of its orders is placed. An open market with nobody bidding is still worth what it would sell for.
+- **Polymarket bets were never booked when they settled** (`settle_events` read Kalshi only, and a plain Polymarket lookup leaves
+  closed markets out). Three had resolved: two won (+$56, +$24) and one lost (-$30). They were held at cost. They are booked
+  now from the venue's own resolution, a tie at half.
+- **A price from another market is refused:** when a venue answers with a sibling market of the same event, the position has no
+  price (held at cost and flagged on the board).
+- **The record is corrected once** (`configs/fund_corrections.json`, kind "mark"): the values recorded while the mark was
+  wrong are moved by $301; no trade or cash changes.
+
+With both put right the fund stood at about $9,429 (-5.7%). The bets inherited on 8 November account for -$634 of that; everything
+the fund chose itself is +$63.
+
+## No trivia (owner, 2026-12-01)
+
+"Avoid trades on trivia questions." The fund opens no new bet on sports, entertainment or a novelty: a trailer, a wedding,
+a coach's job, a league, an award, what someone will say or post, an AI milestone or prize (`fund_orchestrator.is_trivia`: the
+topic tag, the question's wording, the market's id and rules). Politics, wars, central banks, the economy, laws, energy and crypto stay. It is
+a filter on words, so it can miss one or hold back a real question; a skipped market shows its reason on the board. Held bets keep their own exits,
+and forecasts for the Edge board and for learning are not affected. The Millennium Prize, Belichick and Spider-Man bets would all have been refused.
+
 ## Graceful exits from losing positions (pre-registered 2026-11-29, before any price was read)
 
 **Why.** The owner asked that "there will be cases in the future where the positions we take might go

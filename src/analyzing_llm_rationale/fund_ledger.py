@@ -385,6 +385,7 @@ def nav(conn: sqlite3.Connection, fund_id: str, quotes: Mapping[str, Mapping[str
                                             "underlying", "quantity", "entry_price", "collateral_usd", "pair_key",
                                             "opened_at", "currency", "multiplier")},
                      "mark": mark, "value_usd": round(worth, 4), "pnl_usd": round(pnl, 4), "marked": mark is not None,
+                     "awaiting_result": bool((quotes.get(pos["instrument_id"]) or {}).get("awaiting_result")),
                      "attribution": json.loads(pos["attribution_json"])})
     realized_by_analyst = {}
     for trade in conn.execute("SELECT attribution_json, realized_pnl_usd FROM fund_trades WHERE fund_id = ?"
@@ -450,6 +451,34 @@ def reprice_trade(conn: sqlite3.Connection, fund_id: str, correction: Mapping[st
               "delta_usd": round(delta, 4), "nav_points_moved": moved, "reason": correction.get("reason")}
     conn.execute("INSERT INTO fund_corrections (id, fund_id, ts, trade_id, delta_usd, detail_json) VALUES (?, ?, ?, ?, ?, ?)",
                  (cid, fund_id, ts, trade["id"], delta, json.dumps(detail, sort_keys=True)))
+    return detail
+
+
+def remark_nav(conn: sqlite3.Connection, fund_id: str, correction: Mapping[str, Any], *,
+               now: Optional[str] = None) -> Optional[dict[str, Any]]:
+    """Move the fund values recorded while a position carried a wrong mark, once per correction id.
+
+    ``correction`` names the position (``instrument_id``), when the wrong mark began (``from_ts``) and
+    by how much the fund was off (``delta_usd``). Every value recorded from then until the market
+    settled, or until now, is moved; no trade, cash or profit changes. Returns what changed, or
+    None when it was applied before or no value was recorded."""
+    cid, ts = str(correction["id"]), now or _now()
+    if conn.execute("SELECT 1 FROM fund_corrections WHERE fund_id = ? AND id = ?", (fund_id, cid)).fetchone():
+        return None
+    delta = float(correction["delta_usd"])
+    if not _finite(delta):
+        raise LedgerError(f"correction {cid}: the amount must be finite")
+    row = conn.execute("SELECT MIN(ts) AS t FROM fund_trades WHERE fund_id = ? AND instrument_id = ? AND action = 'settle'"
+                       " AND ts >= ?", (fund_id, correction["instrument_id"], correction["from_ts"])).fetchone()
+    until = min(ts, row["t"]) if row["t"] else ts
+    moved = conn.execute("UPDATE fund_nav SET nav_usd = nav_usd + ? WHERE fund_id = ? AND ts >= ? AND ts < ?",
+                         (delta, fund_id, correction["from_ts"], until)).rowcount
+    if not moved:
+        return None
+    detail = {"id": cid, "instrument_id": correction["instrument_id"], "from_ts": correction["from_ts"], "until_ts": until,
+              "delta_usd": round(delta, 4), "nav_points_moved": moved, "reason": correction.get("reason")}
+    conn.execute("INSERT INTO fund_corrections (id, fund_id, ts, trade_id, delta_usd, detail_json) VALUES (?, ?, ?, ?, ?, ?)",
+                 (cid, fund_id, ts, "", delta, json.dumps(detail, sort_keys=True)))
     return detail
 
 

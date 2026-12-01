@@ -208,6 +208,67 @@ class FundCycleTests(unittest.TestCase):
         self.assertAlmostEqual(realized, 100 * (1 - 0.40) - 100 * 0.40)
         self.assertIsNone(cycle._last_cycle(fund))  # settling is not a trading cycle
 
+    def test_settled_polymarket_positions_are_booked_too(self):
+        # 2026-12-01: three Polymarket bets had resolved and none was booked; only Kalshi's ever were.
+        fund = sqlite3.connect(":memory:")
+        fund_ledger.ensure_schema(fund)
+        fund_ledger.open_fund(fund, cycle.FUND_ID, 1_000.0)
+        for slug, side in (("won", "NO"), ("lost", "YES"), ("tie", "YES"), ("open", "NO")):
+            fund_ledger.buy(fund, cycle.FUND_ID, {"id": f"polymarket:{slug}", "venue": "polymarket", "label": slug}, side, 100, 0.40)
+        now = datetime(2026, 12, 1, 8, 0, tzinfo=timezone.utc)
+        payouts = {"won": 0.0, "lost": 0.0, "tie": 0.5, "open": None}
+        with mock.patch.object(cycle.market_data, "polymarket_payout", side_effect=payouts.get):
+            done = cycle.settle_events(fund, now, now.isoformat())
+        self.assertEqual({d["instrument"]: (d["result"], d["value"]) for d in done},
+                         {"polymarket:won": ("no", 1.0), "polymarket:lost": ("no", 0.0), "polymarket:tie": ("tie", 0.5)})
+        self.assertEqual([p["instrument_id"] for p in fund_ledger.positions(fund, cycle.FUND_ID)], ["polymarket:open"])
+        self.assertAlmostEqual(fund.execute("SELECT realized_pnl FROM fund_account").fetchone()[0], 60 - 40 + 10)
+
+    def test_a_closed_market_is_valued_at_its_last_trade_and_cannot_be_traded(self):
+        # 2026-12-01: a Kalshi market closed without a result; its empty book (bid 0, ask 1) valued 307 NO contracts at zero.
+        closed = {"ident": "KXX", "yes_bid": 0.0, "yes_ask": 1.0, "no_bid": 0.0, "no_ask": 1.0, "last_trade_price": 0.02, "trading": False}
+        with mock.patch.object(cycle.market_data, "fetch_kalshi", return_value=closed):
+            quotes = cycle.fetch_quotes({"kalshi:KXX"}, {}, datetime(2026, 12, 1, 8, 0, tzinfo=timezone.utc))
+        fund = sqlite3.connect(":memory:")
+        fund_ledger.ensure_schema(fund)
+        fund_ledger.open_fund(fund, cycle.FUND_ID, 1_000.0)
+        fund_ledger.buy(fund, cycle.FUND_ID, {"id": "kalshi:KXX", "venue": "kalshi", "label": "x"}, "NO", 100, 0.93)
+        [pos] = fund_ledger.nav(fund, cycle.FUND_ID, quotes, {"USD": 1.0})["positions"]
+        self.assertAlmostEqual(pos["mark"], 0.98)
+        self.assertTrue(pos["awaiting_result"])
+        order = mock.Mock(instrument={"id": "kalshi:KXX"}, pair_key=None)
+        kept, closed_out = cycle.fh.gate([order], quotes, datetime(2026, 12, 1, 8, 0, tzinfo=timezone.utc), [])
+        self.assertEqual((kept, closed_out[0]["reason"]), ([], "this market has closed and is waiting for its result"))
+        # An open market with nobody bidding really is worth nothing now, and one that never traded has no price.
+        self.assertEqual(cycle.event_quote({**closed, "trading": True})["no_bid"], 0.0)
+        self.assertIsNone(cycle.event_quote({**closed, "last_trade_price": None, "probability": None})["no_bid"])
+
+    def test_a_closed_polymarket_market_is_looked_up_among_the_closed(self):
+        raw = {"ident": "x", "yes_bid": None, "yes_ask": 0.001, "last_trade_price": 0.03, "trading": False}
+        with mock.patch.object(cycle.market_data, "fetch_polymarket", side_effect=cycle.market_data.MarketDataError("not found")), \
+                mock.patch.object(cycle.market_data, "fetch_closed_polymarket", return_value=raw):
+            quotes = cycle.fetch_quotes({"polymarket:x"}, {}, datetime(2026, 12, 1, 8, 0, tzinfo=timezone.utc))
+        self.assertAlmostEqual(quotes["polymarket:x"]["no_bid"], 0.97)
+
+    def test_another_market_of_the_same_event_is_no_price(self):
+        with mock.patch.object(cycle.market_data, "fetch_kalshi", return_value={"ident": "KXX-B", "yes_bid": 0.4, "yes_ask": 0.5}):
+            self.assertEqual(cycle.fetch_quotes({"kalshi:KXX-A"}, {}, datetime(2026, 12, 1, 8, 0, tzinfo=timezone.utc)), {})
+
+    def test_trivia_is_not_traded(self):
+        # Owner, 2026-12-01: "avoid trades on trivia questions".
+        now = datetime(2026, 12, 1, 9, 0, tzinfo=timezone.utc)
+        base = {"platform": "Kalshi", "model_probability": 0.6, "market_bid": 0.39, "market_ask": 0.41, "forecasted_at": "2026-12-01T07:00:00+00:00"}
+        trivia = [("KXA", "Will the official trailer be released before Jan 1?", "other", ""),
+                  ("KXNCAAFCOACHLEAVE-26BBEL", "Bill Belichick out before Dec 1, 2026", "other", ""),
+                  ("KXB", "Exact Score: Any Other Score?", "other", ""), ("KXC", "Will any AI lab solve a Millennium Prize Problem?", "other", ""),
+                  ("KXD", "Anything", "sports", ""), ("KXE", "Will X leave?", "other", "If X is no longer the head coach of the team")]
+        real = [("KXF", "Will the Fed increase interest rates in December?", "economics", ""), ("KXG", "Will Hamas agree to disarm by December 31?", "other", ""),
+                ("KXH", "Friedrich Merz out as Chancellor of Germany before December 31, 2026?", "other", ""), ("KXI", "Will Bitcoin dip to $45,000?", "crypto", "")]
+        rows = [{**base, "ident": i, "question": q, "domain": d, "resolution_criteria": r} for i, q, d, r in trivia + real]
+        signals, skipped = cycle.orch.event_signals(rows, now)
+        self.assertEqual({s.instrument["id"] for s in signals}, {f"kalshi:{i}" for i, *_ in real})
+        self.assertEqual({s["instrument"] for s in skipped if "trivia" in s["reason"]}, {f"kalshi:{i}" for i, *_ in trivia})
+
     def test_prediction_markets_trade_on_the_blend_not_the_raw_model(self):
         # Owner, 2026-11-15: the raw on-device model trails the market, so its odds no longer trade.
         params = {"intercept": 0.173417, "coef": [0.693864, 0.402811, -0.291052]}

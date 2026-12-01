@@ -74,6 +74,8 @@ def is_open(venue: str, now: datetime, calendar: Calendar, *,
     """Whether ``venue`` trades at ``now``, and why not. A Kalshi perp's quote carries its own
     open flag; a venue the fund does not know is left to the orchestrator."""
     if venue in ALWAYS:
+        if (quote or {}).get("open") is False:
+            return False, "this market has closed and is waiting for its result"
         return True, ""
     if venue == "kalshi_perp":
         if (quote or {}).get("open") is False:

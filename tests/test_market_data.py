@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -549,6 +550,24 @@ class MarketDataTests(unittest.TestCase):
         ]}]}
         sys.modules["requests"] = _fake_requests(payload)
         self.assertEqual(list_kalshi(limit=10, min_close_days=2, max_close_days=365), [])
+
+    def test_a_resolved_polymarket_market_pays_yes_no_or_a_tie(self):
+        from analyzing_llm_rationale import market_data as md
+        for prices, want in ((["1", "0"], 1.0), (["0", "1"], 0.0), (["0.5", "0.5"], 0.5), (["0.3", "0.7"], None)):
+            market = {"slug": "s", "closed": True, "umaResolutionStatus": "resolved", "outcomes": '["Yes", "No"]', "outcomePrices": json.dumps(prices)}
+            with patch("analyzing_llm_rationale.market_data._get_json", return_value=[market]) as get:
+                self.assertEqual(md.polymarket_payout("s"), want)
+            self.assertEqual(get.call_args.kwargs["params"], {"slug": "s", "closed": "true"})
+        for answer in ([], [{**market, "umaResolutionStatus": "proposed"}], [{**market, "closed": False}]):
+            with patch("analyzing_llm_rationale.market_data._get_json", return_value=answer):
+                self.assertIsNone(md.polymarket_payout("s"))
+
+    def test_a_quote_says_whether_its_market_still_trades(self):
+        from analyzing_llm_rationale import market_data as md
+        for status, trading in (("active", True), ("closed", False), ("determined", False), ("finalized", False), (None, True)):
+            self.assertIs(md._kalshi_quote({"ticker": "KXX", "status": status})["trading"], trading)
+        self.assertIs(md._polymarket_quote({"slug": "s", "closed": True})["trading"], False)
+        self.assertIs(md._polymarket_quote({"slug": "s"})["trading"], True)
 
     def test_resolve_polymarket_yes_no(self):
         # Resolved YES (Yes price settled to 1).

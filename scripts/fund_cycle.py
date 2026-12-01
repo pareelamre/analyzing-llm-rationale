@@ -198,11 +198,29 @@ def seed_from_agent(conn: sqlite3.Connection, agent_store: Path, now: str) -> di
 
 
 def event_quote(raw: dict) -> dict:
-    """Bid and ask for both sides; Polymarket only quotes Yes, so No is its mirror."""
+    """Bid and ask for both sides; Polymarket only quotes Yes, so No is its mirror.
+
+    A market that has closed but not settled has an empty book, so its bid reads zero. It is valued
+    at its last trade, cannot be traded, and says it is waiting (2026-12-01: a No bet worth about 98
+    cents was valued at zero). With no last trade it has no price, and is held at its cost."""
+    if raw.get("trading") is False:
+        last = raw.get("last_trade_price")
+        last = last if last is not None and 0.0 < last < 1.0 else raw.get("probability")
+        return {"yes_bid": last, "yes_ask": None, "no_bid": None if last is None else round(1.0 - last, 6), "no_ask": None,
+                "open": False, "awaiting_result": True}
     yb, ya = raw.get("yes_bid"), raw.get("yes_ask")
     nb = raw.get("no_bid") if raw.get("no_bid") is not None else (1.0 - ya if ya is not None else None)
     na = raw.get("no_ask") if raw.get("no_ask") is not None else (1.0 - yb if yb is not None else None)
     return {"yes_bid": yb, "yes_ask": ya, "no_bid": nb, "no_ask": na}
+
+
+def _same_market(raw: dict, key: str) -> dict:
+    """``raw``, unless the venue answered with another market of the same event."""
+    # An old Kalshi id may carry its series in front ("series/ticker").
+    ident = str(raw.get("ident") or key.rsplit("/", 1)[-1])
+    if ident.lower() != key.rsplit("/", 1)[-1].lower():
+        raise market_data.MarketDataError(f"asked for {key}, got {ident}")
+    return raw
 
 
 def fetch_quotes(instrument_ids: set[str], universe: dict, now: datetime,
@@ -222,9 +240,14 @@ def fetch_quotes(instrument_ids: set[str], universe: dict, now: datetime,
         venue, _, key = iid.partition(":")
         try:
             if venue == "kalshi":
-                quotes[iid] = event_quote(market_data.fetch_kalshi(key))
+                quotes[iid] = event_quote(_same_market(market_data.fetch_kalshi(key), key))
             elif venue == "polymarket":
-                quotes[iid] = event_quote(market_data.fetch_polymarket(slug=key))
+                try:
+                    raw = _same_market(market_data.fetch_polymarket(slug=key), key)
+                except market_data.MarketDataError:
+                    # A closed market is left out of a plain lookup.
+                    raw = market_data.fetch_closed_polymarket(key)
+                quotes[iid] = event_quote(raw)
             elif venue == "kalshi_perp":
                 if perps is None:
                     perps = {m.get("ticker"): m for m in fu.kalshi_margin_markets()}
@@ -361,26 +384,37 @@ def settle_expired(conn: sqlite3.Connection, specs: dict[str, dict], now: dateti
     return settled
 
 
+def event_payout(venue: str, key: str) -> Optional[float]:
+    """What a Yes contract of a settled market pays, or None while it has not settled."""
+    if venue == "kalshi":
+        return {"yes": 1.0, "no": 0.0}.get(market_data.fetch_kalshi_result(key) or "")
+    if venue == "polymarket":
+        return market_data.polymarket_payout(key)
+    return None
+
+
 def settle_events(conn: sqlite3.Connection, now: datetime, stamp: str) -> list[dict]:
-    """Book every Kalshi position whose market has settled: a dollar a contract for the side
-    that won, nothing for the other."""
+    """Book every Kalshi or Polymarket position whose market has settled: a dollar a contract for
+    the side that won, nothing for the other (half each for a tie)."""
     settled = []
     for pos in ledger.positions(conn, FUND_ID):
-        venue, _, ticker = pos["instrument_id"].partition(":")
-        if pos["kind"] != "binary" or venue != "kalshi":
+        venue, _, key = pos["instrument_id"].partition(":")
+        if pos["kind"] != "binary" or venue not in ("kalshi", "polymarket"):
             continue
         try:
-            result = market_data.fetch_kalshi_result(ticker)
-        except (market_data.MarketDataError, requests.RequestException, ValueError):
+            paid = event_payout(venue, key)
+        except (market_data.MarketDataError, requests.RequestException, ValueError) as exc:
+            print(f"  no result for {pos['instrument_id']}: {exc}", file=sys.stderr)
             continue
-        if result is None:
+        if paid is None:
             continue
-        value = 1.0 if pos["side"].lower() == result else 0.0
+        result = {1.0: "yes", 0.0: "no"}.get(paid, "tie")
+        value = paid if pos["side"] == "YES" else 1.0 - paid
         ledger.sell(conn, FUND_ID, pos["instrument_id"], pos["side"], pos["quantity"], value, purpose="settlement",
                     action="settle", cycle_id=f"settle-{now:%Y%m%d}", now=stamp, note_source="facts",
-                    note=f"Settled: {pos.get('label') or ticker} resolved {result.capitalize()}, so {pos['side']} "
+                    note=f"Settled: {pos.get('label') or key} resolved {result.capitalize()}, so {pos['side']} "
                          f"paid ${value:.2f} a contract.",
-                    evidence=[{"source": "Kalshi", "figure": f"result: {result}"}])
+                    evidence=[{"source": venue.capitalize(), "figure": f"result: {result}"}])
         settled.append({"instrument": pos["instrument_id"], "label": pos.get("label"), "result": result,
                         "side": pos["side"], "value": value})
     return settled
@@ -597,9 +631,11 @@ def run(now: Optional[datetime] = None) -> dict:
         conn.commit()
     # One-time repairs of trades booked wrongly (configs/fund_corrections.json), each applied once.
     for fix in _load_json(CORRECTIONS_PATH).get("corrections") or []:
-        done = ledger.reprice_trade(conn, FUND_ID, fix, now=stamp)
+        remark = fix.get("kind") == "mark"
+        done = (ledger.remark_nav if remark else ledger.reprice_trade)(conn, FUND_ID, fix, now=stamp)
         if done:
-            print(f"  corrected {done['instrument_id']} at {done['trade_ts']}: ${done['delta_usd']:+,.2f}", file=sys.stderr)
+            print(f"  corrected {done['instrument_id']} at {done.get('trade_ts') or done.get('from_ts')}: "
+                  f"${done['delta_usd']:+,.2f}", file=sys.stderr)
     conn.commit()
 
     fx = usd_inr()

@@ -304,6 +304,8 @@ def _polymarket_quote(market: Dict[str, Any]) -> Dict[str, Any]:
         "venue_news_articles": _venue_news_articles(market, "Polymarket"),
         "category": market.get("category"),
         "token_id": token_id,
+        # A market that has closed has an empty book: its bid and ask are not prices.
+        "trading": not bool(market.get("closed")),
     }
 
 
@@ -337,6 +339,33 @@ def resolve_polymarket(slug: str) -> Optional[int]:
     for i, label in enumerate(labels):
         if str(label).strip().lower() == "yes" and i < len(prices) and prices[i] is not None:
             return 1 if prices[i] >= 0.5 else 0
+    return None
+
+
+def _closed_polymarket(slug: str) -> Optional[Dict[str, Any]]:
+    """The raw Gamma record of a closed Polymarket market (a plain lookup leaves closed ones out)."""
+    data = _get_json(POLYMARKET_GAMMA_URL, params={"slug": slug, "closed": "true"})
+    market = (data[0] if data else None) if isinstance(data, list) else data
+    return market if isinstance(market, dict) and market.get("closed") else None
+
+
+def fetch_closed_polymarket(slug: str) -> Dict[str, Any]:
+    """The last quote of a Polymarket market that has closed."""
+    market = _closed_polymarket(slug) if slug else None
+    if not market:
+        raise MarketDataError("Polymarket market not found.")
+    return _polymarket_quote(market)
+
+
+def polymarket_payout(slug: str) -> Optional[float]:
+    """What a Yes share of a resolved binary Polymarket market pays (1, 0, or 0.5 for a tie), else None."""
+    market = _closed_polymarket(slug) if slug else None
+    if not market or str(market.get("umaResolutionStatus") or "").strip().lower() != "resolved":
+        return None
+    prices = [_to_float(p) for p in _as_list(market.get("outcomePrices"))]
+    for i, label in enumerate(_as_list(market.get("outcomes"))):
+        if str(label).strip().lower() == "yes" and i < len(prices) and prices[i] is not None:
+            return next((paid for paid in (0.0, 0.5, 1.0) if abs(prices[i] - paid) <= 0.01), None)
     return None
 
 
@@ -684,6 +713,8 @@ def _kalshi_quote(
         "cap_strike": market.get("cap_strike"),
         "category": None,  # set from the event in list_kalshi
         "series_ticker": series_ticker,
+        # A market that has closed has an empty book (bid 0, ask 1), which is not a price.
+        "trading": str(market.get("status") or "active").strip().lower() in ("active", "open"),
     }
 
 
