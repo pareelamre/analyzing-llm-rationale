@@ -13,17 +13,17 @@
       "put_premium": 8.8381
     },
     "unrealized": {
-      "agent_transfer": -34.1199,
-      "blend_model": -56.2302,
-      "event_model": 59.9601,
-      "pairs_model": -0.9711,
-      "put_premium": 56.3964
+      "agent_transfer": -24.5946,
+      "blend_model": -54.9548,
+      "event_model": 60.5487,
+      "pairs_model": -0.9099,
+      "put_premium": 56.3916
     }
   },
   "by_asset_class": {
-    "commodity": 944.5872,
-    "event": 2110.5336,
-    "option": 525.8844
+    "commodity": 944.6484,
+    "event": 2121.9229,
+    "option": 525.8796
   },
   "cash_usd": 5850.9982,
   "cash_yield": {
@@ -1458,6 +1458,10 @@
     {
       "nav_usd": 9432.0034,
       "ts": "2026-12-01T00:01:16.814950+00:00"
+    },
+    {
+      "nav_usd": 9443.4491,
+      "ts": "2026-12-01T02:01:11.937159+00:00"
     }
   ],
   "cycle": {
@@ -1466,6 +1470,11 @@
     "seeded": null,
     "signals": 4,
     "skipped": [
+      {
+        "instrument": "polymarket:putin-out-before-2027-346",
+        "label": "Putin out as President of Russia by December 31, 2026?",
+        "reason": "its forecast points away from its own rationale (rationale checker), so the market prices it alone"
+      },
       {
         "instrument": "kalshi:KXNCAAFCOACHLEAVE-26DSWI-120126",
         "label": "Dabo Swinney out before Dec 1, 2026",
@@ -1488,7 +1497,7 @@
       }
     ],
     "traded": false,
-    "window": "05:31 IST is outside the trading hours"
+    "window": "07:31 IST is outside the trading hours"
   },
   "earn_keep": {
     "blend_model": {
@@ -1499,13 +1508,20 @@
   "exit_watch": {},
   "exited": [],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-01T00:01:16.814950+00:00",
+  "generated_at": "2026-12-01T02:01:11.937159+00:00",
   "guard": {
     "board": 30,
     "checked": 30,
     "checker": "Open-Jev 2B (Qwen3.5-2B base)",
     "days_recorded": 23,
-    "dropped": [],
+    "dropped": [
+      {
+        "forecast": 0.01,
+        "forecasted_at": "2026-11-30T17:39:38.125689+00:00",
+        "label": "Putin out as President of Russia by December 31, 2026?",
+        "rationale_yes": 0.7947
+      }
+    ],
     "flags": [
       {
         "forecast": 0.010000000000000009,
@@ -1708,7 +1724,7 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9432.0034,
+  "nav_usd": 9443.4491,
   "net_exposure_by_underlying": {
     "aluminium": -244.6398,
     "copper": 228.2072,
@@ -1768,16 +1784,16 @@
       "instrument_id": "mcx:ALUMINI",
       "kind": "linear",
       "label": "Aluminium (MCX ALUMINI)",
-      "mark": 302.55,
+      "mark": 302.25,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": 0.3649,
+      "pnl_usd": 0.6082,
       "quantity": 0.07506416717345492,
       "side": "SHORT",
       "underlying": "aluminium",
-      "value_usd": 245.0047,
+      "value_usd": 245.2479,
       "venue": "mcx"
     },
     {
@@ -1791,16 +1807,16 @@
       "instrument_id": "mcx:COPPER",
       "kind": "linear",
       "label": "Copper (MCX COPPER)",
-      "mark": 1154.0,
+      "mark": 1153.55,
       "marked": true,
       "multiplier": 2500.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": -1.3426,
+      "pnl_usd": -1.4315,
       "quantity": 0.0073110578867048815,
       "side": "LONG",
       "underlying": "copper",
-      "value_usd": 226.8646,
+      "value_usd": 226.7758,
       "venue": "mcx"
     },
     {
@@ -1814,16 +1830,16 @@
       "instrument_id": "mcx:LEADMINI",
       "kind": "linear",
       "label": "Lead (MCX LEADMINI)",
-      "mark": 194.25,
+      "mark": 194.2,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": -0.1221,
+      "pnl_usd": -0.1832,
       "quantity": 0.1130653725523496,
       "side": "LONG",
       "underlying": "lead",
-      "value_usd": 236.2335,
+      "value_usd": 236.1724,
       "venue": "mcx"
     },
     {
@@ -1837,16 +1853,16 @@
       "instrument_id": "mcx:ZINCMINI",
       "kind": "linear",
       "label": "Zinc (MCX ZINCMINI)",
-      "mark": 368.5,
+      "mark": 368.55,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 0.1288,
+      "pnl_usd": 0.0966,
       "quantity": 0.05959928168036112,
       "side": "SHORT",
       "underlying": "zinc",
-      "value_usd": 236.4844,
+      "value_usd": 236.4522,
       "venue": "mcx"
     },
     {
@@ -1975,16 +1991,16 @@
       "instrument_id": "kalshi:KXZELENSKYPUTIN-29-VPUT",
       "kind": "binary",
       "label": "Volodymyr Zelenskyy and Vladimir Putin meet before Jan 20, 2029?",
-      "mark": 0.56,
+      "mark": 0.55,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-27T04:01:17.177237+00:00",
       "pair_key": null,
-      "pnl_usd": 4.9328,
+      "pnl_usd": 4.2282,
       "quantity": 70.46919089135656,
       "side": "NO",
       "underlying": "kalshi:KXZELENSKYPUTIN-29-VPUT",
-      "value_usd": 39.4627,
+      "value_usd": 38.7581,
       "venue": "kalshi"
     },
     {
@@ -2021,16 +2037,16 @@
       "instrument_id": "polymarket:us-announces-end-of-iranian-blockade-by-november-30-2026",
       "kind": "binary",
       "label": "US announces end of Iranian blockade by November 30, 2026?",
-      "mark": 0.997,
+      "mark": 0.999,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-09T20:01:19.050785+00:00",
       "pair_key": null,
-      "pnl_usd": 55.0332,
+      "pnl_usd": 55.6218,
       "quantity": 294.2950976609043,
       "side": "NO",
       "underlying": "polymarket:us-announces-end-of-iranian-blockade-by-november-30-2026",
-      "value_usd": 293.4122,
+      "value_usd": 294.0008,
       "venue": "polymarket"
     },
     {
@@ -2044,16 +2060,16 @@
       "instrument_id": "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
       "kind": "binary",
       "label": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-      "mark": 0.106,
+      "mark": 0.118,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-21T08:00:47.529834+00:00",
       "pair_key": null,
-      "pnl_usd": -7.5904,
+      "pnl_usd": -5.6103,
       "quantity": 165.0078676801452,
       "side": "YES",
       "underlying": "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
-      "value_usd": 17.4908,
+      "value_usd": 19.4709,
       "venue": "polymarket"
     },
     {
@@ -2113,16 +2129,16 @@
       "instrument_id": "polymarket:will-mojtaba-khamenei-be-head-of-state-in-iran-end-of-2026",
       "kind": "binary",
       "label": "Will Mojtaba Khamenei be head of state in Iran end of 2026?",
-      "mark": 0.041000000000000036,
+      "mark": 0.04300000000000004,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-08T23:10:50.271479+00:00",
       "pair_key": null,
-      "pnl_usd": -80.9655,
+      "pnl_usd": -71.4401,
       "quantity": 4762.675204545904,
       "side": "NO",
       "underlying": "polymarket:will-mojtaba-khamenei-be-head-of-state-in-iran-end-of-2026",
-      "value_usd": 195.2697,
+      "value_usd": 204.795,
       "venue": "polymarket"
     },
     {
@@ -2159,16 +2175,16 @@
       "instrument_id": "nse_fo:BANKNIFTY:put_spread:2026-12-29:59300/57000",
       "kind": "option",
       "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-      "mark": 2220.4849999999997,
+      "mark": 2220.819,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": null,
-      "pnl_usd": 25.6877,
+      "pnl_usd": 25.732,
       "quantity": 12.289880162631071,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 294.7914,
+      "value_usd": 294.8357,
       "venue": "nse_fo"
     },
     {
@@ -2182,16 +2198,16 @@
       "instrument_id": "nse_fo:NIFTY:put_spread:2026-12-08:24350/23600",
       "kind": "option",
       "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-      "mark": 747.6460000000001,
+      "mark": 747.487,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-10T20:01:18.295272+00:00",
       "pair_key": null,
-      "pnl_usd": 30.7088,
+      "pnl_usd": 30.6596,
       "quantity": 28.613537030612367,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 231.093,
+      "value_usd": 231.0439,
       "venue": "nse_fo"
     }
   ],
@@ -2249,7 +2265,7 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -5.68,
+  "return_pct": -5.566,
   "risk": {
     "alerts": [
       {
@@ -2318,20 +2334,20 @@
         "entry_worst_case_usd": 269.1,
         "kind": "option",
         "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-        "pnl_usd": 25.69,
+        "pnl_usd": 25.73,
         "side": "BULL",
-        "worst_case_share": 0.0313,
-        "worst_case_usd": 294.79
+        "worst_case_share": 0.0312,
+        "worst_case_usd": 294.84
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 238.38,
         "kind": "binary",
         "label": "US announces end of Iranian blockade by November 30, 2026?",
-        "pnl_usd": 55.03,
+        "pnl_usd": 55.62,
         "side": "NO",
         "worst_case_share": 0.0311,
-        "worst_case_usd": 293.41
+        "worst_case_usd": 294.0
       },
       {
         "alerts": [],
@@ -2370,7 +2386,7 @@
         "label": "Strait of Hormuz traffic returns to normal by December 31?",
         "pnl_usd": 19.26,
         "side": "NO",
-        "worst_case_share": 0.0298,
+        "worst_case_share": 0.0297,
         "worst_case_usd": 280.83
       },
       {
@@ -2378,20 +2394,20 @@
         "entry_worst_case_usd": 200.38,
         "kind": "option",
         "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-        "pnl_usd": 30.71,
+        "pnl_usd": 30.66,
         "side": "BULL",
         "worst_case_share": 0.0245,
-        "worst_case_usd": 231.09
+        "worst_case_usd": 231.04
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 276.24,
         "kind": "binary",
         "label": "Will Mojtaba Khamenei be head of state in Iran end of 2026?",
-        "pnl_usd": -80.97,
+        "pnl_usd": -71.44,
         "side": "NO",
-        "worst_case_share": 0.0207,
-        "worst_case_usd": 195.27
+        "worst_case_share": 0.0217,
+        "worst_case_usd": 204.79
       },
       {
         "alerts": [],
@@ -2408,27 +2424,27 @@
         "entry_worst_case_usd": 34.53,
         "kind": "binary",
         "label": "Volodymyr Zelenskyy and Vladimir Putin meet before Jan 20, 2029?",
-        "pnl_usd": 4.93,
+        "pnl_usd": 4.23,
         "side": "NO",
-        "worst_case_share": 0.0042,
-        "worst_case_usd": 39.46
+        "worst_case_share": 0.0041,
+        "worst_case_usd": 38.76
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 36.7,
         "kind": "linear",
         "label": "Aluminium (MCX ALUMINI)",
-        "pnl_usd": 0.36,
+        "pnl_usd": 0.61,
         "side": "SHORT",
         "worst_case_share": 0.0039,
-        "worst_case_usd": 36.75
+        "worst_case_usd": 36.79
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Zinc (MCX ZINCMINI)",
-        "pnl_usd": 0.13,
+        "pnl_usd": 0.1,
         "side": "SHORT",
         "worst_case_share": 0.0038,
         "worst_case_usd": 35.47
@@ -2438,20 +2454,20 @@
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Lead (MCX LEADMINI)",
-        "pnl_usd": -0.12,
+        "pnl_usd": -0.18,
         "side": "LONG",
         "worst_case_share": 0.0038,
-        "worst_case_usd": 35.44
+        "worst_case_usd": 35.43
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 34.23,
         "kind": "linear",
         "label": "Copper (MCX COPPER)",
-        "pnl_usd": -1.34,
+        "pnl_usd": -1.43,
         "side": "LONG",
         "worst_case_share": 0.0036,
-        "worst_case_usd": 34.03
+        "worst_case_usd": 34.02
       },
       {
         "alerts": [],
@@ -2478,10 +2494,10 @@
         "entry_worst_case_usd": 25.08,
         "kind": "binary",
         "label": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-        "pnl_usd": -7.59,
+        "pnl_usd": -5.61,
         "side": "YES",
-        "worst_case_share": 0.0019,
-        "worst_case_usd": 17.49
+        "worst_case_share": 0.0021,
+        "worst_case_usd": 19.47
       },
       {
         "alerts": [
@@ -2496,8 +2512,8 @@
         "worst_case_usd": 0.0
       }
     ],
-    "worst_case_total_share": 0.2945,
-    "worst_case_total_usd": 2778.11
+    "worst_case_total_share": 0.2954,
+    "worst_case_total_usd": 2789.52
   },
   "scorecard": {
     "retired_records": [
