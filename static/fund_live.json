@@ -6,26 +6,25 @@
   ],
   "attribution": {
     "realized": {
-      "agent_transfer": -662.1247,
+      "agent_transfer": -640.6158,
       "blend_model": -76.8005,
       "event_model": 78.8392,
       "pairs_model": -16.5634,
       "put_premium": 8.8381
     },
     "unrealized": {
-      "agent_transfer": 15.3635,
       "blend_model": 4.2282,
       "event_model": 4.9269,
-      "pairs_model": 0.9724,
+      "pairs_model": 0.8588,
       "put_premium": 57.3978
     }
   },
   "by_asset_class": {
-    "commodity": 946.5307,
-    "event": 637.1387,
+    "commodity": 946.4172,
+    "event": 336.0147,
     "option": 526.8858
   },
-  "cash_usd": 7305.1188,
+  "cash_usd": 7612.3882,
   "cash_yield": {
     "buffer_usd": 500.0,
     "earned_usd": 0.6,
@@ -1508,6 +1507,10 @@
     {
       "nav_usd": 9415.6741,
       "ts": "2026-12-01T16:01:23.225449+00:00"
+    },
+    {
+      "nav_usd": 9421.7059,
+      "ts": "2026-12-01T18:01:44.965074+00:00"
     }
   ],
   "cycle": {
@@ -1568,7 +1571,7 @@
       }
     ],
     "traded": false,
-    "window": "21:31 IST is outside the trading hours"
+    "window": "23:31 IST is outside the trading hours"
   },
   "earn_keep": {
     "blend_model": {
@@ -1609,7 +1612,7 @@
     }
   ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-01T16:01:23.225449+00:00",
+  "generated_at": "2026-12-01T18:01:44.965074+00:00",
   "guard": {
     "board": 24,
     "checked": 24,
@@ -1625,7 +1628,7 @@
       }
     ],
     "kind": "checker",
-    "markets": 68,
+    "markets": 34,
     "mode": "live",
     "unchecked": 0
   },
@@ -1818,12 +1821,11 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9415.6741,
+  "nav_usd": 9421.7059,
   "net_exposure_by_underlying": {
     "aluminium": -244.6398,
     "copper": 228.2072,
     "india_equity": 469.488,
-    "kalshi:KXMEDIARELEASESPIDERMAN-DEC26": 285.7605,
     "kalshi:KXUSAEXPANDTERRITORY-29JAN21": 292.3297,
     "kalshi:KXZELENSKYPUTIN-29-VPUT": 34.5299,
     "lead": 236.3556,
@@ -1869,16 +1871,16 @@
       "instrument_id": "mcx:ALUMINI",
       "kind": "linear",
       "label": "Aluminium (MCX ALUMINI)",
-      "mark": 302.6,
+      "mark": 302.7,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": 0.3243,
+      "pnl_usd": 0.2433,
       "quantity": 0.07506416717345492,
       "side": "SHORT",
       "underlying": "aluminium",
-      "value_usd": 244.9641,
+      "value_usd": 244.8831,
       "venue": "mcx"
     },
     {
@@ -1893,16 +1895,16 @@
       "instrument_id": "mcx:COPPER",
       "kind": "linear",
       "label": "Copper (MCX COPPER)",
-      "mark": 1164.55,
+      "mark": 1163.75,
       "marked": true,
       "multiplier": 2500.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": 0.7404,
+      "pnl_usd": 0.5825,
       "quantity": 0.0073110578867048815,
       "side": "LONG",
       "underlying": "copper",
-      "value_usd": 228.9477,
+      "value_usd": 228.7897,
       "venue": "mcx"
     },
     {
@@ -1917,16 +1919,16 @@
       "instrument_id": "mcx:LEADMINI",
       "kind": "linear",
       "label": "Lead (MCX LEADMINI)",
-      "mark": 193.8,
+      "mark": 193.85,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": -0.6718,
+      "pnl_usd": -0.6107,
       "quantity": 0.1130653725523496,
       "side": "LONG",
       "underlying": "lead",
-      "value_usd": 235.6839,
+      "value_usd": 235.745,
       "venue": "mcx"
     },
     {
@@ -1941,41 +1943,17 @@
       "instrument_id": "mcx:ZINCMINI",
       "kind": "linear",
       "label": "Zinc (MCX ZINCMINI)",
-      "mark": 367.8,
+      "mark": 367.7,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 0.5794,
+      "pnl_usd": 0.6438,
       "quantity": 0.05959928168036112,
       "side": "SHORT",
       "underlying": "zinc",
-      "value_usd": 236.9351,
+      "value_usd": 236.9995,
       "venue": "mcx"
-    },
-    {
-      "asset_class": "event",
-      "attribution": {
-        "agent_transfer": 1.0
-      },
-      "awaiting_result": true,
-      "collateral_usd": 285.760533,
-      "currency": "USD",
-      "entry_price": 0.9299999999999999,
-      "instrument_id": "kalshi:KXMEDIARELEASESPIDERMAN-DEC26",
-      "kind": "binary",
-      "label": "Will the official trailer for Spider-Man: Beyond the Spider-Verse be released Worldwide before Dec 1, 2026?",
-      "mark": 0.98,
-      "marked": true,
-      "multiplier": 1.0,
-      "opened_at": "2026-11-08T23:10:50.271479+00:00",
-      "pair_key": null,
-      "pnl_usd": 15.3635,
-      "quantity": 307.2693903225807,
-      "side": "NO",
-      "underlying": "kalshi:KXMEDIARELEASESPIDERMAN-DEC26",
-      "value_usd": 301.124,
-      "venue": "kalshi"
     },
     {
       "asset_class": "event",
@@ -2100,7 +2078,7 @@
       "snapshots": 80988
     }
   },
-  "realized_pnl_usd": -667.8113,
+  "realized_pnl_usd": -646.3024,
   "retired": [
     {
       "analyst": "event_model",
@@ -2128,17 +2106,9 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -5.843,
+  "return_pct": -5.783,
   "risk": {
-    "alerts": [
-      {
-        "alerts": [
-          "closed, waiting for its result"
-        ],
-        "label": "Will the official trailer for Spider-Man: Beyond the Spider-Verse be released Worldwide before Dec 1, 2026?",
-        "side": "NO"
-      }
-    ],
+    "alerts": [],
     "limits": {
       "alert_drop": 0.01,
       "alert_loss": 0.02,
@@ -2156,29 +2126,12 @@
     "new_risk_paused": false,
     "over_limit": [
       {
-        "label": "Will the official trailer for Spider-Man: Beyond the Spider-Verse be released Worldwide before Dec 1, 2026?",
-        "side": "NO",
-        "worst_case_share": 0.032
-      },
-      {
         "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
         "side": "NO",
         "worst_case_share": 0.0316
       }
     ],
     "positions": [
-      {
-        "alerts": [
-          "closed, waiting for its result"
-        ],
-        "entry_worst_case_usd": 285.76,
-        "kind": "binary",
-        "label": "Will the official trailer for Spider-Man: Beyond the Spider-Verse be released Worldwide before Dec 1, 2026?",
-        "pnl_usd": 15.36,
-        "side": "NO",
-        "worst_case_share": 0.032,
-        "worst_case_usd": 301.12
-      },
       {
         "alerts": [],
         "entry_worst_case_usd": 292.33,
@@ -2224,51 +2177,51 @@
         "entry_worst_case_usd": 36.7,
         "kind": "linear",
         "label": "Aluminium (MCX ALUMINI)",
-        "pnl_usd": 0.32,
+        "pnl_usd": 0.24,
         "side": "SHORT",
         "worst_case_share": 0.0039,
-        "worst_case_usd": 36.74
+        "worst_case_usd": 36.73
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Zinc (MCX ZINCMINI)",
-        "pnl_usd": 0.58,
+        "pnl_usd": 0.64,
         "side": "SHORT",
         "worst_case_share": 0.0038,
-        "worst_case_usd": 35.54
+        "worst_case_usd": 35.55
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Lead (MCX LEADMINI)",
-        "pnl_usd": -0.67,
+        "pnl_usd": -0.61,
         "side": "LONG",
         "worst_case_share": 0.0038,
-        "worst_case_usd": 35.35
+        "worst_case_usd": 35.36
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 34.23,
         "kind": "linear",
         "label": "Copper (MCX COPPER)",
-        "pnl_usd": 0.74,
+        "pnl_usd": 0.58,
         "side": "LONG",
         "worst_case_share": 0.0036,
-        "worst_case_usd": 34.34
+        "worst_case_usd": 34.32
       }
     ],
-    "worst_case_total_share": 0.1387,
-    "worst_case_total_usd": 1305.99
+    "worst_case_total_share": 0.1067,
+    "worst_case_total_usd": 1004.86
   },
   "scorecard": {
     "retired_records": [
       {
         "analyst": "agent_transfer",
-        "positions": 7,
-        "realized_usd": -662.14
+        "positions": 8,
+        "realized_usd": -640.63
       },
       {
         "analyst": "event_model",
@@ -2516,10 +2469,43 @@
     ],
     "unit": "return per dollar at risk per position, after costs"
   },
-  "settled": [],
+  "settled": [
+    {
+      "instrument": "kalshi:KXMEDIARELEASESPIDERMAN-DEC26",
+      "label": "Will the official trailer for Spider-Man: Beyond the Spider-Verse be released Worldwide before Dec 1, 2026?",
+      "result": "no",
+      "side": "NO",
+      "value": 1.0
+    }
+  ],
   "shadow": {},
   "starting_value": 10000.0,
   "trades": [
+    {
+      "action": "settle",
+      "attribution": {
+        "agent_transfer": 1.0
+      },
+      "cycle_id": "settle-20261201",
+      "evidence": [
+        {
+          "figure": "result: no",
+          "source": "Kalshi"
+        }
+      ],
+      "instrument_id": "kalshi:KXMEDIARELEASESPIDERMAN-DEC26",
+      "label": "Will the official trailer for Spider-Man: Beyond the Spider-Verse be released Worldwide before Dec 1, 2026?",
+      "note": "Settled: Will the official trailer for Spider-Man: Beyond the Spider-Verse be released Worldwide before Dec 1, 2026? resolved No, so NO paid $1.00 a contract.",
+      "note_source": "facts",
+      "notional_usd": 307.2693903225807,
+      "pair_key": null,
+      "price": 1.0,
+      "purpose": "settlement",
+      "quantity": 307.2693903225807,
+      "realized_pnl_usd": 21.508857322580695,
+      "side": "NO",
+      "ts": "2026-12-01T18:01:44.965074+00:00"
+    },
     {
       "action": "close",
       "attribution": {
@@ -4027,47 +4013,6 @@
       "price": 0.81,
       "purpose": "view",
       "quantity": 448.95747725795985,
-      "realized_pnl_usd": 0.0,
-      "side": "NO",
-      "ts": "2026-11-09T20:01:19.050785+00:00"
-    },
-    {
-      "action": "open",
-      "attribution": {
-        "event_model": 1.0
-      },
-      "cycle_id": "fund-20261109T2001",
-      "evidence": [
-        {
-          "figure": "question: Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
-          "source": "venue"
-        },
-        {
-          "figure": "model probability of NO: 98.0%",
-          "source": "the on-device model forecast 2026-11-09 17:27 UTC"
-        },
-        {
-          "figure": "price to buy NO: 89\u00a2",
-          "source": "Kalshi order book"
-        },
-        {
-          "figure": "expected profit per dollar after costs: 8.1%",
-          "source": "orchestrator"
-        },
-        {
-          "figure": "size: 3.8% of the fund",
-          "source": "orchestrator"
-        }
-      ],
-      "instrument_id": "kalshi:KXUSAEXPANDTERRITORY-29JAN21",
-      "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
-      "note": "Buy NO Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?. question: Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029? (venue); model probability of NO: 98.0% (the on-device model forecast 2026-11-09 17:27 UTC); price to buy NO: 89\u00a2 (Kalshi order book); expected profit per dollar after costs: 8.1% (orchestrator); size: 3.8% of the fund (orchestrator). Reason: edge 8.1% per dollar after costs.",
-      "note_source": "facts",
-      "notional_usd": 380.3310234210526,
-      "pair_key": null,
-      "price": 0.89,
-      "purpose": "view",
-      "quantity": 427.3382285629804,
       "realized_pnl_usd": 0.0,
       "side": "NO",
       "ts": "2026-11-09T20:01:19.050785+00:00"
