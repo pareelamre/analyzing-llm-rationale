@@ -1606,6 +1606,17 @@ class EdgeAnalyticsTests(unittest.TestCase):
         self.assertEqual(pnl["flat"]["win_rate"], 1.0)
         self.assertGreater(pnl["flat"]["pnl"], 0)
 
+    def test_edge_board_drops_a_book_the_price_has_left(self):
+        # 2026-12-01: the forecast's book read 31.1 / 31.2 cents with the market at 24: a false 19-point edge.
+        now = datetime.now(timezone.utc)
+        row = {"platform": "Polymarket", "ident": "A", "model_probability": 0.12, "market_probability": 0.311, "snapshot_ts": now, "question": "Q",
+               "market_url": "u", "lead_time_days": 30.0, "market_bid": 0.311, "market_ask": 0.312, "close_time": now + timedelta(days=30)}
+        [moved] = trl.build_edge_board([row], {"A": 0.242}, [])
+        self.assertEqual((moved["market_bid"], moved["market_ask"]), (None, None))
+        self.assertAlmostEqual(moved["executable_edge"], 0.122, places=3)  # against the price now
+        [same] = trl.build_edge_board([row], {"A": 0.3115}, [])
+        self.assertEqual((same["market_bid"], same["market_ask"]), (0.311, 0.312))
+
     def test_edge_board_links_to_lead_time_track_record(self):
         now = datetime.now(timezone.utc)
         # Open market closing ~40 days out → "30d+" horizon bucket.

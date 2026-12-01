@@ -2003,7 +2003,7 @@ sold, and the market is not bought again for 30 days. The inherited Spider-Man b
   same old price made the edge look real: Belichick YES was booked at 8 cents with the ask at 29, Bitcoin $45,000 YES at 15 with the market at 21,
   Puma Shen YES at 41 with 45, Andersson NO at 73 with 78; the Iran blockade NO at 81 with 70. Every cycle now reads live quotes first
   (`live_board`): the blend, the edge and the fill all use the price now, a market without a live two-sided price is left out, and so is a book wider than 10 cents.
-  Past fills are left as booked.
+  Past fills are left as booked. The public Edge board no longer shows the forecast's book once the price has left it.
 - **A leg alone.** Copper is in four pairs; a leg already held was skipped and its partner opened by itself. Now both legs open or neither.
 - **Fees.** Only Kalshi buys paid a fee. Both venues now charge both ways, Polymarket at the market's own rate.
 - **Ties.** A Polymarket market resolved 50-50 was scored as Yes on the track record; it is not scored now.
