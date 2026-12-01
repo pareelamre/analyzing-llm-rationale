@@ -1999,6 +1999,11 @@ sold, and the market is not bought again for 30 days. The inherited Spider-Man b
 - **The opposite pair.** At 04:01 UTC the fund sold copper and bought aluminium while holding the owner's long copper / short aluminium
   pair: only the same side was checked, and the owner's hold only stops exits. A pair held the other way round is now refused
   (`orch.blocked_pairs`), and the two legs opened by mistake are closed (about -$0.60).
+- **Old prices.** Prediction markets were bought at the Edge board's prices, which are those of the moment of the forecast, up to a day old. The
+  same old price made the edge look real: Belichick YES was booked at 8 cents with the ask at 29, Bitcoin $45,000 YES at 15 with the market at 21,
+  Puma Shen YES at 41 with 45, Andersson NO at 73 with 78; the Iran blockade NO at 81 with 70. Every cycle now reads live quotes first
+  (`live_board`): the blend, the edge and the fill all use the price now, a market without a live two-sided price is left out, and so is a book wider than 10 cents.
+  Past fills are left as booked.
 - **A leg alone.** Copper is in four pairs; a leg already held was skipped and its partner opened by itself. Now both legs open or neither.
 - **Fees.** Only Kalshi buys paid a fee. Both venues now charge both ways, Polymarket at the market's own rate.
 - **Ties.** A Polymarket market resolved 50-50 was scored as Yes on the track record; it is not scored now.

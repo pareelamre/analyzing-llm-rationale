@@ -71,6 +71,8 @@ MIN_ORDER_USD = 5.0
 #: edge (the on-device model's inverted 98% forecasts of 2026-11-08 were 92 and 95 points out),
 #: so it is not traded until the analyst has a graded record that says otherwise.
 MAX_DISAGREEMENT = 0.30
+#: A book wider than this has no price in its middle (docs/research/price-bias-archive-2026-11-30).
+MAX_SPREAD = 0.10
 #: "Avoid trades on trivia questions" (owner, 2026-12-01): no new bet on sports, entertainment or a
 #: novelty (a trailer, a wedding, a coach's job, what someone says, an AI milestone). Held bets keep their own exits.
 TRIVIA_DOMAINS = frozenset({"sports", "entertainment"})
@@ -197,6 +199,10 @@ def event_signals(board: Iterable[Mapping[str, Any]], now: datetime, *, analyst:
             skipped.append({"instrument": event_instrument(row)["id"], "label": label,
                             "reason": f"forecast {_pct(p)} is {gap * 100:.0f} points from the market; "
                                       "treated as a likely model error until the model has a record"})
+            continue
+        if ask - bid > MAX_SPREAD + 1e-9:
+            skipped.append({"instrument": event_instrument(row)["id"], "label": label,
+                            "reason": f"bid and ask are {(ask - bid) * 100:.0f} cents apart: no price to trade on"})
             continue
         if is_trivia(row):
             skipped.append({"instrument": event_instrument(row)["id"], "label": label,
