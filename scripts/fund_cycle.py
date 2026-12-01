@@ -208,10 +208,25 @@ def event_quote(raw: dict) -> dict:
         last = last if last is not None and 0.0 < last < 1.0 else raw.get("probability")
         return {"yes_bid": last, "yes_ask": None, "no_bid": None if last is None else round(1.0 - last, 6), "no_ask": None,
                 "open": False, "awaiting_result": True}
+    fee = {} if raw.get("fee_rate") is None else {"fee_rate": raw["fee_rate"]}
     yb, ya = raw.get("yes_bid"), raw.get("yes_ask")
     nb = raw.get("no_bid") if raw.get("no_bid") is not None else (1.0 - ya if ya is not None else None)
     na = raw.get("no_ask") if raw.get("no_ask") is not None else (1.0 - yb if yb is not None else None)
-    return {"yes_bid": yb, "yes_ask": ya, "no_bid": nb, "no_ask": na}
+    return {"yes_bid": yb, "yes_ask": ya, "no_bid": nb, "no_ask": na, **fee}
+
+
+#: Polymarket's highest taker rate, used when a market does not state its own.
+POLYMARKET_TOP_FEE = 0.05
+
+
+def event_fee(instrument_id: str, price: float, quotes: dict) -> float:
+    """The venue's taker fee per contract; nothing outside the prediction markets."""
+    venue = instrument_id.split(":")[0]
+    if venue == "kalshi":
+        return fw.kalshi_fee(price)
+    if venue == "polymarket":
+        return (quotes.get(instrument_id) or {}).get("fee_rate", POLYMARKET_TOP_FEE) * price * (1.0 - price)
+    return 0.0
 
 
 def _same_market(raw: dict, key: str) -> dict:
@@ -555,7 +570,7 @@ def place_orders(conn: sqlite3.Connection, orders: list, snapshot: dict, quotes:
         rate = rates.get(order.instrument.get("currency", "USD"), 1.0)
         try:
             if order.action == "buy":
-                fee = fw.kalshi_fee(order.price) * order.quantity if order.instrument.get("venue") == "kalshi" else 0.0
+                fee = event_fee(order.instrument["id"], order.price, quotes) * order.quantity
                 ledger.buy(conn, FUND_ID, order.instrument, order.side, order.quantity, order.price, fx=rate,
                            fee_usd=fee, attribution=order.attribution, purpose=order.purpose,
                            pair_key=order.pair_key, cycle_id=cycle_id, now=stamp, **note)
@@ -563,7 +578,7 @@ def place_orders(conn: sqlite3.Connection, orders: list, snapshot: dict, quotes:
                 held = next(p for p in snapshot["positions"]
                             if p["instrument_id"] == order.instrument["id"] and p["side"] == order.side)
                 ledger.sell(conn, FUND_ID, order.instrument["id"], order.side, order.quantity, order.price,
-                            fx=rates.get(held.get("currency", "USD"), rate), purpose=order.purpose,
+                            fee_usd=event_fee(order.instrument["id"], order.price, quotes) * order.quantity, fx=rates.get(held.get("currency", "USD"), rate), purpose=order.purpose,
                             pair_key=order.pair_key, cycle_id=cycle_id, now=stamp, **note)
             executed.append({**body, **note})
         except (ledger.LedgerError, StopIteration) as exc:
@@ -620,8 +635,12 @@ def owner_close_orders(snapshot: dict, closes: list) -> tuple[list, list[dict]]:
     for pos in snapshot["positions"]:
         if (pos["instrument_id"], pos["side"]) not in wanted or pos.get("awaiting_result"):
             continue
+        key = f"{pos['instrument_id']}|{pos['side']}"
+        if pos["kind"] == "linear":
+            fills[key] = {"quantity": pos["quantity"], "price": pos["mark"]} if pos.get("mark") else None
+            continue
         try:
-            fills[pos["instrument_id"]] = exit_fill(pos)
+            fills[key] = exit_fill(pos)
         except (market_data.MarketDataError, requests.RequestException, KeyError, TypeError, ValueError) as exc:
             print(f"  no order book for {pos['instrument_id']}: {exc}", file=sys.stderr)
     return orch.owner_closes(snapshot, closes, fills)
@@ -782,7 +801,8 @@ def run(now: Optional[datetime] = None) -> dict:
         executed += done
         passed += missed
         snapshot = ledger.nav(conn, FUND_ID, quotes, rates)
-        prior_exits += [{"instrument_id": o["instrument"]["id"], "side": o["side"], "ts": stamp, "by": "the owner's instruction"} for o in done]
+        prior_exits += [{"instrument_id": o["instrument"]["id"], "side": o["side"], "ts": stamp, "by": "the owner's instruction"}
+                        for o in done if o["instrument"]["id"].split(":")[0] in ("kalshi", "polymarket")]
 
     # Prediction-market sides that have lost half their price leave on any cycle (docs/fund.md, "Graceful exits"):
     # their venues never close, and waiting for the trading window is how a loss becomes total.

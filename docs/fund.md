@@ -1992,6 +1992,19 @@ sells a held prediction-market side in full on the next cycle, whatever the trad
 sells into (not the best bid alone); a thin book sells the rest later. Only a position opened before the request is
 sold, and the market is not bought again for 30 days. The inherited Spider-Man bet cannot be sold (closed, waiting for its result).
 
+## Bug audit (owner, 2026-12-01)
+
+"Pls look into any bugs." The books reconcile to the cent (cash, collateral and profit against every trade). What was wrong:
+
+- **The opposite pair.** At 04:01 UTC the fund sold copper and bought aluminium while holding the owner's long copper / short aluminium
+  pair: only the same side was checked, and the owner's hold only stops exits. A pair held the other way round is now refused
+  (`orch.blocked_pairs`), and the two legs opened by mistake are closed (about -$0.60).
+- **A leg alone.** Copper is in four pairs; a leg already held was skipped and its partner opened by itself. Now both legs open or neither.
+- **Fees.** Only Kalshi buys paid a fee. Both venues now charge both ways, Polymarket at the market's own rate.
+- **Ties.** A Polymarket market resolved 50-50 was scored as Yes on the track record; it is not scored now.
+- **Known, not changed:** paper buys and rule exits fill in full at the best price; about 20 tracked Kalshi questions no longer exist on the venue
+  and are looked up every five minutes.
+
 ## No trivia (owner, 2026-12-01)
 
 "Avoid trades on trivia questions." The fund opens no new bet on sports, entertainment or a novelty: a trailer, a wedding,

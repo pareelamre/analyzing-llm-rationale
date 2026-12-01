@@ -443,35 +443,57 @@ def graceful_exits(snapshot: Mapping[str, Any], watch: Mapping[str, Mapping[str,
     return orders, out
 
 
+def blocked_pairs(signals: Sequence[Signal], held: Mapping[tuple[str, str], Mapping[str, Any]]) -> dict[str, str]:
+    """Pairs whose signals must not be opened now, with why.
+
+    The same pair held the other way round: the two would cancel and pay the costs twice (2026-12-01: the fund sold
+    copper / bought aluminium against the pair the owner asked to keep open). And a pair one of whose legs is already
+    held: that leg would be skipped and the other opened alone."""
+    flip = {"LONG": "SHORT", "SHORT": "LONG"}
+    out: dict[str, str] = {}
+    for key in {s.pair_key for s in signals if s.pair_key}:
+        legs = [(s.instrument["id"], s.side) for s in signals if s.pair_key == key]
+        have = [leg in held for leg in legs]
+        if any((held.get((iid, flip.get(side, ""))) or {}).get("pair_key") == key for iid, side in legs):
+            out[key] = "the fund holds this pair the other way round"
+        elif any(have) and not all(have):
+            out[key] = "one of its legs is already held, and a leg is not opened alone"
+    return out
+
+
 def owner_closes(snapshot: Mapping[str, Any], closes: Sequence[Mapping[str, Any]],
                  fills: Mapping[str, Mapping[str, float]]) -> tuple[list[Order], list[dict]]:
     """Sales of the positions the owner asked to close, and those that cannot be sold yet, with why.
 
     ``closes`` are entries of configs/fund_owner_actions.json: ``instrument_id``, ``side`` and ``requested_at``. Only a
-    position opened before the request is sold, so an entry never sells a later bet. ``fills`` gives, per instrument,
-    the quantity its bids take now and the average price (a thin book sells the rest on a later cycle)."""
+    position opened before the request is sold, so an entry never sells a later bet. ``fills`` gives, per
+    "instrument|side", the quantity its bids take now and the average price (a thin book sells the rest on a later
+    cycle); a futures leg is sold at its mark, with its pair."""
     held = {(p["instrument_id"], p["side"]): p for p in snapshot.get("positions") or []}
     orders: list[Order] = []
     waiting: list[dict] = []
     for c in closes:
         pos = held.get((c.get("instrument_id"), c.get("side")))
-        if pos is None or pos.get("kind") != "binary" or not float(pos.get("quantity") or 0):
+        if pos is None or pos.get("kind") not in ("binary", "linear") or not float(pos.get("quantity") or 0):
             continue
         if datetime.fromisoformat(str(pos.get("opened_at"))) > datetime.fromisoformat(str(c["requested_at"])):
             continue
-        fill = fills.get(pos["instrument_id"])
+        fill = fills.get(f"{pos['instrument_id']}|{pos['side']}")
         if pos.get("awaiting_result") or not fill or not fill["quantity"] > 0:
             waiting.append({"instrument": pos["instrument_id"], "label": pos.get("label"),
                             "reason": "owner asked to close it; nothing is bidding for it now"})
             continue
         quantity = min(float(pos["quantity"]), float(fill["quantity"]))
+        binary = pos["kind"] == "binary"
+        money = (lambda x: _cents(round(x, 4))) if binary else (lambda x: f"{x:,.2f}")
         orders.append(Order("sell", {"id": pos["instrument_id"], "label": pos.get("label")}, pos["side"], quantity,
                             float(fill["price"]), "exit", pos.get("attribution") or {},
                             [_fact("position", f"{pos['side']} {pos.get('label') or pos['instrument_id']}", "fund ledger"),
-                             _fact("entry price", _cents(float(pos["entry_price"])), "fund ledger"),
-                             _fact("price", f"{_cents(round(float(fill['price']), 4))}, the average of the bids it sells into", "order book"),
-                             _fact("owner's instruction", str(c.get("reason") or "close it"), str(c.get("id") or ""))],
-                            reason=str(c.get("reason") or "owner: close it")))
+                             _fact("entry price", money(float(pos["entry_price"])), "fund ledger"),
+                             _fact("price", money(float(fill["price"])) + (", the average of the bids it sells into" if binary else ""),
+                                   "order book" if binary else "last trade"),
+                             _fact("instruction", str(c.get("reason") or "close it"), str(c.get("id") or ""))],
+                            pair_key=pos.get("pair_key"), reason=str(c.get("reason") or "owner: close it")))
     return orders, waiting
 
 
@@ -760,9 +782,13 @@ def plan(snapshot: Mapping[str, Any], signals: Sequence[Signal], quotes: Mapping
     budget = max(0.0, cash + freed_cash - CASH_FLOOR * nav)
     worst_total = max(0.0, fund_risk.portfolio_worst_case(snapshot.get("positions") or []) - freed_risk)
     pair_room: dict[str, float] = {}
+    blocked = blocked_pairs(signals, held)
     for s in sorted(signals, key=lambda s: -(s.edge * s.trust)):
         iid = s.instrument["id"]
         if (iid, s.side) in held:
+            continue
+        if s.pair_key in blocked:
+            passed.append({"instrument": iid, "label": s.instrument.get("label"), "pair_key": s.pair_key, "reason": blocked[s.pair_key]})
             continue
         if not entries:
             passed.append({"instrument": iid, "label": s.instrument.get("label"),
@@ -829,6 +855,22 @@ def plan(snapshot: Mapping[str, Any], signals: Sequence[Signal], quotes: Mapping
             books.add(_option_book(iid))
         sign = DIRECTION.get(s.side, 1.0)
         exposure[s.instrument.get("underlying", iid)] = exposure.get(s.instrument.get("underlying", iid), 0.0) + sign * target
+
+    # A leg whose partner found no room or price would be a bare bet on one metal: the pair waits.
+    legs = {}
+    for o in orders:
+        if o.action == "buy" and o.pair_key:
+            legs.setdefault(o.pair_key, []).append(o)
+    for key, pair_orders in legs.items():
+        if len(pair_orders) == 1 and sum(s.pair_key == key for s in signals) > 1:
+            [lone] = pair_orders
+            orders.remove(lone)
+            budget += lone.notional / rate(lone.instrument)
+            sign = DIRECTION.get(lone.side, 1.0)
+            under = lone.instrument.get("underlying", lone.instrument["id"])
+            exposure[under] = exposure.get(under, 0.0) - sign * lone.notional / rate(lone.instrument)
+            passed.append({"instrument": lone.instrument["id"], "label": lone.instrument.get("label"), "pair_key": key,
+                           "reason": "the pair's other leg could not be opened"})
 
     # 3. Hedges: offset any non-event underlying beyond its limit on another venue.
     for underlying, net in exposure.items():

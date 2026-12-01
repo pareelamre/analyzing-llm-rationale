@@ -562,6 +562,15 @@ class MarketDataTests(unittest.TestCase):
             with patch("analyzing_llm_rationale.market_data._get_json", return_value=answer):
                 self.assertIsNone(md.polymarket_payout("s"))
 
+    def test_a_tie_is_not_scored_and_the_fee_is_the_market_s_own(self):
+        from analyzing_llm_rationale import market_data as md
+        for prices, want in (('["0.5","0.5"]', None), ('["0.9995","0.0005"]', 1), ('["0","1"]', 0)):
+            market = {"closed": True, "umaResolutionStatus": "resolved", "outcomes": '["Yes","No"]', "outcomePrices": prices}
+            with patch("analyzing_llm_rationale.market_data._get_json", return_value=[market]):
+                self.assertEqual(md.resolve_polymarket("s"), want)
+        for fields, want in (({"feesEnabled": False}, 0.0), ({"feesEnabled": True, "feeSchedule": {"rate": 0.01}}, 0.01), ({}, None)):
+            self.assertEqual(md._polymarket_quote({"slug": "s", **fields})["fee_rate"], want)
+
     def test_a_quote_says_whether_its_market_still_trades(self):
         from analyzing_llm_rationale import market_data as md
         for status, trading in (("active", True), ("closed", False), ("determined", False), ("finalized", False), (None, True)):

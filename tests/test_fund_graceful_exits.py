@@ -83,7 +83,7 @@ class CycleTests(unittest.TestCase):
                 mock.patch.object(cycle, "accounting_check", return_value=None):
             done, missed = cycle.place_orders(conn, orders, snap, quotes, {}, NOW, NOW.isoformat())
         self.assertEqual((len(done), missed), (1, []))
-        self.assertAlmostEqual(ledger.nav(conn, cycle.FUND_ID, {}, {})["cash_usd"], 10_000 - 90.0 + 40.0, places=2)
+        self.assertAlmostEqual(ledger.nav(conn, cycle.FUND_ID, {}, {})["cash_usd"], 10_000 - 90.0 + 40.0 - 100 * 0.07 * 0.4 * 0.6, places=2)  # Kalshi's fee on the sale
         self.assertEqual(conn.execute("SELECT purpose FROM fund_trades ORDER BY ts DESC, rowid DESC LIMIT 1").fetchone()[0], "exit")
 
     def test_a_market_left_is_not_bought_again_for_a_month(self):
