@@ -107,6 +107,10 @@ def review(snapshot: Mapping[str, Any], previous: Optional[Mapping[str, Any]] = 
             flags.append(f"losing {-pnl / nav:.1%} of the fund")
         if stake > 0 and -pnl >= ALERT_STAKE_LOST * stake:
             flags.append(f"lost {-pnl / stake:.0%} of its stake")
+        if pos.get("awaiting_result"):
+            flags.append("closed, waiting for its result")
+        elif pos.get("kind") == "binary" and pos.get("marked") is False:
+            flags.append("no price from its venue; held at cost")
         key = (pos.get("instrument_id"), pos.get("side"))
         if nav > 0 and key in before:
             drop = before[key] - float(pos.get("value_usd") or 0.0)

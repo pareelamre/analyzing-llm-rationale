@@ -145,6 +145,23 @@ class FundLedgerTests(unittest.TestCase):
         self.assertEqual([(r["day"], r["side"]) for r in rows], [("2026-11-09", "YES"), ("2026-11-10", None)])
         self.assertAlmostEqual(rows[0]["market_probability"], 0.31)
 
+    def test_values_recorded_with_a_wrong_mark_are_moved_once_and_nothing_else_changes(self):
+        for ts in ("2026-12-01T04:00:00+00:00", "2026-12-01T06:00:00+00:00", "2026-12-01T08:00:00+00:00", "2026-12-01T12:00:00+00:00"):
+            ledger.record_nav(self.conn, ledger.nav(self.conn, "fund", {}, {}), now=ts)
+        fix = {"id": "m", "kind": "mark", "instrument_id": EVENT["id"], "from_ts": "2026-12-01T05:00:00+00:00", "delta_usd": 301.12}
+        # The market settled at 10:00, so the value recorded at 12:00 was already right.
+        ledger.buy(self.conn, "fund", EVENT, "NO", 10, 0.9, now="2026-11-08T00:00:00+00:00")
+        ledger.sell(self.conn, "fund", EVENT["id"], "NO", 10, 1.0, action="settle", now="2026-12-01T10:00:00+00:00")
+        cash = ledger.account_cash(self.conn, "fund")
+        done = ledger.remark_nav(self.conn, "fund", fix, now="2026-12-01T14:00:00+00:00")
+        self.assertEqual(done["nav_points_moved"], 2)
+        values = [r["nav_usd"] for r in self.conn.execute("SELECT nav_usd FROM fund_nav ORDER BY ts")]
+        for got, want in zip(values, (10_000.0, 10_301.12, 10_301.12, 10_000.0)):
+            self.assertAlmostEqual(got, want)
+        self.assertEqual(ledger.account_cash(self.conn, "fund"), cash)
+        self.assertIsNone(ledger.remark_nav(self.conn, "fund", fix, now="2026-12-01T16:00:00+00:00"))
+        self.assertEqual([c["id"] for c in ledger.corrections(self.conn, "fund")], ["m"])
+
     def test_notes_and_evidence_are_kept_with_the_fill(self):
         ledger.buy(self.conn, "fund", GOLD_PERP, "LONG", 10, 4.0, note="Gold parity premium at 2.1 sd.",
                    note_source="model", evidence=[{"source": "pairs_model", "figure": "z=2.1"}])

@@ -33,6 +33,7 @@ signals reach plan() with the trust it set.
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Iterable, Mapping, Optional, Sequence
@@ -70,6 +71,20 @@ MIN_ORDER_USD = 5.0
 #: edge (the on-device model's inverted 98% forecasts of 2026-11-08 were 92 and 95 points out),
 #: so it is not traded until the analyst has a graded record that says otherwise.
 MAX_DISAGREEMENT = 0.30
+#: "Avoid trades on trivia questions" (owner, 2026-12-01): no new bet on sports, entertainment or a
+#: novelty (a trailer, a wedding, a coach's job, what someone says, an AI milestone). Held bets keep their own exits.
+TRIVIA_DOMAINS = frozenset({"sports", "entertainment"})
+TRIVIA = re.compile(
+    r"\b(trailers?|movies?|films?|box office|rotten tomatoes|oscars?|grammys?|emmys?|golden globes?|albums?|songs?|billboard|spotify|netflix"
+    r"|streamed|celebrit\w+|marr(?:y|ied)|wedding|engaged to|get engaged|divorced?|pregnan\w+|baby|coach(?:es)?|quarterback|exact score"
+    r"|\w+ vs\.? \w+|nfl|nba|mlb|nhl|ncaa|ufc|uefa|fifa|super bowl|world cup|formula 1|f1|grand prix|olympics?|heisman|ballon d'or"
+    r"|person of the year|nobel|pulitzer|eurovision|miss universe|reality tv|bachelor(?:ette)?|taylor swift|mrbeast|kardashian\w*|gta vi"
+    r"|youtube|tiktok|instagram|followers|subscribers|tweets?|posts? on (?:x|truth social)|mentions?|mentioned|say|says|wear|aliens?|ufos?|bigfoot"
+    r"|millennium prize|artificial general intelligence|agi|(?:best|top|#1) (?:free )?(?:ai|app)\b|text arena|app store)\b", re.I)
+#: The same in a market's id or rules, where a question does not say it ("Bill Belichick out before Dec 1").
+TRIVIA_RULES = re.compile(r"\b(head coach|trailer|box office|rotten tomatoes|nfl|nba|mlb|nhl|ncaa|ufc|uefa|fifa)\b", re.I)
+TRIVIA_ID = re.compile(r"^KX(NFL|NBA|WNBA|MLB|NHL|NCAA|UFC|UEFA|FIFA|MEDIARELEASE|OSCAR|GRAM|EMMY|ROTTEN|RT|SPOTIFY|BILLBOARD|NETFLIX|MENTION)"
+                       r"|COACH|MENTION", re.I)
 #: Markets closing sooner than this leave no time for a forecast to be checked or corrected.
 MIN_LEAD_DAYS = 1.0
 #: A forecast must also differ from the price by this many probability points, whatever its
@@ -156,6 +171,14 @@ def event_instrument(row: Mapping[str, Any]) -> dict:
             "key": ident}
 
 
+def is_trivia(row: Mapping[str, Any]) -> bool:
+    """Whether a market is a trivia question, by its topic or its wording."""
+    return (str(row.get("domain") or "").lower() in TRIVIA_DOMAINS
+            or bool(TRIVIA.search(str(row.get("question") or "")))
+            or bool(TRIVIA_RULES.search(str(row.get("resolution_criteria") or "")))
+            or (str(row.get("platform") or "").lower() == "kalshi" and bool(TRIVIA_ID.search(str(row.get("ident") or "")))))
+
+
 def event_signals(board: Iterable[Mapping[str, Any]], now: datetime, *, analyst: str = "event_model",
                   model_label: str = "the on-device model", trust: float = DEFAULT_TRUST,
                   max_disagreement: float = MAX_DISAGREEMENT) -> tuple[list[Signal], list[dict]]:
@@ -174,6 +197,10 @@ def event_signals(board: Iterable[Mapping[str, Any]], now: datetime, *, analyst:
             skipped.append({"instrument": event_instrument(row)["id"], "label": label,
                             "reason": f"forecast {_pct(p)} is {gap * 100:.0f} points from the market; "
                                       "treated as a likely model error until the model has a record"})
+            continue
+        if is_trivia(row):
+            skipped.append({"instrument": event_instrument(row)["id"], "label": label,
+                            "reason": "trivia question (sports, entertainment or novelty): not traded"})
             continue
         lead = row.get("lead_days")
         if lead is not None and float(lead) < MIN_LEAD_DAYS:

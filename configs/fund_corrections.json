@@ -1,5 +1,5 @@
 {
-  "about": "One-time repairs of fund trades booked wrongly, applied once each at the start of a fund cycle (scripts/fund_cycle.py, fund_ledger.reprice_trade). Applied corrections are kept in the ledger's fund_corrections table and shown in fund_live.json 'corrections'.",
+  "about": "One-time repairs of the fund's record, applied once each at the start of a fund cycle (scripts/fund_cycle.py): a trade booked wrongly (fund_ledger.reprice_trade), or fund values recorded while a position carried a wrong mark (kind \"mark\", fund_ledger.remark_nav, which changes no trade or cash). Applied corrections are kept in the ledger's fund_corrections table and shown in fund_live.json 'corrections'.",
   "corrections": [
     {
       "id": "fx-banknifty-trim-2026-11-25",
@@ -7,6 +7,14 @@
       "instrument_id": "nse_fo:BANKNIFTY:put_spread:2026-12-29:59300/57000",
       "fx": 92.867,
       "reason": "The owner's Nifty Bank trim sold in rupees but was booked at 1 rupee per dollar, adding a false $14,393 profit; re-booked at that cycle's rate (the board's own marks)."
+    },
+    {
+      "id": "mark-spiderman-closed-2026-12-01",
+      "kind": "mark",
+      "instrument_id": "kalshi:KXMEDIARELEASESPIDERMAN-DEC26",
+      "from_ts": "2026-12-01T05:00:00+00:00",
+      "delta_usd": 301.12,
+      "reason": "The market closed at 04:59 UTC on 1 December with no result yet. Its empty book was read as a price of zero for the fund's 307.27 NO contracts; Yes last traded at 2 cents, so they are valued at 98 cents until it settles."
     }
   ]
 }
