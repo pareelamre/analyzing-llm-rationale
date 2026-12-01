@@ -14,16 +14,16 @@
     },
     "unrealized": {
       "agent_transfer": 15.3635,
-      "blend_model": -6.7827,
+      "blend_model": -8.2678,
       "event_model": 4.9269,
-      "pairs_model": -1.7269,
-      "put_premium": 59.0863
+      "pairs_model": -0.5652,
+      "put_premium": 58.315
     }
   },
   "by_asset_class": {
-    "commodity": 943.8314,
-    "event": 651.209,
-    "option": 528.5743
+    "commodity": 944.9932,
+    "event": 649.7239,
+    "option": 527.803
   },
   "cash_usd": 7292.6941,
   "cash_yield": {
@@ -1488,10 +1488,14 @@
     {
       "nav_usd": 9416.3088,
       "ts": "2026-12-01T09:12:39.348281+00:00"
+    },
+    {
+      "nav_usd": 9415.2142,
+      "ts": "2026-12-01T10:01:55.384482+00:00"
     }
   ],
   "cycle": {
-    "orders": 6,
+    "orders": 0,
     "passed": [],
     "seeded": null,
     "signals": 4,
@@ -1504,17 +1508,17 @@
       {
         "instrument": "kalshi:KXNFLRETIRE-MSTAFFORD9-2728",
         "label": "Will Matthew Stafford announce his retirement before the 2027-28 NFL season?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
+        "reason": "bid and ask are 98 cents apart: no price to trade on"
       },
       {
         "instrument": "kalshi:KXNFLRETIRE-DADAMS17-2728",
         "label": "Will Davante Adams announce his retirement before the 2027-28 NFL season?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
+        "reason": "bid and ask are 98 cents apart: no price to trade on"
       },
       {
         "instrument": "kalshi:KXNFLRETIRE-MEVANS5-2728",
         "label": "Will Mike Evans announce his retirement before the 2027-28 NFL season?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
+        "reason": "bid and ask are 96 cents apart: no price to trade on"
       },
       {
         "instrument": "kalshi:KXAGICO-COMP-27Q4",
@@ -1529,7 +1533,7 @@
       {
         "instrument": "kalshi:KXNFLRETIRE-MEVANS5-2829",
         "label": "Will Mike Evans announce his retirement before the 2028-29 NFL season?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
+        "reason": "bid and ask are 98 cents apart: no price to trade on"
       },
       {
         "instrument": "kalshi:KXMARRIAGESTYLESKRAVITZ-HSZK-27JUL01",
@@ -1542,13 +1546,13 @@
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
-        "instrument": "polymarket:will-bitcoin-dip-to-50000-by-december-31-2026-454-325-222-878-949-487-451-853-523-111",
-        "label": "Will Bitcoin dip to $50,000 by December 31, 2026?",
-        "reason": "blend_model is -71 dollars in all, past its 0.5% of the fund limit: no new bets until it recovers (paused 2026-11-30)"
+        "instrument": "polymarket:por-scb-aro-2026-12-05-exact-score-any-other",
+        "label": "Exact Score: Any Other Score?",
+        "reason": "no live two-sided price"
       }
     ],
-    "traded": true,
-    "window": "end-of-day check: exits and risk only, no new positions"
+    "traded": false,
+    "window": "last trading cycle 09:12 UTC, under 3 hours ago"
   },
   "earn_keep": {
     "blend_model": {
@@ -1556,7 +1560,13 @@
       "total_usd": -70.93
     }
   },
-  "exit_watch": {},
+  "exit_watch": {
+    "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573|YES": {
+      "entry_price": 0.152,
+      "mark": 0.072,
+      "since": "2026-12-01T10:01:55.384482+00:00"
+    }
+  },
   "exited": [
     {
       "by": "the owner's instruction",
@@ -1584,10 +1594,10 @@
     }
   ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-01T09:12:39.348281+00:00",
+  "generated_at": "2026-12-01T10:01:55.384482+00:00",
   "guard": {
-    "board": 25,
-    "checked": 25,
+    "board": 24,
+    "checked": 24,
     "checker": "Open-Jev 2B (Qwen3.5-2B base)",
     "days_recorded": 23,
     "dropped": [],
@@ -1608,16 +1618,16 @@
     "holiday_list": true,
     "venues": {
       "bse_fo": {
-        "open": true,
-        "why": ""
+        "open": false,
+        "why": "BSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
       },
       "mcx": {
         "open": true,
         "why": ""
       },
       "nse_fo": {
-        "open": true,
-        "why": ""
+        "open": false,
+        "why": "NSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
       }
     }
   },
@@ -1793,7 +1803,7 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9416.3088,
+  "nav_usd": 9415.2142,
   "net_exposure_by_underlying": {
     "aluminium": -244.6398,
     "copper": 228.2072,
@@ -1845,16 +1855,16 @@
       "instrument_id": "mcx:ALUMINI",
       "kind": "linear",
       "label": "Aluminium (MCX ALUMINI)",
-      "mark": 303.6,
+      "mark": 303.0,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": -0.4865,
+      "pnl_usd": -0.0,
       "quantity": 0.07506416717345492,
       "side": "SHORT",
       "underlying": "aluminium",
-      "value_usd": 244.1533,
+      "value_usd": 244.6398,
       "venue": "mcx"
     },
     {
@@ -1869,16 +1879,16 @@
       "instrument_id": "mcx:COPPER",
       "kind": "linear",
       "label": "Copper (MCX COPPER)",
-      "mark": 1164.65,
+      "mark": 1164.5,
       "marked": true,
       "multiplier": 2500.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": 0.7602,
+      "pnl_usd": 0.7305,
       "quantity": 0.0073110578867048815,
       "side": "LONG",
       "underlying": "copper",
-      "value_usd": 228.9674,
+      "value_usd": 228.9378,
       "venue": "mcx"
     },
     {
@@ -1893,16 +1903,16 @@
       "instrument_id": "mcx:LEADMINI",
       "kind": "linear",
       "label": "Lead (MCX LEADMINI)",
-      "mark": 193.45,
+      "mark": 193.5,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": -1.0992,
+      "pnl_usd": -1.0382,
       "quantity": 0.1130653725523496,
       "side": "LONG",
       "underlying": "lead",
-      "value_usd": 235.2564,
+      "value_usd": 235.3175,
       "venue": "mcx"
     },
     {
@@ -1917,16 +1927,16 @@
       "instrument_id": "mcx:ZINCMINI",
       "kind": "linear",
       "label": "Zinc (MCX ZINCMINI)",
-      "mark": 370.1,
+      "mark": 369.1,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": -0.9013,
+      "pnl_usd": -0.2575,
       "quantity": 0.05959928168036112,
       "side": "SHORT",
       "underlying": "zinc",
-      "value_usd": 235.4543,
+      "value_usd": 236.0981,
       "venue": "mcx"
     },
     {
@@ -2013,16 +2023,16 @@
       "instrument_id": "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
       "kind": "binary",
       "label": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-      "mark": 0.081,
+      "mark": 0.072,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-21T08:00:47.529834+00:00",
       "pair_key": null,
-      "pnl_usd": -11.7156,
+      "pnl_usd": -13.2006,
       "quantity": 165.0078676801452,
       "side": "YES",
       "underlying": "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
-      "value_usd": 13.3656,
+      "value_usd": 11.8806,
       "venue": "polymarket"
     },
     {
@@ -2037,16 +2047,16 @@
       "instrument_id": "nse_fo:BANKNIFTY:put_spread:2026-12-29:59300/57000",
       "kind": "option",
       "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-      "mark": 2239.242,
+      "mark": 2231.984,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": null,
-      "pnl_usd": 28.1778,
+      "pnl_usd": 27.2143,
       "quantity": 12.289880162631071,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 297.2816,
+      "value_usd": 296.318,
       "venue": "nse_fo"
     },
     {
@@ -2061,16 +2071,16 @@
       "instrument_id": "nse_fo:NIFTY:put_spread:2026-12-08:24350/23600",
       "kind": "option",
       "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-      "mark": 748.2919999999999,
+      "mark": 748.914,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-10T20:01:18.295272+00:00",
       "pair_key": null,
-      "pnl_usd": 30.9085,
+      "pnl_usd": 31.1007,
       "quantity": 28.613537030612367,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 231.2927,
+      "value_usd": 231.485,
       "venue": "nse_fo"
     }
   ],
@@ -2128,7 +2138,7 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -5.837,
+  "return_pct": -5.848,
   "risk": {
     "alerts": [
       {
@@ -2137,6 +2147,13 @@
         ],
         "label": "Will the official trailer for Spider-Man: Beyond the Spider-Verse be released Worldwide before Dec 1, 2026?",
         "side": "NO"
+      },
+      {
+        "alerts": [
+          "lost 53% of its stake"
+        ],
+        "label": "Will Bitcoin dip to $45,000 by December 31, 2026?",
+        "side": "YES"
       }
     ],
     "limits": {
@@ -2181,16 +2198,6 @@
       },
       {
         "alerts": [],
-        "entry_worst_case_usd": 269.1,
-        "kind": "option",
-        "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-        "pnl_usd": 28.18,
-        "side": "BULL",
-        "worst_case_share": 0.0316,
-        "worst_case_usd": 297.28
-      },
-      {
-        "alerts": [],
         "entry_worst_case_usd": 292.33,
         "kind": "binary",
         "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
@@ -2201,13 +2208,23 @@
       },
       {
         "alerts": [],
+        "entry_worst_case_usd": 269.1,
+        "kind": "option",
+        "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
+        "pnl_usd": 27.21,
+        "side": "BULL",
+        "worst_case_share": 0.0315,
+        "worst_case_usd": 296.32
+      },
+      {
+        "alerts": [],
         "entry_worst_case_usd": 200.38,
         "kind": "option",
         "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-        "pnl_usd": 30.91,
+        "pnl_usd": 31.1,
         "side": "BULL",
         "worst_case_share": 0.0246,
-        "worst_case_usd": 231.29
+        "worst_case_usd": 231.49
       },
       {
         "alerts": [],
@@ -2224,61 +2241,63 @@
         "entry_worst_case_usd": 36.7,
         "kind": "linear",
         "label": "Aluminium (MCX ALUMINI)",
-        "pnl_usd": -0.49,
+        "pnl_usd": 0.0,
         "side": "SHORT",
         "worst_case_share": 0.0039,
-        "worst_case_usd": 36.62
+        "worst_case_usd": 36.7
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Zinc (MCX ZINCMINI)",
-        "pnl_usd": -0.9,
+        "pnl_usd": -0.26,
         "side": "SHORT",
         "worst_case_share": 0.0038,
-        "worst_case_usd": 35.32
+        "worst_case_usd": 35.41
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Lead (MCX LEADMINI)",
-        "pnl_usd": -1.1,
+        "pnl_usd": -1.04,
         "side": "LONG",
         "worst_case_share": 0.0037,
-        "worst_case_usd": 35.29
+        "worst_case_usd": 35.3
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 34.23,
         "kind": "linear",
         "label": "Copper (MCX COPPER)",
-        "pnl_usd": 0.76,
+        "pnl_usd": 0.73,
         "side": "LONG",
         "worst_case_share": 0.0036,
-        "worst_case_usd": 34.35
+        "worst_case_usd": 34.34
       },
       {
-        "alerts": [],
+        "alerts": [
+          "lost 53% of its stake"
+        ],
         "entry_worst_case_usd": 25.08,
         "kind": "binary",
         "label": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-        "pnl_usd": -11.72,
+        "pnl_usd": -13.2,
         "side": "YES",
-        "worst_case_share": 0.0014,
-        "worst_case_usd": 13.37
+        "worst_case_share": 0.0013,
+        "worst_case_usd": 11.88
       }
     ],
-    "worst_case_total_share": 0.1403,
-    "worst_case_total_usd": 1321.36
+    "worst_case_total_share": 0.1401,
+    "worst_case_total_usd": 1319.28
   },
   "scorecard": {
     "retired_records": [
       {
         "analyst": "agent_transfer",
-        "positions": 3,
-        "realized_usd": -583.04
+        "positions": 7,
+        "realized_usd": -662.14
       },
       {
         "analyst": "event_model",
@@ -2351,20 +2370,20 @@
         "kind": "pair",
         "label": "Commodity pairs",
         "live": {
-          "high": null,
-          "low": null,
-          "mean": -0.03259,
-          "positions": 1,
-          "realized_usd": -16.43
+          "high": 0.00596,
+          "low": -0.03882,
+          "mean": -0.01643,
+          "positions": 2,
+          "realized_usd": -16.56
         },
         "market": "Commodities",
         "scale": 0.5,
         "score": {
-          "counted": 1.0,
-          "high": null,
-          "low": null,
-          "mean": -0.03259,
-          "sd": 0.0
+          "counted": 2.0,
+          "high": 0.00596,
+          "low": -0.03882,
+          "mean": -0.01643,
+          "sd": 0.01616
         },
         "size": "2.5% of the fund per leg",
         "starting_size": "5.0% of the fund per leg",
@@ -2372,7 +2391,7 @@
         "tests": [],
         "together": null,
         "trust": 0.125,
-        "why": "1 of the 20 positions it needs before its record can decide."
+        "why": "2 of the 20 positions it needs before its record can decide."
       },
       {
         "analyst": "blend_model",
@@ -2526,29 +2545,7 @@
     ],
     "unit": "return per dollar at risk per position, after costs"
   },
-  "settled": [
-    {
-      "instrument": "polymarket:us-announces-end-of-iranian-blockade-by-november-30-2026",
-      "label": "US announces end of Iranian blockade by November 30, 2026?",
-      "result": "no",
-      "side": "NO",
-      "value": 1.0
-    },
-    {
-      "instrument": "polymarket:will-magdalena-andersson-be-the-next-prime-minister-of-sweden",
-      "label": "Will Magdalena Andersson be the next Prime Minister of Sweden?",
-      "result": "no",
-      "side": "NO",
-      "value": 1.0
-    },
-    {
-      "instrument": "polymarket:will-puma-shen-win-the-next-taipei-mayor-election-20260813125857102",
-      "label": "Will Puma Shen win the next Taipei Mayor election?",
-      "result": "no",
-      "side": "YES",
-      "value": 0.0
-    }
-  ],
+  "settled": [],
   "shadow": {},
   "starting_value": 10000.0,
   "trades": [
