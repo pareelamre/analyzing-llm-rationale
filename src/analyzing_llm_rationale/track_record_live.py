@@ -2850,6 +2850,10 @@ def build_edge_board(open_rows: List[Dict[str, Any]],
 
         bid_val = _optional_float(r.get("market_bid"))
         ask_val = _optional_float(r.get("market_ask"))
+        # The stored book is the one the forecast saw. Once the price has left it, it is not a price
+        # to trade at (2026-12-01: Bitcoin $50,000 showed a 31-cent ask with the market at 23).
+        if bid_val is not None and ask_val is not None and not bid_val - 0.005 <= market_p <= ask_val + 0.005:
+            bid_val = ask_val = None
         spread = (ask_val - bid_val) if (bid_val is not None and ask_val is not None and ask_val >= bid_val) else None
         wide_spread = spread is not None and spread >= 0.20
 
@@ -2921,8 +2925,8 @@ def build_edge_board(open_rows: List[Dict[str, Any]],
             "horizon": r.get("horizon"),
             "lead_days": round(current_lead, 1) if current_lead is not None else None,
             "resolve_time": _iso_ts(r.get("close_time")),
-            "market_bid": r.get("market_bid"),
-            "market_ask": r.get("market_ask"),
+            "market_bid": bid_val,
+            "market_ask": ask_val,
             "market_volume": r.get("market_volume"),
             "market_liquidity": r.get("market_liquidity"),
             "spread": round(spread, 3) if spread is not None else None,

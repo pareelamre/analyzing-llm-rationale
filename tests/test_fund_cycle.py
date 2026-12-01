@@ -254,6 +254,28 @@ class FundCycleTests(unittest.TestCase):
         with mock.patch.object(cycle.market_data, "fetch_kalshi", return_value={"ident": "KXX-B", "yes_bid": 0.4, "yes_ask": 0.5}):
             self.assertEqual(cycle.fetch_quotes({"kalshi:KXX-A"}, {}, datetime(2026, 12, 1, 8, 0, tzinfo=timezone.utc)), {})
 
+    def test_the_board_is_repriced_at_live_quotes_before_anything_is_decided(self):
+        now = datetime(2026, 12, 1, 9, 0, tzinfo=timezone.utc)
+        base = {"platform": "Polymarket", "model_probability": 0.3, "market_bid": 0.121, "market_ask": 0.122, "market_probability": 0.1215,
+                "forecasted_at": "2026-11-30T17:30:00+00:00", "question": "Will Bitcoin dip to $45,000?", "domain": "crypto"}
+        live = {"moved": {"yes_bid": 0.21, "yes_ask": 0.22}, "gone": {"yes_bid": None, "yes_ask": 0.001, "last_trade_price": 0.01, "trading": False},
+                "empty": {"yes_bid": 0.0, "yes_ask": 0.4}}
+        with mock.patch.object(cycle.market_data, "fetch_polymarket", side_effect=lambda slug: {"ident": slug, **live[slug]}):
+            rows, left = cycle.live_board([{**base, "ident": i} for i in live], now)
+        [row] = rows
+        self.assertEqual((row["ident"], row["market_bid"], row["market_ask"], row["board_ask"]), ("moved", 0.21, 0.22, 0.122))
+        self.assertAlmostEqual(row["market_probability"], 0.215)
+        self.assertEqual({x["instrument"] for x in left}, {"polymarket:gone", "polymarket:empty"})
+        [signal], _ = cycle.orch.event_signals(rows, now)
+        self.assertEqual((signal.side, signal.price), ("YES", 0.22))  # the fill is the ask now, not the board's 12 cents
+
+    def test_a_wide_book_has_no_price(self):
+        row = {"platform": "Kalshi", "ident": "K", "question": "Will it?", "model_probability": 0.4, "market_bid": 0.15, "market_ask": 0.30,
+               "forecasted_at": "2026-12-01T07:00:00+00:00"}
+        signals, [skipped] = cycle.orch.event_signals([row], datetime(2026, 12, 1, 9, 0, tzinfo=timezone.utc))
+        self.assertEqual(signals, [])
+        self.assertIn("15 cents apart", skipped["reason"])
+
     def test_both_venues_charge_their_fee_on_both_sides(self):
         self.assertAlmostEqual(cycle.event_fee("kalshi:K", 0.5, {}), 0.07 * 0.25)
         # Polymarket: the market's own rate; the top rate when it does not say; free when it charges none.

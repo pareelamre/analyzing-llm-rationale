@@ -474,6 +474,26 @@ def guard_board(board: list) -> tuple[list, dict]:
                   "checked": len(board) - unchecked, "unchecked": unchecked, "dropped": dropped}
 
 
+def live_board(board: list, now: datetime) -> tuple[list, list[dict]]:
+    """The Edge board's forecasts at the venues' prices now, and the markets with no live two-sided price.
+
+    The board keeps the prices each forecast was made at, up to a day old. Trading on them compared an old
+    forecast with an old price and filled at it (2026-12-01: Belichick YES "bought" at 8 cents while the ask was 29;
+    Bitcoin $45,000 YES at 15 cents while it traded at 21)."""
+    quotes = fetch_quotes({orch.event_instrument(r)["id"] for r in board}, {}, now)
+    rows, left = [], []
+    for r in board:
+        iid = orch.event_instrument(r)["id"]
+        q = quotes.get(iid) or {}
+        bid, ask = q.get("yes_bid"), q.get("yes_ask")
+        if q.get("awaiting_result") or bid is None or ask is None or not 0 < bid < ask < 1:
+            left.append({"instrument": iid, "label": str(r.get("question") or r.get("ident")), "reason": "no live two-sided price"})
+            continue
+        rows.append({**r, "market_bid": bid, "market_ask": ask, "market_probability": round((bid + ask) / 2, 4),
+                     "board_bid": r.get("market_bid"), "board_ask": r.get("market_ask")})
+    return rows, left
+
+
 def prediction_market_signals(board: list, now: datetime) -> tuple[list, list, dict, dict]:
     """Signals, skips and exit forecasts for prediction markets, all from the blend analyst's odds,
     and the rationale guard's summary.
@@ -710,9 +730,10 @@ def run(now: Optional[datetime] = None) -> dict:
     calendar = fh.fetch_calendar(today)
     hours = {venue: fh.is_open(venue, now, calendar) for venue in fh.SESSIONS}
     universe = load_universe(today, fx)
-    board = (_load_json(BOARD_PATH).get("edge_board") or [])
+    board, unpriced = live_board(_load_json(BOARD_PATH).get("edge_board") or [], now)
     tracker = _load_json(PAIRS_PATH)
     signals, skipped_events, forecasts, guard = prediction_market_signals(board, now)
+    skipped_events += unpriced
     pair_signals, skipped_pairs = orch.pair_signals(tracker, universe.get("pairs", []))
     # What the knowledge base's newest price forecasts imply for each pair: evidence, not sizing.
     knowledge_views = fk.annotate(pair_signals, universe.get("pairs", []), today)
