@@ -6,26 +6,26 @@
   ],
   "attribution": {
     "realized": {
-      "agent_transfer": -602.6743,
-      "blend_model": -58.2554,
-      "event_model": 22.9231,
-      "pairs_model": -16.4325,
+      "agent_transfer": -662.1247,
+      "blend_model": -64.144,
+      "event_model": 78.8392,
+      "pairs_model": -16.5634,
       "put_premium": 8.8381
     },
     "unrealized": {
-      "agent_transfer": -332.5634,
-      "blend_model": -5.6277,
+      "agent_transfer": 15.3635,
+      "blend_model": -6.7827,
       "event_model": 4.9269,
-      "pairs_model": -2.2885,
-      "put_premium": 59.251
+      "pairs_model": -1.7269,
+      "put_premium": 59.0863
     }
   },
   "by_asset_class": {
-    "commodity": 1415.1459,
-    "event": 1735.6868,
-    "option": 528.739
+    "commodity": 943.8314,
+    "event": 651.209,
+    "option": 528.5743
   },
-  "cash_usd": 5399.1221,
+  "cash_usd": 7292.6941,
   "cash_yield": {
     "buffer_usd": 500.0,
     "earned_usd": 0.6,
@@ -48,6 +48,16 @@
       "profit_was_usd": 14401.3989,
       "reason": "The owner's Nifty Bank trim sold in rupees but was booked at 1 rupee per dollar, adding a false $14,393 profit; re-booked at that cycle's rate (the board's own marks).",
       "trade_ts": "2026-11-25T04:01:11.678988+00:00"
+    },
+    {
+      "applied": "2026-12-01T09:12:39.348281+00:00",
+      "delta_usd": 301.12,
+      "from_ts": "2026-12-01T05:00:00+00:00",
+      "id": "mark-spiderman-closed-2026-12-01",
+      "instrument_id": "kalshi:KXMEDIARELEASESPIDERMAN-DEC26",
+      "nav_points_moved": 2,
+      "reason": "The market closed at 04:59 UTC on 1 December with no result yet. Its empty book was read as a price of zero for the fund's 307.27 NO contracts; Yes last traded at 2 cents, so they are valued at 98 cents until it settles.",
+      "until_ts": "2026-12-01T09:12:39.348281+00:00"
     }
   ],
   "curve": [
@@ -1468,33 +1478,113 @@
       "ts": "2026-12-01T04:01:14.082691+00:00"
     },
     {
-      "nav_usd": 9124.117,
+      "nav_usd": 9425.237000000001,
       "ts": "2026-12-01T06:01:16.663142+00:00"
     },
     {
-      "nav_usd": 9078.6938,
+      "nav_usd": 9379.8138,
       "ts": "2026-12-01T08:02:25.524339+00:00"
+    },
+    {
+      "nav_usd": 9416.3088,
+      "ts": "2026-12-01T09:12:39.348281+00:00"
     }
   ],
   "cycle": {
-    "orders": 0,
+    "orders": 6,
     "passed": [],
     "seeded": null,
-    "signals": 5,
-    "skipped": [],
-    "traded": false,
-    "window": "13:32 IST is outside the trading hours"
+    "signals": 4,
+    "skipped": [
+      {
+        "instrument": "kalshi:KXMEDIARELEASEPRISONBREAK-30JAN01-28JAN01",
+        "label": "Will A New Season of Prison Break be released Worldwide before Jan 1, 2028?",
+        "reason": "trivia question (sports, entertainment or novelty): not traded"
+      },
+      {
+        "instrument": "kalshi:KXNFLRETIRE-MSTAFFORD9-2728",
+        "label": "Will Matthew Stafford announce his retirement before the 2027-28 NFL season?",
+        "reason": "trivia question (sports, entertainment or novelty): not traded"
+      },
+      {
+        "instrument": "kalshi:KXNFLRETIRE-DADAMS17-2728",
+        "label": "Will Davante Adams announce his retirement before the 2027-28 NFL season?",
+        "reason": "trivia question (sports, entertainment or novelty): not traded"
+      },
+      {
+        "instrument": "kalshi:KXNFLRETIRE-MEVANS5-2728",
+        "label": "Will Mike Evans announce his retirement before the 2027-28 NFL season?",
+        "reason": "trivia question (sports, entertainment or novelty): not traded"
+      },
+      {
+        "instrument": "kalshi:KXAGICO-COMP-27Q4",
+        "label": "Will any company announce that it has achieved Artificial General Intelligence (AGI) before Jan 1, 2028?",
+        "reason": "trivia question (sports, entertainment or novelty): not traded"
+      },
+      {
+        "instrument": "kalshi:KXMARRIAGESTYLESKRAVITZ-HSZK-28JAN01",
+        "label": "Will Harry Styles and Zoe Kravitz be married Before Jan 1, 2028?",
+        "reason": "trivia question (sports, entertainment or novelty): not traded"
+      },
+      {
+        "instrument": "kalshi:KXNFLRETIRE-MEVANS5-2829",
+        "label": "Will Mike Evans announce his retirement before the 2028-29 NFL season?",
+        "reason": "trivia question (sports, entertainment or novelty): not traded"
+      },
+      {
+        "instrument": "kalshi:KXMARRIAGESTYLESKRAVITZ-HSZK-27JUL01",
+        "label": "Will Harry Styles and Zoe Kravitz be married Before Jul 1, 2027?",
+        "reason": "trivia question (sports, entertainment or novelty): not traded"
+      },
+      {
+        "instrument": "kalshi:KXMEDIARELEASEPRISONBREAK-30JAN01-27JUL01",
+        "label": "Will A New Season of Prison Break be released Worldwide before Jul 1, 2027?",
+        "reason": "trivia question (sports, entertainment or novelty): not traded"
+      },
+      {
+        "instrument": "polymarket:will-bitcoin-dip-to-50000-by-december-31-2026-454-325-222-878-949-487-451-853-523-111",
+        "label": "Will Bitcoin dip to $50,000 by December 31, 2026?",
+        "reason": "blend_model is -71 dollars in all, past its 0.5% of the fund limit: no new bets until it recovers (paused 2026-11-30)"
+      }
+    ],
+    "traded": true,
+    "window": "end-of-day check: exits and risk only, no new positions"
   },
   "earn_keep": {
     "blend_model": {
       "since": "2026-11-30T20:01:14.782140+00:00",
-      "total_usd": -61.9
+      "total_usd": -70.93
     }
   },
   "exit_watch": {},
-  "exited": [],
+  "exited": [
+    {
+      "by": "the owner's instruction",
+      "instrument_id": "kalshi:KXTHC3MG-FED-26DEC10",
+      "side": "YES",
+      "ts": "2026-12-01T09:12:39.348281+00:00"
+    },
+    {
+      "by": "the owner's instruction",
+      "instrument_id": "polymarket:strait-of-hormuz-traffic-returns-to-normal-by-december-31",
+      "side": "NO",
+      "ts": "2026-12-01T09:12:39.348281+00:00"
+    },
+    {
+      "by": "the owner's instruction",
+      "instrument_id": "polymarket:will-delcy-rodrguez-be-the-leader-of-venezuela-end-of-2026",
+      "side": "NO",
+      "ts": "2026-12-01T09:12:39.348281+00:00"
+    },
+    {
+      "by": "the owner's instruction",
+      "instrument_id": "polymarket:will-mojtaba-khamenei-be-head-of-state-in-iran-end-of-2026",
+      "side": "NO",
+      "ts": "2026-12-01T09:12:39.348281+00:00"
+    }
+  ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-01T08:02:25.524339+00:00",
+  "generated_at": "2026-12-01T09:12:39.348281+00:00",
   "guard": {
     "board": 25,
     "checked": 25,
@@ -1703,23 +1793,16 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9078.6938,
+  "nav_usd": 9416.3088,
   "net_exposure_by_underlying": {
-    "aluminium": -8.7018,
-    "copper": -7.7308,
+    "aluminium": -244.6398,
+    "copper": 228.2072,
     "india_equity": 469.488,
     "kalshi:KXMEDIARELEASESPIDERMAN-DEC26": 285.7605,
-    "kalshi:KXTHC3MG-FED-26DEC10": 261.9472,
     "kalshi:KXUSAEXPANDTERRITORY-29JAN21": 292.3297,
     "kalshi:KXZELENSKYPUTIN-29-VPUT": 34.5299,
     "lead": 236.3556,
-    "polymarket:strait-of-hormuz-traffic-returns-to-normal-by-december-31": 261.5735,
-    "polymarket:us-announces-end-of-iranian-blockade-by-november-30-2026": 238.379,
     "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573": 25.0812,
-    "polymarket:will-delcy-rodrguez-be-the-leader-of-venezuela-end-of-2026": 298.461,
-    "polymarket:will-magdalena-andersson-be-the-next-prime-minister-of-sweden": 64.7986,
-    "polymarket:will-mojtaba-khamenei-be-head-of-state-in-iran-end-of-2026": 276.2351,
-    "polymarket:will-puma-shen-win-the-next-taipei-mayor-election-20260813125857102": 29.8552,
     "zinc": -236.3556
   },
   "options": {
@@ -1755,45 +1838,23 @@
       "attribution": {
         "pairs_model": 1.0
       },
-      "collateral_usd": 235.93803499999999,
-      "currency": "INR",
-      "entry_price": 300.95,
-      "instrument_id": "mcx:ALUMINI",
-      "kind": "linear",
-      "label": "Aluminium (MCX ALUMINI)",
-      "mark": 303.75,
-      "marked": true,
-      "multiplier": 1000.0,
-      "opened_at": "2026-12-01T04:01:14.082691+00:00",
-      "pair_key": "copper-aluminium",
-      "pnl_usd": 2.1951,
-      "quantity": 0.07257454341532964,
-      "side": "LONG",
-      "underlying": "aluminium",
-      "value_usd": 238.1332,
-      "venue": "mcx"
-    },
-    {
-      "asset_class": "commodity",
-      "attribution": {
-        "pairs_model": 1.0
-      },
+      "awaiting_result": false,
       "collateral_usd": 244.63979347241164,
       "currency": "INR",
       "entry_price": 303.0,
       "instrument_id": "mcx:ALUMINI",
       "kind": "linear",
       "label": "Aluminium (MCX ALUMINI)",
-      "mark": 303.75,
+      "mark": 303.6,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": -0.6082,
+      "pnl_usd": -0.4865,
       "quantity": 0.07506416717345492,
       "side": "SHORT",
       "underlying": "aluminium",
-      "value_usd": 244.0316,
+      "value_usd": 244.1533,
       "venue": "mcx"
     },
     {
@@ -1801,22 +1862,23 @@
       "attribution": {
         "pairs_model": 1.0
       },
+      "awaiting_result": false,
       "collateral_usd": 228.20724762096518,
       "currency": "INR",
       "entry_price": 1160.8,
       "instrument_id": "mcx:COPPER",
       "kind": "linear",
       "label": "Copper (MCX COPPER)",
-      "mark": 1167.7,
+      "mark": 1164.65,
       "marked": true,
       "multiplier": 2500.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": 1.3623,
+      "pnl_usd": 0.7602,
       "quantity": 0.0073110578867048815,
       "side": "LONG",
       "underlying": "copper",
-      "value_usd": 229.5696,
+      "value_usd": 228.9674,
       "venue": "mcx"
     },
     {
@@ -1824,45 +1886,23 @@
       "attribution": {
         "pairs_model": 1.0
       },
-      "collateral_usd": 235.93803499999996,
-      "currency": "INR",
-      "entry_price": 1153.85,
-      "instrument_id": "mcx:COPPER",
-      "kind": "linear",
-      "label": "Copper (MCX COPPER)",
-      "mark": 1167.7,
-      "marked": true,
-      "multiplier": 2500.0,
-      "opened_at": "2026-12-01T04:01:14.082691+00:00",
-      "pair_key": "copper-aluminium",
-      "pnl_usd": -2.832,
-      "quantity": 0.007571628492730754,
-      "side": "SHORT",
-      "underlying": "copper",
-      "value_usd": 233.106,
-      "venue": "mcx"
-    },
-    {
-      "asset_class": "commodity",
-      "attribution": {
-        "pairs_model": 1.0
-      },
+      "awaiting_result": false,
       "collateral_usd": 236.3556375,
       "currency": "INR",
       "entry_price": 194.35,
       "instrument_id": "mcx:LEADMINI",
       "kind": "linear",
       "label": "Lead (MCX LEADMINI)",
-      "mark": 193.25,
+      "mark": 193.45,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": -1.3435,
+      "pnl_usd": -1.0992,
       "quantity": 0.1130653725523496,
       "side": "LONG",
       "underlying": "lead",
-      "value_usd": 235.0121,
+      "value_usd": 235.2564,
       "venue": "mcx"
     },
     {
@@ -1870,22 +1910,23 @@
       "attribution": {
         "pairs_model": 1.0
       },
+      "awaiting_result": false,
       "collateral_usd": 236.3556375,
       "currency": "INR",
       "entry_price": 368.7,
       "instrument_id": "mcx:ZINCMINI",
       "kind": "linear",
       "label": "Zinc (MCX ZINCMINI)",
-      "mark": 370.35,
+      "mark": 370.1,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": -1.0623,
+      "pnl_usd": -0.9013,
       "quantity": 0.05959928168036112,
       "side": "SHORT",
       "underlying": "zinc",
-      "value_usd": 235.2933,
+      "value_usd": 235.4543,
       "venue": "mcx"
     },
     {
@@ -1893,45 +1934,23 @@
       "attribution": {
         "agent_transfer": 1.0
       },
+      "awaiting_result": true,
       "collateral_usd": 285.760533,
       "currency": "USD",
       "entry_price": 0.9299999999999999,
       "instrument_id": "kalshi:KXMEDIARELEASESPIDERMAN-DEC26",
       "kind": "binary",
       "label": "Will the official trailer for Spider-Man: Beyond the Spider-Verse be released Worldwide before Dec 1, 2026?",
-      "mark": 0.0,
-      "marked": true,
-      "multiplier": 1.0,
-      "opened_at": "2026-11-08T23:10:50.271479+00:00",
-      "pair_key": null,
-      "pnl_usd": -285.7605,
-      "quantity": 307.2693903225807,
-      "side": "NO",
-      "underlying": "kalshi:KXMEDIARELEASESPIDERMAN-DEC26",
-      "value_usd": 0.0,
-      "venue": "kalshi"
-    },
-    {
-      "asset_class": "event",
-      "attribution": {
-        "agent_transfer": 1.0
-      },
-      "collateral_usd": 261.94715525,
-      "currency": "USD",
-      "entry_price": 0.8799999999999999,
-      "instrument_id": "kalshi:KXTHC3MG-FED-26DEC10",
-      "kind": "binary",
-      "label": "Will 3 mg THC beverages qualify as hemp under federal law on Dec 10, 2026?",
       "mark": 0.98,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-08T23:10:50.271479+00:00",
       "pair_key": null,
-      "pnl_usd": 29.7667,
-      "quantity": 297.667221875,
-      "side": "YES",
-      "underlying": "kalshi:KXTHC3MG-FED-26DEC10",
-      "value_usd": 291.7139,
+      "pnl_usd": 15.3635,
+      "quantity": 307.2693903225807,
+      "side": "NO",
+      "underlying": "kalshi:KXMEDIARELEASESPIDERMAN-DEC26",
+      "value_usd": 301.124,
       "venue": "kalshi"
     },
     {
@@ -1939,6 +1958,7 @@
       "attribution": {
         "event_model": 1.0
       },
+      "awaiting_result": false,
       "collateral_usd": 292.32970829923556,
       "currency": "USD",
       "entry_price": 0.89,
@@ -1962,6 +1982,7 @@
       "attribution": {
         "blend_model": 1.0
       },
+      "awaiting_result": false,
       "collateral_usd": 34.529903536764714,
       "currency": "USD",
       "entry_price": 0.49,
@@ -1983,162 +2004,25 @@
     {
       "asset_class": "event",
       "attribution": {
-        "agent_transfer": 1.0
-      },
-      "collateral_usd": 261.5735,
-      "currency": "USD",
-      "entry_price": 0.9099998879083838,
-      "instrument_id": "polymarket:strait-of-hormuz-traffic-returns-to-normal-by-december-31",
-      "kind": "binary",
-      "label": "Strait of Hormuz traffic returns to normal by December 31?",
-      "mark": 0.975,
-      "marked": true,
-      "multiplier": 1.0,
-      "opened_at": "2026-11-08T23:10:50.271479+00:00",
-      "pair_key": null,
-      "pnl_usd": 18.6839,
-      "quantity": 287.443442,
-      "side": "NO",
-      "underlying": "polymarket:strait-of-hormuz-traffic-returns-to-normal-by-december-31",
-      "value_usd": 280.2574,
-      "venue": "polymarket"
-    },
-    {
-      "asset_class": "event",
-      "attribution": {
-        "event_model": 1.0
-      },
-      "collateral_usd": 238.37902910533248,
-      "currency": "USD",
-      "entry_price": 0.81,
-      "instrument_id": "polymarket:us-announces-end-of-iranian-blockade-by-november-30-2026",
-      "kind": "binary",
-      "label": "US announces end of Iranian blockade by November 30, 2026?",
-      "mark": null,
-      "marked": false,
-      "multiplier": 1.0,
-      "opened_at": "2026-11-09T20:01:19.050785+00:00",
-      "pair_key": null,
-      "pnl_usd": 0.0,
-      "quantity": 294.2950976609043,
-      "side": "NO",
-      "underlying": "polymarket:us-announces-end-of-iranian-blockade-by-november-30-2026",
-      "value_usd": 238.379,
-      "venue": "polymarket"
-    },
-    {
-      "asset_class": "event",
-      "attribution": {
         "blend_model": 1.0
       },
+      "awaiting_result": false,
       "collateral_usd": 25.081195887382073,
       "currency": "USD",
       "entry_price": 0.152,
       "instrument_id": "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
       "kind": "binary",
       "label": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-      "mark": 0.088,
+      "mark": 0.081,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-21T08:00:47.529834+00:00",
       "pair_key": null,
-      "pnl_usd": -10.5605,
+      "pnl_usd": -11.7156,
       "quantity": 165.0078676801452,
       "side": "YES",
       "underlying": "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
-      "value_usd": 14.5207,
-      "venue": "polymarket"
-    },
-    {
-      "asset_class": "event",
-      "attribution": {
-        "agent_transfer": 1.0
-      },
-      "collateral_usd": 298.46099358255367,
-      "currency": "USD",
-      "entry_price": 0.939999984902656,
-      "instrument_id": "polymarket:will-delcy-rodrguez-be-the-leader-of-venezuela-end-of-2026",
-      "kind": "binary",
-      "label": "Will Delcy Rodr\u00edguez be the leader of Venezuela end of 2026?",
-      "mark": 0.91,
-      "marked": true,
-      "multiplier": 1.0,
-      "opened_at": "2026-11-08T23:10:50.271479+00:00",
-      "pair_key": null,
-      "pnl_usd": -9.5253,
-      "quantity": 317.51170040014586,
-      "side": "NO",
-      "underlying": "polymarket:will-delcy-rodrguez-be-the-leader-of-venezuela-end-of-2026",
-      "value_usd": 288.9356,
-      "venue": "polymarket"
-    },
-    {
-      "asset_class": "event",
-      "attribution": {
-        "blend_model": 1.0
-      },
-      "collateral_usd": 64.79863376388884,
-      "currency": "USD",
-      "entry_price": 0.73,
-      "instrument_id": "polymarket:will-magdalena-andersson-be-the-next-prime-minister-of-sweden",
-      "kind": "binary",
-      "label": "Will Magdalena Andersson be the next Prime Minister of Sweden?",
-      "mark": null,
-      "marked": false,
-      "multiplier": 1.0,
-      "opened_at": "2026-11-26T04:00:57.944497+00:00",
-      "pair_key": null,
-      "pnl_usd": 0.0,
-      "quantity": 88.76525173135458,
-      "side": "NO",
-      "underlying": "polymarket:will-magdalena-andersson-be-the-next-prime-minister-of-sweden",
-      "value_usd": 64.7986,
-      "venue": "polymarket"
-    },
-    {
-      "asset_class": "event",
-      "attribution": {
-        "agent_transfer": 1.0
-      },
-      "collateral_usd": 276.2351394337028,
-      "currency": "USD",
-      "entry_price": 0.057999995290470445,
-      "instrument_id": "polymarket:will-mojtaba-khamenei-be-head-of-state-in-iran-end-of-2026",
-      "kind": "binary",
-      "label": "Will Mojtaba Khamenei be head of state in Iran end of 2026?",
-      "mark": 0.040000000000000036,
-      "marked": true,
-      "multiplier": 1.0,
-      "opened_at": "2026-11-08T23:10:50.271479+00:00",
-      "pair_key": null,
-      "pnl_usd": -85.7281,
-      "quantity": 4762.675204545904,
-      "side": "NO",
-      "underlying": "polymarket:will-mojtaba-khamenei-be-head-of-state-in-iran-end-of-2026",
-      "value_usd": 190.507,
-      "venue": "polymarket"
-    },
-    {
-      "asset_class": "event",
-      "attribution": {
-        "blend_model": 1.0
-      },
-      "collateral_usd": 29.855166649217438,
-      "currency": "USD",
-      "entry_price": 0.409,
-      "instrument_id": "polymarket:will-puma-shen-win-the-next-taipei-mayor-election-20260813125857102",
-      "kind": "binary",
-      "label": "Will Puma Shen win the next Taipei Mayor election?",
-      "mark": null,
-      "marked": false,
-      "multiplier": 1.0,
-      "opened_at": "2026-11-26T04:00:57.944497+00:00",
-      "pair_key": null,
-      "pnl_usd": 0.0,
-      "quantity": 72.99551747974924,
-      "side": "YES",
-      "underlying": "polymarket:will-puma-shen-win-the-next-taipei-mayor-election-20260813125857102",
-      "value_usd": 29.8552,
+      "value_usd": 13.3656,
       "venue": "polymarket"
     },
     {
@@ -2146,22 +2030,23 @@
       "attribution": {
         "put_premium": 1.0
       },
+      "awaiting_result": false,
       "collateral_usd": 269.1037362728191,
       "currency": "INR",
       "entry_price": 2060.6800000000003,
       "instrument_id": "nse_fo:BANKNIFTY:put_spread:2026-12-29:59300/57000",
       "kind": "option",
       "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-      "mark": 2240.0080000000003,
+      "mark": 2239.242,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": null,
-      "pnl_usd": 28.2795,
+      "pnl_usd": 28.1778,
       "quantity": 12.289880162631071,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 297.3833,
+      "value_usd": 297.2816,
       "venue": "nse_fo"
     },
     {
@@ -2169,22 +2054,23 @@
       "attribution": {
         "put_premium": 1.0
       },
+      "awaiting_result": false,
       "collateral_usd": 200.38425800000002,
       "currency": "INR",
       "entry_price": 655.647,
       "instrument_id": "nse_fo:NIFTY:put_spread:2026-12-08:24350/23600",
       "kind": "option",
       "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-      "mark": 748.496,
+      "mark": 748.2919999999999,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-10T20:01:18.295272+00:00",
       "pair_key": null,
-      "pnl_usd": 30.9715,
+      "pnl_usd": 30.9085,
       "quantity": 28.613537030612367,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 231.3558,
+      "value_usd": 231.2927,
       "venue": "nse_fo"
     }
   ],
@@ -2214,7 +2100,7 @@
       "snapshots": 80988
     }
   },
-  "realized_pnl_usd": -645.6012,
+  "realized_pnl_usd": -655.1548,
   "retired": [
     {
       "analyst": "event_model",
@@ -2242,13 +2128,12 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -9.213,
+  "return_pct": -5.837,
   "risk": {
     "alerts": [
       {
         "alerts": [
-          "losing 3.1% of the fund",
-          "lost 100% of its stake"
+          "closed, waiting for its result"
         ],
         "label": "Will the official trailer for Spider-Man: Beyond the Spider-Verse be released Worldwide before Dec 1, 2026?",
         "side": "NO"
@@ -2271,36 +2156,38 @@
     "new_risk_paused": false,
     "over_limit": [
       {
+        "label": "Will the official trailer for Spider-Man: Beyond the Spider-Verse be released Worldwide before Dec 1, 2026?",
+        "side": "NO",
+        "worst_case_share": 0.032
+      },
+      {
         "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
         "side": "NO",
-        "worst_case_share": 0.0327
-      },
-      {
-        "label": "Will 3 mg THC beverages qualify as hemp under federal law on Dec 10, 2026?",
-        "side": "YES",
-        "worst_case_share": 0.0321
-      },
-      {
-        "label": "Will Delcy Rodr\u00edguez be the leader of Venezuela end of 2026?",
-        "side": "NO",
-        "worst_case_share": 0.0318
-      },
-      {
-        "label": "Strait of Hormuz traffic returns to normal by December 31?",
-        "side": "NO",
-        "worst_case_share": 0.0309
+        "worst_case_share": 0.0316
       }
     ],
     "positions": [
+      {
+        "alerts": [
+          "closed, waiting for its result"
+        ],
+        "entry_worst_case_usd": 285.76,
+        "kind": "binary",
+        "label": "Will the official trailer for Spider-Man: Beyond the Spider-Verse be released Worldwide before Dec 1, 2026?",
+        "pnl_usd": 15.36,
+        "side": "NO",
+        "worst_case_share": 0.032,
+        "worst_case_usd": 301.12
+      },
       {
         "alerts": [],
         "entry_worst_case_usd": 269.1,
         "kind": "option",
         "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-        "pnl_usd": 28.28,
+        "pnl_usd": 28.18,
         "side": "BULL",
-        "worst_case_share": 0.0328,
-        "worst_case_usd": 297.38
+        "worst_case_share": 0.0316,
+        "worst_case_usd": 297.28
       },
       {
         "alerts": [],
@@ -2309,78 +2196,18 @@
         "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
         "pnl_usd": 4.93,
         "side": "NO",
-        "worst_case_share": 0.0327,
+        "worst_case_share": 0.0316,
         "worst_case_usd": 297.26
-      },
-      {
-        "alerts": [],
-        "entry_worst_case_usd": 261.95,
-        "kind": "binary",
-        "label": "Will 3 mg THC beverages qualify as hemp under federal law on Dec 10, 2026?",
-        "pnl_usd": 29.77,
-        "side": "YES",
-        "worst_case_share": 0.0321,
-        "worst_case_usd": 291.71
-      },
-      {
-        "alerts": [],
-        "entry_worst_case_usd": 298.46,
-        "kind": "binary",
-        "label": "Will Delcy Rodr\u00edguez be the leader of Venezuela end of 2026?",
-        "pnl_usd": -9.53,
-        "side": "NO",
-        "worst_case_share": 0.0318,
-        "worst_case_usd": 288.94
-      },
-      {
-        "alerts": [],
-        "entry_worst_case_usd": 261.57,
-        "kind": "binary",
-        "label": "Strait of Hormuz traffic returns to normal by December 31?",
-        "pnl_usd": 18.68,
-        "side": "NO",
-        "worst_case_share": 0.0309,
-        "worst_case_usd": 280.26
-      },
-      {
-        "alerts": [],
-        "entry_worst_case_usd": 238.38,
-        "kind": "binary",
-        "label": "US announces end of Iranian blockade by November 30, 2026?",
-        "pnl_usd": 0.0,
-        "side": "NO",
-        "worst_case_share": 0.0263,
-        "worst_case_usd": 238.38
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 200.38,
         "kind": "option",
         "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-        "pnl_usd": 30.97,
+        "pnl_usd": 30.91,
         "side": "BULL",
-        "worst_case_share": 0.0255,
-        "worst_case_usd": 231.36
-      },
-      {
-        "alerts": [],
-        "entry_worst_case_usd": 276.24,
-        "kind": "binary",
-        "label": "Will Mojtaba Khamenei be head of state in Iran end of 2026?",
-        "pnl_usd": -85.73,
-        "side": "NO",
-        "worst_case_share": 0.021,
-        "worst_case_usd": 190.51
-      },
-      {
-        "alerts": [],
-        "entry_worst_case_usd": 64.8,
-        "kind": "binary",
-        "label": "Will Magdalena Andersson be the next Prime Minister of Sweden?",
-        "pnl_usd": 0.0,
-        "side": "NO",
-        "worst_case_share": 0.0071,
-        "worst_case_usd": 64.8
+        "worst_case_share": 0.0246,
+        "worst_case_usd": 231.29
       },
       {
         "alerts": [],
@@ -2389,7 +2216,7 @@
         "label": "Volodymyr Zelenskyy and Vladimir Putin meet before Jan 20, 2029?",
         "pnl_usd": 4.93,
         "side": "NO",
-        "worst_case_share": 0.0043,
+        "worst_case_share": 0.0042,
         "worst_case_usd": 39.46
       },
       {
@@ -2397,97 +2224,54 @@
         "entry_worst_case_usd": 36.7,
         "kind": "linear",
         "label": "Aluminium (MCX ALUMINI)",
-        "pnl_usd": -0.61,
+        "pnl_usd": -0.49,
         "side": "SHORT",
-        "worst_case_share": 0.004,
-        "worst_case_usd": 36.6
-      },
-      {
-        "alerts": [],
-        "entry_worst_case_usd": 35.39,
-        "kind": "linear",
-        "label": "Aluminium (MCX ALUMINI)",
-        "pnl_usd": 2.2,
-        "side": "LONG",
         "worst_case_share": 0.0039,
-        "worst_case_usd": 35.72
+        "worst_case_usd": 36.62
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Zinc (MCX ZINCMINI)",
-        "pnl_usd": -1.06,
+        "pnl_usd": -0.9,
         "side": "SHORT",
-        "worst_case_share": 0.0039,
-        "worst_case_usd": 35.29
+        "worst_case_share": 0.0038,
+        "worst_case_usd": 35.32
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Lead (MCX LEADMINI)",
-        "pnl_usd": -1.34,
+        "pnl_usd": -1.1,
         "side": "LONG",
-        "worst_case_share": 0.0039,
-        "worst_case_usd": 35.25
-      },
-      {
-        "alerts": [],
-        "entry_worst_case_usd": 35.39,
-        "kind": "linear",
-        "label": "Copper (MCX COPPER)",
-        "pnl_usd": -2.83,
-        "side": "SHORT",
-        "worst_case_share": 0.0039,
-        "worst_case_usd": 34.97
+        "worst_case_share": 0.0037,
+        "worst_case_usd": 35.29
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 34.23,
         "kind": "linear",
         "label": "Copper (MCX COPPER)",
-        "pnl_usd": 1.36,
+        "pnl_usd": 0.76,
         "side": "LONG",
-        "worst_case_share": 0.0038,
-        "worst_case_usd": 34.44
-      },
-      {
-        "alerts": [],
-        "entry_worst_case_usd": 29.86,
-        "kind": "binary",
-        "label": "Will Puma Shen win the next Taipei Mayor election?",
-        "pnl_usd": 0.0,
-        "side": "YES",
-        "worst_case_share": 0.0033,
-        "worst_case_usd": 29.86
+        "worst_case_share": 0.0036,
+        "worst_case_usd": 34.35
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 25.08,
         "kind": "binary",
         "label": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-        "pnl_usd": -10.56,
+        "pnl_usd": -11.72,
         "side": "YES",
-        "worst_case_share": 0.0016,
-        "worst_case_usd": 14.52
-      },
-      {
-        "alerts": [
-          "losing 3.1% of the fund",
-          "lost 100% of its stake"
-        ],
-        "entry_worst_case_usd": 285.76,
-        "kind": "binary",
-        "label": "Will the official trailer for Spider-Man: Beyond the Spider-Verse be released Worldwide before Dec 1, 2026?",
-        "pnl_usd": -285.76,
-        "side": "NO",
-        "worst_case_share": 0.0,
-        "worst_case_usd": 0.0
+        "worst_case_share": 0.0014,
+        "worst_case_usd": 13.37
       }
     ],
-    "worst_case_total_share": 0.2728,
-    "worst_case_total_usd": 2476.71
+    "worst_case_total_share": 0.1403,
+    "worst_case_total_usd": 1321.36
   },
   "scorecard": {
     "retired_records": [
@@ -2495,6 +2279,11 @@
         "analyst": "agent_transfer",
         "positions": 3,
         "realized_usd": -583.04
+      },
+      {
+        "analyst": "event_model",
+        "positions": 1,
+        "realized_usd": 80.82
       }
     ],
     "rules": {
@@ -2592,20 +2381,20 @@
         "kind": "event",
         "label": "Blend analyst (market and model)",
         "live": {
-          "high": null,
-          "low": null,
-          "mean": -1.0644,
-          "positions": 1,
-          "realized_usd": -57.02
+          "high": 0.18367,
+          "low": -1.31336,
+          "mean": -0.56485,
+          "positions": 3,
+          "realized_usd": -62.91
         },
         "market": "Prediction markets",
         "scale": 0.5,
         "score": {
-          "counted": 1.0,
-          "high": null,
-          "low": null,
-          "mean": -1.0644,
-          "sd": 0.0
+          "counted": 3.0,
+          "high": 0.18367,
+          "low": -1.31336,
+          "mean": -0.56485,
+          "sd": 0.66146
         },
         "size": "1/32 of the Kelly bet per market",
         "starting_size": "1/16 of the Kelly bet per market",
@@ -2613,7 +2402,7 @@
         "tests": [],
         "together": null,
         "trust": 0.125,
-        "why": "1 of the 20 positions it needs before its record can decide."
+        "why": "3 of the 20 positions it needs before its record can decide."
       }
     ],
     "tested": [
@@ -2739,16 +2528,327 @@
   },
   "settled": [
     {
-      "instrument": "kalshi:KXUKCHAGOS-28JAN01-26DEC01",
-      "label": "Will the UK agree to or announce a decision not to transfer sovereignty over Diego Garcia to Mauritius before Dec 1, 2026?",
+      "instrument": "polymarket:us-announces-end-of-iranian-blockade-by-november-30-2026",
+      "label": "US announces end of Iranian blockade by November 30, 2026?",
       "result": "no",
       "side": "NO",
       "value": 1.0
+    },
+    {
+      "instrument": "polymarket:will-magdalena-andersson-be-the-next-prime-minister-of-sweden",
+      "label": "Will Magdalena Andersson be the next Prime Minister of Sweden?",
+      "result": "no",
+      "side": "NO",
+      "value": 1.0
+    },
+    {
+      "instrument": "polymarket:will-puma-shen-win-the-next-taipei-mayor-election-20260813125857102",
+      "label": "Will Puma Shen win the next Taipei Mayor election?",
+      "result": "no",
+      "side": "YES",
+      "value": 0.0
     }
   ],
   "shadow": {},
   "starting_value": 10000.0,
   "trades": [
+    {
+      "action": "settle",
+      "attribution": {
+        "event_model": 1.0
+      },
+      "cycle_id": "settle-20261201",
+      "evidence": [
+        {
+          "figure": "result: no",
+          "source": "Polymarket"
+        }
+      ],
+      "instrument_id": "polymarket:us-announces-end-of-iranian-blockade-by-november-30-2026",
+      "label": "US announces end of Iranian blockade by November 30, 2026?",
+      "note": "Settled: US announces end of Iranian blockade by November 30, 2026? resolved No, so NO paid $1.00 a contract.",
+      "note_source": "facts",
+      "notional_usd": 294.2950976609043,
+      "pair_key": null,
+      "price": 1.0,
+      "purpose": "settlement",
+      "quantity": 294.2950976609043,
+      "realized_pnl_usd": 55.91606855557177,
+      "side": "NO",
+      "ts": "2026-12-01T09:12:39.348281+00:00"
+    },
+    {
+      "action": "settle",
+      "attribution": {
+        "blend_model": 1.0
+      },
+      "cycle_id": "settle-20261201",
+      "evidence": [
+        {
+          "figure": "result: no",
+          "source": "Polymarket"
+        }
+      ],
+      "instrument_id": "polymarket:will-magdalena-andersson-be-the-next-prime-minister-of-sweden",
+      "label": "Will Magdalena Andersson be the next Prime Minister of Sweden?",
+      "note": "Settled: Will Magdalena Andersson be the next Prime Minister of Sweden? resolved No, so NO paid $1.00 a contract.",
+      "note_source": "facts",
+      "notional_usd": 88.76525173135458,
+      "pair_key": null,
+      "price": 1.0,
+      "purpose": "settlement",
+      "quantity": 88.76525173135458,
+      "realized_pnl_usd": 23.966617967465737,
+      "side": "NO",
+      "ts": "2026-12-01T09:12:39.348281+00:00"
+    },
+    {
+      "action": "settle",
+      "attribution": {
+        "blend_model": 1.0
+      },
+      "cycle_id": "settle-20261201",
+      "evidence": [
+        {
+          "figure": "result: no",
+          "source": "Polymarket"
+        }
+      ],
+      "instrument_id": "polymarket:will-puma-shen-win-the-next-taipei-mayor-election-20260813125857102",
+      "label": "Will Puma Shen win the next Taipei Mayor election?",
+      "note": "Settled: Will Puma Shen win the next Taipei Mayor election? resolved No, so YES paid $0.00 a contract.",
+      "note_source": "facts",
+      "notional_usd": 0.0,
+      "pair_key": null,
+      "price": 0.0,
+      "purpose": "settlement",
+      "quantity": 72.99551747974924,
+      "realized_pnl_usd": -29.855166649217438,
+      "side": "YES",
+      "ts": "2026-12-01T09:12:39.348281+00:00"
+    },
+    {
+      "action": "close",
+      "attribution": {
+        "agent_transfer": 1.0
+      },
+      "cycle_id": "fund-20261201T0912",
+      "evidence": [
+        {
+          "figure": "position: YES Will 3 mg THC beverages qualify as hemp under federal law on Dec 10, 2026?",
+          "source": "fund ledger"
+        },
+        {
+          "figure": "entry price: 88\u00a2",
+          "source": "fund ledger"
+        },
+        {
+          "figure": "price: 96\u00a2, the average of the bids it sells into",
+          "source": "order book"
+        },
+        {
+          "figure": "instruction: Owner, 2026-12-01: close the bets inherited from the old agent; no model of the fund's chose them.",
+          "source": "close-inherited-thc-2026-12-01"
+        }
+      ],
+      "instrument_id": "kalshi:KXTHC3MG-FED-26DEC10",
+      "label": "Will 3 mg THC beverages qualify as hemp under federal law on Dec 10, 2026?",
+      "note": "Sell YES Will 3 mg THC beverages qualify as hemp under federal law on Dec 10, 2026?. position: YES Will 3 mg THC beverages qualify as hemp under federal law on Dec 10, 2026? (fund ledger); entry price: 88\u00a2 (fund ledger); price: 96\u00a2, the average of the bids it sells into (order book); instruction: Owner, 2026-12-01: close the bets inherited from the old agent; no model of the fund's chose them. (close-inherited-thc-2026-12-01). Reason: Owner, 2026-12-01: close the bets inherited from the old agent; no model of the fund's chose them..",
+      "note_source": "facts",
+      "notional_usd": 285.83053299999995,
+      "pair_key": null,
+      "price": 0.9602351619353956,
+      "purpose": "exit",
+      "quantity": 297.667221875,
+      "realized_pnl_usd": 23.087757409893445,
+      "side": "YES",
+      "ts": "2026-12-01T09:12:39.348281+00:00"
+    },
+    {
+      "action": "close",
+      "attribution": {
+        "agent_transfer": 1.0
+      },
+      "cycle_id": "fund-20261201T0912",
+      "evidence": [
+        {
+          "figure": "position: NO Strait of Hormuz traffic returns to normal by December 31?",
+          "source": "fund ledger"
+        },
+        {
+          "figure": "entry price: 91\u00a2",
+          "source": "fund ledger"
+        },
+        {
+          "figure": "price: 97.5\u00a2, the average of the bids it sells into",
+          "source": "order book"
+        },
+        {
+          "figure": "instruction: Owner, 2026-12-01: close the bets inherited from the old agent; no model of the fund's chose them.",
+          "source": "close-inherited-hormuz-2026-12-01"
+        }
+      ],
+      "instrument_id": "polymarket:strait-of-hormuz-traffic-returns-to-normal-by-december-31",
+      "label": "Strait of Hormuz traffic returns to normal by December 31?",
+      "note": "Sell NO Strait of Hormuz traffic returns to normal by December 31?. position: NO Strait of Hormuz traffic returns to normal by December 31? (fund ledger); entry price: 91\u00a2 (fund ledger); price: 97.5\u00a2, the average of the bids it sells into (order book); instruction: Owner, 2026-12-01: close the bets inherited from the old agent; no model of the fund's chose them. (close-inherited-hormuz-2026-12-01). Reason: Owner, 2026-12-01: close the bets inherited from the old agent; no model of the fund's chose them..",
+      "note_source": "facts",
+      "notional_usd": 280.25735595,
+      "pair_key": null,
+      "price": 0.9749999999999999,
+      "purpose": "exit",
+      "quantity": 287.443442,
+      "realized_pnl_usd": 18.683855949999952,
+      "side": "NO",
+      "ts": "2026-12-01T09:12:39.348281+00:00"
+    },
+    {
+      "action": "close",
+      "attribution": {
+        "agent_transfer": 1.0
+      },
+      "cycle_id": "fund-20261201T0912",
+      "evidence": [
+        {
+          "figure": "position: NO Will Delcy Rodr\u00edguez be the leader of Venezuela end of 2026?",
+          "source": "fund ledger"
+        },
+        {
+          "figure": "entry price: 94\u00a2",
+          "source": "fund ledger"
+        },
+        {
+          "figure": "price: 91\u00a2, the average of the bids it sells into",
+          "source": "order book"
+        },
+        {
+          "figure": "instruction: Owner, 2026-12-01: close the bets inherited from the old agent; no model of the fund's chose them.",
+          "source": "close-inherited-delcy-2026-12-01"
+        }
+      ],
+      "instrument_id": "polymarket:will-delcy-rodrguez-be-the-leader-of-venezuela-end-of-2026",
+      "label": "Will Delcy Rodr\u00edguez be the leader of Venezuela end of 2026?",
+      "note": "The owner instructed the fund to close a bet predicting that Delcy Rodr\u00edguez will not be Venezuela's leader by the end of 2026. This trade was executed by selling the position at 91 cents, which was the average price of the bids available to receive.",
+      "note_source": "model",
+      "notional_usd": 288.93564736413276,
+      "pair_key": null,
+      "price": 0.9100000000000001,
+      "purpose": "exit",
+      "quantity": 317.51170040014586,
+      "realized_pnl_usd": -9.785388301048625,
+      "side": "NO",
+      "ts": "2026-12-01T09:12:39.348281+00:00"
+    },
+    {
+      "action": "close",
+      "attribution": {
+        "agent_transfer": 1.0
+      },
+      "cycle_id": "fund-20261201T0912",
+      "evidence": [
+        {
+          "figure": "position: NO Will Mojtaba Khamenei be head of state in Iran end of 2026?",
+          "source": "fund ledger"
+        },
+        {
+          "figure": "entry price: 5.8\u00a2",
+          "source": "fund ledger"
+        },
+        {
+          "figure": "price: 3.9\u00a2, the average of the bids it sells into",
+          "source": "order book"
+        },
+        {
+          "figure": "instruction: Owner, 2026-12-01: close the bets inherited from the old agent; no model of the fund's chose them.",
+          "source": "close-inherited-mojtaba-2026-12-01"
+        }
+      ],
+      "instrument_id": "polymarket:will-mojtaba-khamenei-be-head-of-state-in-iran-end-of-2026",
+      "label": "Will Mojtaba Khamenei be head of state in Iran end of 2026?",
+      "note": "Sell NO Will Mojtaba Khamenei be head of state in Iran end of 2026?. position: NO Will Mojtaba Khamenei be head of state in Iran end of 2026? (fund ledger); entry price: 5.8\u00a2 (fund ledger); price: 3.9\u00a2, the average of the bids it sells into (order book); instruction: Owner, 2026-12-01: close the bets inherited from the old agent; no model of the fund's chose them. (close-inherited-mojtaba-2026-12-01). Reason: Owner, 2026-12-01: close the bets inherited from the old agent; no model of the fund's chose them..",
+      "note_source": "facts",
+      "notional_usd": 184.79855777274452,
+      "pair_key": null,
+      "price": 0.038801419335997754,
+      "purpose": "exit",
+      "quantity": 4762.675204545904,
+      "realized_pnl_usd": -91.43658166095827,
+      "side": "NO",
+      "ts": "2026-12-01T09:12:39.348281+00:00"
+    },
+    {
+      "action": "close",
+      "attribution": {
+        "pairs_model": 1.0
+      },
+      "cycle_id": "fund-20261201T0912",
+      "evidence": [
+        {
+          "figure": "position: SHORT Copper (MCX COPPER)",
+          "source": "fund ledger"
+        },
+        {
+          "figure": "entry price: 1,153.85",
+          "source": "fund ledger"
+        },
+        {
+          "figure": "price: 1,164.65",
+          "source": "last trade"
+        },
+        {
+          "figure": "instruction: Opened by mistake on 2026-12-01: the opposite of the copper / aluminium pair the owner asked to keep open.",
+          "source": "undo-opposite-copper-2026-12-01"
+        }
+      ],
+      "instrument_id": "mcx:COPPER",
+      "label": "Copper (MCX COPPER)",
+      "note": "The trader accidentally opened a short position on Copper instead of the intended Copper/Aluminium pair. This mistake resulted in selling Copper at 1,153.85 when the current market price is 1,164.65.",
+      "note_source": "model",
+      "notional_usd": 233.72966235364208,
+      "pair_key": "copper-aluminium",
+      "price": 1164.65,
+      "purpose": "exit",
+      "quantity": 0.007571628492730754,
+      "realized_pnl_usd": -2.2083726463578826,
+      "side": "SHORT",
+      "ts": "2026-12-01T09:12:39.348281+00:00"
+    },
+    {
+      "action": "close",
+      "attribution": {
+        "pairs_model": 1.0
+      },
+      "cycle_id": "fund-20261201T0912",
+      "evidence": [
+        {
+          "figure": "position: LONG Aluminium (MCX ALUMINI)",
+          "source": "fund ledger"
+        },
+        {
+          "figure": "entry price: 300.95",
+          "source": "fund ledger"
+        },
+        {
+          "figure": "price: 303.60",
+          "source": "last trade"
+        },
+        {
+          "figure": "instruction: Opened by mistake on 2026-12-01: the opposite of the copper / aluminium pair the owner asked to keep open.",
+          "source": "undo-opposite-alumini-2026-12-01"
+        }
+      ],
+      "instrument_id": "mcx:ALUMINI",
+      "label": "Aluminium (MCX ALUMINI)",
+      "note": "The trader accidentally opened a long position in Aluminium on 2026-12-01 instead of the intended opposite position for the copper/aluminium pair. This trade was executed at an entry price of 300.95, and the current market price is 303.60.",
+      "note_source": "model",
+      "notional_usd": 238.01557543113475,
+      "pair_key": "copper-aluminium",
+      "price": 303.6,
+      "purpose": "exit",
+      "quantity": 0.07257454341532964,
+      "realized_pnl_usd": 2.077540431134767,
+      "side": "LONG",
+      "ts": "2026-12-01T09:12:39.348281+00:00"
+    },
     {
       "action": "settle",
       "attribution": {
@@ -3975,146 +4075,6 @@
       "price": 0.9400000000000002,
       "purpose": "view",
       "quantity": 622.81,
-      "realized_pnl_usd": 0.0,
-      "side": "NO",
-      "ts": "2026-11-08T23:10:50.271479+00:00"
-    },
-    {
-      "action": "transfer",
-      "attribution": {
-        "agent_transfer": 1.0
-      },
-      "cycle_id": "fund-seed",
-      "evidence": [],
-      "instrument_id": "kalshi:KXMEDIARELEASESPIDERMAN-DEC26",
-      "label": "Will the official trailer for Spider-Man: Beyond the Spider-Verse be released Worldwide before Dec 1, 2026?",
-      "note": "Carried over from the on-device agent's account at its entry price (KXMEDIARELEASESPIDERMAN-DEC26).",
-      "note_source": "facts",
-      "notional_usd": 354.33,
-      "pair_key": null,
-      "price": 0.9299999999999999,
-      "purpose": "view",
-      "quantity": 381.0,
-      "realized_pnl_usd": 0.0,
-      "side": "NO",
-      "ts": "2026-11-08T23:10:50.271479+00:00"
-    },
-    {
-      "action": "transfer",
-      "attribution": {
-        "agent_transfer": 1.0
-      },
-      "cycle_id": "fund-seed",
-      "evidence": [],
-      "instrument_id": "kalshi:KXTHC3MG-FED-26DEC10",
-      "label": "Will 3 mg THC beverages qualify as hemp under federal law on Dec 10, 2026?",
-      "note": "Carried over from the on-device agent's account at its entry price (KXTHC3MG-FED-26DEC10).",
-      "note_source": "facts",
-      "notional_usd": 356.4,
-      "pair_key": null,
-      "price": 0.8799999999999999,
-      "purpose": "view",
-      "quantity": 405.0,
-      "realized_pnl_usd": 0.0,
-      "side": "YES",
-      "ts": "2026-11-08T23:10:50.271479+00:00"
-    },
-    {
-      "action": "transfer",
-      "attribution": {
-        "agent_transfer": 1.0
-      },
-      "cycle_id": "fund-seed",
-      "evidence": [],
-      "instrument_id": "kalshi:KXTHC3MG-FED-26NOV13",
-      "label": "Will 3 mg THC beverages qualify as hemp under federal law on Nov 13, 2026?",
-      "note": "Carried over from the on-device agent's account at its entry price (KXTHC3MG-FED-26NOV13).",
-      "note_source": "facts",
-      "notional_usd": 9.2,
-      "pair_key": null,
-      "price": 0.9199999999999999,
-      "purpose": "view",
-      "quantity": 10.0,
-      "realized_pnl_usd": 0.0,
-      "side": "YES",
-      "ts": "2026-11-08T23:10:50.271479+00:00"
-    },
-    {
-      "action": "transfer",
-      "attribution": {
-        "agent_transfer": 1.0
-      },
-      "cycle_id": "fund-seed",
-      "evidence": [],
-      "instrument_id": "kalshi:KXUKCHAGOS-28JAN01-26DEC01",
-      "label": "Will the UK agree to or announce a decision not to transfer sovereignty over Diego Garcia to Mauritius before Dec 1, 2026?",
-      "note": "Carried over from the on-device agent's account at its entry price (KXUKCHAGOS-28JAN01-26DEC01).",
-      "note_source": "facts",
-      "notional_usd": 18.4,
-      "pair_key": null,
-      "price": 0.9199999999999999,
-      "purpose": "view",
-      "quantity": 20.0,
-      "realized_pnl_usd": 0.0,
-      "side": "NO",
-      "ts": "2026-11-08T23:10:50.271479+00:00"
-    },
-    {
-      "action": "transfer",
-      "attribution": {
-        "agent_transfer": 1.0
-      },
-      "cycle_id": "fund-seed",
-      "evidence": [],
-      "instrument_id": "polymarket:strait-of-hormuz-traffic-returns-to-normal-by-december-31",
-      "label": "Strait of Hormuz traffic returns to normal by December 31?",
-      "note": "Carried over from the on-device agent's account at its entry price (strait-of-hormuz-traffic-returns-to-normal-by-december-31).",
-      "note_source": "facts",
-      "notional_usd": 261.5735,
-      "pair_key": null,
-      "price": 0.9099998879083838,
-      "purpose": "view",
-      "quantity": 287.443442,
-      "realized_pnl_usd": 0.0,
-      "side": "NO",
-      "ts": "2026-11-08T23:10:50.271479+00:00"
-    },
-    {
-      "action": "transfer",
-      "attribution": {
-        "agent_transfer": 1.0
-      },
-      "cycle_id": "fund-seed",
-      "evidence": [],
-      "instrument_id": "polymarket:will-delcy-rodrguez-be-the-leader-of-venezuela-end-of-2026",
-      "label": "Will Delcy Rodr\u00edguez be the leader of Venezuela end of 2026?",
-      "note": "Carried over from the on-device agent's account at its entry price (will-delcy-rodrguez-be-the-leader-of-venezuela-end-of-2026).",
-      "note_source": "facts",
-      "notional_usd": 1141.8962,
-      "pair_key": null,
-      "price": 0.939999984902656,
-      "purpose": "view",
-      "quantity": 1214.783211,
-      "realized_pnl_usd": 0.0,
-      "side": "NO",
-      "ts": "2026-11-08T23:10:50.271479+00:00"
-    },
-    {
-      "action": "transfer",
-      "attribution": {
-        "agent_transfer": 1.0
-      },
-      "cycle_id": "fund-seed",
-      "evidence": [],
-      "instrument_id": "polymarket:will-mojtaba-khamenei-be-head-of-state-in-iran-end-of-2026",
-      "label": "Will Mojtaba Khamenei be head of state in Iran end of 2026?",
-      "note": "Carried over from the on-device agent's account at its entry price (will-mojtaba-khamenei-be-head-of-state-in-iran-end-of-2026).",
-      "note_source": "facts",
-      "notional_usd": 498.702,
-      "pair_key": null,
-      "price": 0.057999995290470445,
-      "purpose": "view",
-      "quantity": 8598.311043,
       "realized_pnl_usd": 0.0,
       "side": "NO",
       "ts": "2026-11-08T23:10:50.271479+00:00"
