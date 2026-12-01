@@ -1427,7 +1427,7 @@
     "raw_skill_vs_market": -0.0049
   },
   "edge_model": "council",
-  "generated_at": "2026-12-01T07:18:21.647925+00:00",
+  "generated_at": "2026-12-01T08:18:41.118688+00:00",
   "knowledge_graph": {
     "domain_distribution": {
       "crypto": 10,
@@ -1542,7 +1542,7 @@
   "model": "council",
   "models_comparison": [
     {
-      "accuracy": 0.6967,
+      "accuracy": 0.7431,
       "by_horizon": [
         {
           "accuracy": 0.4286,
@@ -1560,85 +1560,85 @@
           "skill_vs_market": -0.1703
         },
         {
-          "accuracy": 0.6667,
+          "accuracy": 0.9091,
           "horizon": "14-30d",
-          "market_brier": 0.454,
-          "model_brier": 0.2918,
-          "n": 3,
-          "n_markets": 3,
+          "market_brier": 0.1329,
+          "model_brier": 0.0825,
+          "n": 11,
+          "n_markets": 4,
           "skill_ci_comparisons": 6,
-          "skill_ci_high": 0.4165,
-          "skill_ci_low": -0.0921,
-          "skill_ci_mean": 0.1622,
+          "skill_ci_high": 0.3302,
+          "skill_ci_low": -0.0826,
+          "skill_ci_mean": 0.1238,
           "skill_ci_method": "market_means_normal_bonferroni_v1",
           "skill_significant": false,
-          "skill_vs_market": 0.1622
+          "skill_vs_market": 0.0504
         },
         {
-          "accuracy": 0.6939,
+          "accuracy": 0.7321,
           "horizon": "7-14d",
-          "market_brier": 0.2306,
-          "model_brier": 0.2348,
-          "n": 49,
-          "n_markets": 8,
+          "market_brier": 0.2019,
+          "model_brier": 0.2057,
+          "n": 56,
+          "n_markets": 9,
           "skill_ci_comparisons": 6,
-          "skill_ci_high": 0.1785,
-          "skill_ci_low": -0.2607,
-          "skill_ci_mean": -0.0411,
+          "skill_ci_high": 0.1575,
+          "skill_ci_low": -0.2306,
+          "skill_ci_mean": -0.0366,
           "skill_ci_method": "market_means_normal_bonferroni_v1",
           "skill_significant": false,
-          "skill_vs_market": -0.0043
+          "skill_vs_market": -0.0038
         },
         {
-          "accuracy": 0.8333,
+          "accuracy": 0.8571,
           "horizon": "3-7d",
-          "market_brier": 0.0699,
-          "model_brier": 0.1063,
-          "n": 24,
-          "n_markets": 6,
-          "skill_ci_comparisons": 6,
-          "skill_ci_high": 0.1796,
-          "skill_ci_low": -0.2523,
-          "skill_ci_mean": -0.0364,
-          "skill_ci_method": "market_means_normal_bonferroni_v1",
-          "skill_significant": false,
-          "skill_vs_market": -0.0364
-        },
-        {
-          "accuracy": 0.7692,
-          "horizon": "1-3d",
-          "market_brier": 0.0964,
-          "model_brier": 0.147,
-          "n": 13,
+          "market_brier": 0.06,
+          "model_brier": 0.0912,
+          "n": 28,
           "n_markets": 7,
           "skill_ci_comparisons": 6,
-          "skill_ci_high": 0.1869,
-          "skill_ci_low": -0.3584,
-          "skill_ci_mean": -0.0858,
+          "skill_ci_high": 0.1518,
+          "skill_ci_low": -0.2142,
+          "skill_ci_mean": -0.0312,
           "skill_ci_method": "market_means_normal_bonferroni_v1",
           "skill_significant": false,
-          "skill_vs_market": -0.0506
+          "skill_vs_market": -0.0312
         },
         {
-          "accuracy": 0.8333,
-          "horizon": "<1d",
-          "market_brier": 0.0558,
-          "model_brier": 0.0771,
-          "n": 12,
-          "n_markets": 11,
+          "accuracy": 0.8,
+          "horizon": "1-3d",
+          "market_brier": 0.0836,
+          "model_brier": 0.1274,
+          "n": 15,
+          "n_markets": 8,
           "skill_ci_comparisons": 6,
-          "skill_ci_high": 0.0608,
-          "skill_ci_low": -0.0667,
-          "skill_ci_mean": -0.003,
+          "skill_ci_high": 0.1628,
+          "skill_ci_low": -0.3129,
+          "skill_ci_mean": -0.0751,
           "skill_ci_method": "market_means_normal_bonferroni_v1",
           "skill_significant": false,
-          "skill_vs_market": -0.0213
+          "skill_vs_market": -0.0438
+        },
+        {
+          "accuracy": 0.8462,
+          "horizon": "<1d",
+          "market_brier": 0.0515,
+          "model_brier": 0.0711,
+          "n": 13,
+          "n_markets": 12,
+          "skill_ci_comparisons": 6,
+          "skill_ci_high": 0.0555,
+          "skill_ci_low": -0.0609,
+          "skill_ci_mean": -0.0027,
+          "skill_ci_method": "market_means_normal_bonferroni_v1",
+          "skill_significant": false,
+          "skill_vs_market": -0.0197
         }
       ],
       "model": "qwen3.5-9b-selfhosted",
-      "model_brier": 0.232,
-      "n_markets_resolved": 19,
-      "n_snapshots_resolved": 122,
+      "model_brier": 0.1969,
+      "n_markets_resolved": 20,
+      "n_snapshots_resolved": 144,
       "paper_pnl": {
         "bets": [
           {
@@ -2115,12 +2115,37 @@
             "stake_edge": 0.009,
             "stake_flat": 1.0,
             "win": true
+          },
+          {
+            "calibrated_model_probability": 0.2179,
+            "category": "Other",
+            "domain": "geopolitics",
+            "edge": 0.115,
+            "fee_edge": 0.0011,
+            "fee_flat": 0.0098,
+            "ident": "us-announces-end-of-iranian-blockade-by-november-30-2026",
+            "in_validated": false,
+            "market_probability": 0.195,
+            "market_url": "https://polymarket.com/market/us-announces-end-of-iranian-blockade-by-november-30-2026",
+            "model": "qwen3.5-9b-selfhosted",
+            "model_probability": 0.08,
+            "outcome": 0,
+            "platform": "Polymarket",
+            "profit_edge": 0.0267,
+            "profit_flat": 0.2325,
+            "question": "US announces end of Iranian blockade by November 30, 2026?",
+            "resolved_ts": "2026-12-01T08:12:34.190436+00:00",
+            "side": "NO",
+            "snapshot_ts": "2026-11-09T17:28:43.127430+00:00",
+            "stake_edge": 0.115,
+            "stake_flat": 1.0,
+            "win": true
           }
         ],
         "disclaimer": "Hypothetical/paper, net of venue trading fees (Kalshi & Polymarket category-based taker fees; 0% maker/geopolitics). Excludes slippage/liquidity unless configured. Signal check, not live PnL.",
         "flat": {
-          "compound_bankroll": 8158.484874,
-          "compound_return": -0.1842,
+          "compound_bankroll": 8344.836822,
+          "compound_return": -0.1655,
           "equity_curve": [
             -1.0362,
             -0.9683,
@@ -2140,7 +2165,8 @@
             -4.1902,
             -3.7208,
             -3.6224,
-            -3.531
+            -3.531,
+            -3.2985
           ],
           "equity_curve_ts": [
             "2026-11-08T23:44:14.351432+00:00",
@@ -2161,29 +2187,31 @@
             "2026-12-01T06:15:00.732760+00:00",
             "2026-12-01T06:15:00.736195+00:00",
             "2026-12-01T06:15:00.760381+00:00",
-            "2026-12-01T07:12:34.331555+00:00"
+            "2026-12-01T07:12:34.331555+00:00",
+            "2026-12-01T08:12:34.190436+00:00"
           ],
-          "fees": 0.3654,
+          "fees": 0.3752,
           "growth_curve": [
-            9454.605263,
-            9488.399147,
-            8968.856858,
-            9000.138681,
-            8514.48646,
-            8575.704338,
-            8680.63757,
-            8847.653194,
-            8360.33377,
-            7905.685619,
-            7488.681507,
-            7092.270122,
-            6709.511502,
-            6910.370007,
-            7321.041525,
-            7882.835133,
-            8077.59813,
-            8119.398584,
-            8158.484874
+            9481.875,
+            9514.071787,
+            9019.171179,
+            9049.055624,
+            8585.17841,
+            8643.818245,
+            8744.296592,
+            8904.124996,
+            8438.216656,
+            8002.277288,
+            7601.283173,
+            7219.029845,
+            6848.910184,
+            7043.690202,
+            7441.354987,
+            7983.829765,
+            8171.225145,
+            8211.395859,
+            8248.948559,
+            8344.836822
           ],
           "growth_curve_ts": [
             "2026-11-08T23:44:14.351432+00:00",
@@ -2204,17 +2232,18 @@
             "2026-12-01T06:15:00.732760+00:00",
             "2026-12-01T06:15:00.736195+00:00",
             "2026-12-01T06:15:00.760381+00:00",
-            "2026-12-01T07:12:34.331555+00:00"
+            "2026-12-01T07:12:34.331555+00:00",
+            "2026-12-01T08:12:34.190436+00:00"
           ],
-          "n_bets": 19,
-          "pnl": -3.531,
-          "roi": -0.1858,
-          "total_staked": 19.0,
-          "win_rate": 0.5789
+          "n_bets": 20,
+          "pnl": -3.2985,
+          "roi": -0.1649,
+          "total_staked": 20.0,
+          "win_rate": 0.6
         },
         "growth_1pct": {
-          "compound_bankroll": 9646.963989,
-          "compound_return": -0.0353,
+          "compound_bankroll": 9669.391832,
+          "compound_return": -0.0331,
           "equity_curve": [
             -103.625,
             -96.9041,
@@ -2234,7 +2263,8 @@
             -416.3081,
             -371.3187,
             -361.8515,
-            -353.036
+            -353.036,
+            -330.6082
           ],
           "equity_curve_ts": [
             "2026-11-08T23:44:14.351432+00:00",
@@ -2255,9 +2285,10 @@
             "2026-12-01T06:15:00.732760+00:00",
             "2026-12-01T06:15:00.736195+00:00",
             "2026-12-01T06:15:00.760381+00:00",
-            "2026-12-01T07:12:34.331555+00:00"
+            "2026-12-01T07:12:34.331555+00:00",
+            "2026-12-01T08:12:34.190436+00:00"
           ],
-          "fees": 35.3323,
+          "fees": 36.2729,
           "growth_curve": [
             9896.375,
             9903.095854,
@@ -2277,7 +2308,8 @@
             9583.691898,
             9628.681324,
             9638.148472,
-            9646.963989
+            9646.963989,
+            9669.391832
           ],
           "growth_curve_ts": [
             "2026-11-08T23:44:14.351432+00:00",
@@ -2298,17 +2330,18 @@
             "2026-12-01T06:15:00.732760+00:00",
             "2026-12-01T06:15:00.736195+00:00",
             "2026-12-01T06:15:00.760381+00:00",
-            "2026-12-01T07:12:34.331555+00:00"
+            "2026-12-01T07:12:34.331555+00:00",
+            "2026-12-01T08:12:34.190436+00:00"
           ],
-          "n_bets": 19,
-          "pnl": -353.036,
-          "roi": -0.1925,
-          "total_staked": 1833.8894,
-          "win_rate": 0.5789
+          "n_bets": 20,
+          "pnl": -330.6082,
+          "roi": -0.1713,
+          "total_staked": 1930.359,
+          "win_rate": 0.6
         },
         "growth_2pct": {
-          "compound_bankroll": 9294.583254,
-          "compound_return": -0.0705,
+          "compound_bankroll": 9337.800468,
+          "compound_return": -0.0662,
           "equity_curve": [
             -207.25,
             -193.949,
@@ -2328,7 +2361,8 @@
             -826.722,
             -740.5964,
             -722.3883,
-            -705.4167
+            -705.4167,
+            -662.1995
           ],
           "equity_curve_ts": [
             "2026-11-08T23:44:14.351432+00:00",
@@ -2349,9 +2383,10 @@
             "2026-12-01T06:15:00.732760+00:00",
             "2026-12-01T06:15:00.736195+00:00",
             "2026-12-01T06:15:00.760381+00:00",
-            "2026-12-01T07:12:34.331555+00:00"
+            "2026-12-01T07:12:34.331555+00:00",
+            "2026-12-01T08:12:34.190436+00:00"
           ],
-          "fees": 68.3243,
+          "fees": 70.1367,
           "growth_curve": [
             9792.75,
             9806.050959,
@@ -2371,7 +2406,8 @@
             9173.278037,
             9259.403617,
             9277.611748,
-            9294.583254
+            9294.583254,
+            9337.800468
           ],
           "growth_curve_ts": [
             "2026-11-08T23:44:14.351432+00:00",
@@ -2392,13 +2428,14 @@
             "2026-12-01T06:15:00.732760+00:00",
             "2026-12-01T06:15:00.736195+00:00",
             "2026-12-01T06:15:00.760381+00:00",
-            "2026-12-01T07:12:34.331555+00:00"
+            "2026-12-01T07:12:34.331555+00:00",
+            "2026-12-01T08:12:34.190436+00:00"
           ],
-          "n_bets": 19,
-          "pnl": -705.4167,
-          "roi": -0.1993,
-          "total_staked": 3539.5446,
-          "win_rate": 0.5789
+          "n_bets": 20,
+          "pnl": -662.1995,
+          "roi": -0.1778,
+          "total_staked": 3725.4362,
+          "win_rate": 0.6
         },
         "half_kelly": {
           "compound_bankroll": 7059.208498,
@@ -2584,9 +2621,9 @@
           "win_rate": 0.7
         }
       },
-      "paper_roi": -0.1858,
+      "paper_roi": -0.1649,
       "paper_roi_smart": 0.1256,
-      "skill_vs_market": -0.0417
+      "skill_vs_market": -0.0349
     },
     {
       "accuracy": 0.8395,
