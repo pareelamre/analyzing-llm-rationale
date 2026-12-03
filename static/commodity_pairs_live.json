@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-02T04:47:30.752443+00:00",
- "data_through": "2026-12-01",
+ "generated_at": "2026-12-03T05:23:18.441804+00:00",
+ "data_through": "2026-12-02",
  "source": "Upstox (MCX front-month futures), FRED (Brent, WTI and Henry Hub spot) and the fawazahmed0 currency API (gold, platinum and the rupee); long view from IMF monthly metals (FRED) and the World Bank Pink Sheet (gold, silver, platinum; CC BY 4.0)",
  "rule": {
   "hedge_window": 250,
@@ -180,9 +180,9 @@
    "timing_filter": "waiting for the ratio to turn toward normal did not help on 1985-2004"
   },
   "live": {
-   "trades": 4,
+   "trades": 5,
    "closed": 1,
-   "open": 3,
+   "open": 4,
    "avg_return": 0.07173,
    "win_rate": 1.0
   },
@@ -226,6 +226,16 @@
     "exit_date": null,
     "sessions": null,
     "return": null
+   },
+   {
+    "pair": "brent-wti",
+    "entry_date": "2026-12-01",
+    "entry_z": 1.523,
+    "side": -1,
+    "status": "open",
+    "exit_date": null,
+    "sessions": null,
+    "return": null
    }
   ]
  },
@@ -239,23 +249,22 @@
    ],
    "why": "The gold-silver ratio, the most watched precious-metals spread.",
    "source": "india",
-   "sessions": 133,
+   "sessions": 134,
    "data_from": "2026-05-14",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "short_history": true,
    "early": false,
-   "ratio": 81.299551,
-   "usual_ratio": 83.644545,
+   "ratio": 80.200432,
+   "usual_ratio": 82.077041,
    "to_usual": {
-    "a": 0.02884,
-    "b": -0.06221
+    "a": 0.0234,
+    "b": -0.0507
    },
-   "beta": 0.4427,
+   "beta": 0.4446,
    "hedge": "regression",
-   "z": -2.042,
-   "z_ratio": 1.461,
+   "z": -1.628,
+   "z_ratio": 1.266,
    "z_recent": [
-    0.234,
     -0.109,
     0.838,
     0.759,
@@ -314,16 +323,17 @@
     -1.751,
     -1.417,
     -1.555,
-    -2.042
+    -2.042,
+    -1.628
    ],
    "stretched": false,
    "rich": null,
    "cheap": null,
-   "unconfirmed": true,
-   "eg_t": -2.355,
+   "unconfirmed": false,
+   "eg_t": -2.409,
    "eg_crit_5pct": -3.383,
    "cointegrated": false,
-   "half_life": 8.5,
+   "half_life": 8.4,
    "replay": {
     "signals": 2,
     "closed": 2,
@@ -360,14 +370,14 @@
    "long_run": {
     "source": "World Bank Pink Sheet monthly prices",
     "data_from": "1960-01",
-    "data_to": "2026-10",
+    "data_to": "2026-11",
     "window_months": 120,
-    "ratio": 84.3175,
-    "usual": 79.9121,
+    "ratio": 82.0646,
+    "usual": 79.9952,
     "low": 51.6069,
     "high": 111.457,
-    "z": 0.444,
-    "percentile": 0.617,
+    "z": 0.212,
+    "percentile": 0.533,
     "extreme": false,
     "analogues": null,
     "story": null,
@@ -563,7 +573,7 @@
       "usual": 80.6397,
       "z": -4.11,
       "after_12m": null,
-      "months_to_normal": null,
+      "months_to_normal": 10,
       "settled": false,
       "story": null
      }
@@ -571,11 +581,11 @@
     "tide": "away"
    },
    "relative_value": {
-    "z": 0.444,
+    "z": 0.212,
     "entry_z": 1.5,
-    "percentile": 0.617,
-    "ratio": 84.3175,
-    "usual": 79.9121,
+    "percentile": 0.533,
+    "ratio": 82.0646,
+    "usual": 79.9952,
     "window_months": 120,
     "rich": null,
     "cheap": null,
@@ -612,26 +622,22 @@
    ],
    "why": "The benchmark crude spread between the North Sea and US grades.",
    "source": "international",
-   "sessions": 399,
-   "data_from": "2025-04-11",
-   "date": "2026-11-24",
+   "sessions": 402,
+   "data_from": "2025-04-14",
+   "date": "2026-12-01",
    "short_history": false,
    "early": false,
-   "ratio": 1.116245,
-   "usual_ratio": 1.137349,
+   "ratio": 1.133303,
+   "usual_ratio": 1.149045,
    "to_usual": {
-    "a": 0.01891,
-    "b": -0.01717
+    "a": 0.01389,
+    "b": -0.01266
    },
-   "beta": 1.0813,
+   "beta": 1.0825,
    "hedge": "regression",
-   "z": -0.216,
-   "z_ratio": -0.364,
+   "z": -0.162,
+   "z_ratio": -0.261,
    "z_recent": [
-    -0.085,
-    0.118,
-    0.71,
-    1.051,
     1.486,
     1.39,
     2.09,
@@ -687,13 +693,17 @@
     -0.441,
     -0.85,
     -0.155,
-    -0.216
+    -0.216,
+    0.028,
+    0.543,
+    0.535,
+    -0.162
    ],
    "stretched": false,
    "rich": null,
    "cheap": null,
    "unconfirmed": false,
-   "eg_t": -3.832,
+   "eg_t": -3.856,
    "eg_crit_5pct": -3.362,
    "cointegrated": true,
    "half_life": 5.8,
@@ -701,42 +711,42 @@
     "signals": 11,
     "closed": 11,
     "reverted": 0.727,
-    "avg_return": 0.01632,
-    "total_return": 0.1795,
+    "avg_return": 0.01631,
+    "total_return": 0.1794,
     "win_rate": 0.818
    },
    "replay_signals": [
     {
      "entry_date": "2025-08-22",
-     "entry_z": 2.326,
+     "entry_z": 2.354,
      "status": "reverted",
      "exit_date": "2025-09-04",
      "sessions": 7,
-     "spread_return": 0.010302
+     "spread_return": 0.010239
     },
     {
      "entry_date": "2025-09-09",
-     "entry_z": 3.131,
+     "entry_z": 3.159,
      "status": "timed_out",
      "exit_date": "2025-10-07",
      "sessions": 20,
-     "spread_return": 0.001175
+     "spread_return": 0.001139
     },
     {
      "entry_date": "2025-11-10",
-     "entry_z": -2.202,
+     "entry_z": -2.203,
      "status": "reverted",
      "exit_date": "2025-11-18",
      "sessions": 5,
-     "spread_return": 0.008707
+     "spread_return": 0.008681
     },
     {
      "entry_date": "2025-11-24",
-     "entry_z": 2.21,
+     "entry_z": 2.222,
      "status": "reverted",
      "exit_date": "2025-12-04",
      "sessions": 7,
-     "spread_return": 0.009209
+     "spread_return": 0.00921
     },
     {
      "entry_date": "2026-01-09",
@@ -744,23 +754,23 @@
      "status": "timed_out",
      "exit_date": "2026-02-09",
      "sessions": 20,
-     "spread_return": -0.009768
+     "spread_return": -0.00974
     },
     {
      "entry_date": "2026-03-09",
-     "entry_z": -2.278,
+     "entry_z": -2.285,
      "status": "reverted",
      "exit_date": "2026-03-13",
      "sessions": 4,
-     "spread_return": 0.027084
+     "spread_return": 0.027074
     },
     {
      "entry_date": "2026-03-18",
-     "entry_z": 4.7,
+     "entry_z": 4.697,
      "status": "reverted",
      "exit_date": "2026-04-17",
      "sessions": 20,
-     "spread_return": 0.033553
+     "spread_return": 0.033535
     },
     {
      "entry_date": "2026-05-07",
@@ -800,22 +810,39 @@
     "us_backtest": 0.00352,
     "prior_signals": 20,
     "mcx_signals": 11,
-    "mcx_avg": 0.01632
+    "mcx_avg": 0.01631
    },
    "long_run": {
     "source": "FRED daily spot prices, monthly averages",
     "data_from": "1997-01",
     "data_to": "2026-11",
     "window_months": 120,
-    "ratio": 1.1161,
-    "usual": 1.0704,
+    "ratio": 1.1343,
+    "usual": 1.0706,
     "low": 0.956,
     "high": 1.2142,
-    "z": 1.099,
-    "percentile": 0.875,
-    "extreme": false,
-    "analogues": null,
-    "story": null,
+    "z": 1.523,
+    "percentile": 0.908,
+    "extreme": true,
+    "analogues": {
+     "months": 40,
+     "back_3m": 0.579,
+     "median_3m": 0.0191,
+     "back_12m": 0.75,
+     "median_12m": 0.0448
+    },
+    "story": {
+     "side": "high",
+     "from": "2026-03",
+     "to": null,
+     "driver": "temporary",
+     "cause": "The Strait of Hormuz closure from March 2026, and later the Iran conflict and tanker attacks, added a shipping-risk premium to seaborne Brent over inland WTI.",
+     "ended": null,
+     "sources": [
+      "IMF, World Economic Outlook, Oct 2026",
+      "Rigzone, Oct 2026: analysts look at the WTI-Brent spread"
+     ]
+    },
     "episodes": [
      {
       "side": "high",
@@ -937,17 +964,17 @@
     "tide": "away"
    },
    "relative_value": {
-    "z": 1.099,
+    "z": 1.523,
     "entry_z": 1.5,
-    "percentile": 0.875,
-    "ratio": 1.1161,
-    "usual": 1.0704,
+    "percentile": 0.908,
+    "ratio": 1.1343,
+    "usual": 1.0706,
     "window_months": 120,
     "rich": "Brent",
     "cheap": "WTI",
-    "side": null,
-    "driver": null,
-    "signal": false,
+    "side": -1,
+    "driver": "temporary",
+    "signal": true,
     "held_back": null,
     "expected": {
      "per_trade": 0.04504,
@@ -962,11 +989,15 @@
      "avg_return": 0.0302
     },
     "live": {
-     "trades": 0,
+     "trades": 1,
      "closed": 0,
-     "open": 0
+     "open": 1
     },
-    "open_trade": null
+    "open_trade": {
+     "entry_date": "2026-12-01",
+     "entry_z": 1.523,
+     "side": -1
+    }
    }
   },
   {
@@ -978,26 +1009,22 @@
    ],
    "why": "The oil-gas ratio: energy priced as liquid fuel against gas.",
    "source": "international",
-   "sessions": 403,
-   "data_from": "2025-04-11",
-   "date": "2026-11-24",
+   "sessions": 406,
+   "data_from": "2025-04-14",
+   "date": "2026-12-01",
    "short_history": false,
    "early": false,
-   "ratio": 24.921212,
-   "usual_ratio": 32.637888,
+   "ratio": 27.617834,
+   "usual_ratio": 32.235609,
    "to_usual": {
-    "a": 0.30964,
-    "b": -0.23643
+    "a": 0.1672,
+    "b": -0.14325
    },
    "beta": 1.0,
    "hedge": "ratio",
-   "z": -2.204,
-   "z_ratio": -2.204,
+   "z": -1.152,
+   "z_ratio": -1.152,
    "z_recent": [
-    0.9,
-    0.996,
-    0.835,
-    0.903,
     1.049,
     1.463,
     1.939,
@@ -1053,28 +1080,32 @@
     -2.059,
     -1.864,
     -2.351,
-    -2.204
+    -2.204,
+    -1.913,
+    -1.878,
+    -1.437,
+    -1.152
    ],
-   "stretched": true,
-   "rich": "Natural gas",
-   "cheap": "WTI",
+   "stretched": false,
+   "rich": null,
+   "cheap": null,
    "unconfirmed": false,
-   "eg_t": -2.548,
+   "eg_t": -2.75,
    "eg_crit_5pct": -3.362,
    "cointegrated": false,
-   "half_life": 14.3,
+   "half_life": 13.1,
    "replay": {
     "signals": 7,
     "closed": 7,
-    "reverted": 0.714,
-    "avg_return": 0.10599,
-    "total_return": 0.7419,
-    "win_rate": 1.0
+    "reverted": 0.571,
+    "avg_return": 0.08292,
+    "total_return": 0.5805,
+    "win_rate": 0.857
    },
    "replay_signals": [
     {
      "entry_date": "2025-06-06",
-     "entry_z": 2.413,
+     "entry_z": 2.425,
      "status": "reverted",
      "exit_date": "2025-06-09",
      "sessions": 1,
@@ -1082,27 +1113,27 @@
     },
     {
      "entry_date": "2025-06-11",
-     "entry_z": 2.503,
+     "entry_z": 2.514,
      "status": "reverted",
      "exit_date": "2025-06-25",
      "sessions": 9,
      "spread_return": 0.108438
     },
     {
-     "entry_date": "2025-10-21",
-     "entry_z": -2.141,
+     "entry_date": "2025-10-02",
+     "entry_z": -2.015,
      "status": "timed_out",
-     "exit_date": "2025-11-19",
+     "exit_date": "2025-10-31",
      "sessions": 20,
-     "spread_return": 0.012861
+     "spread_return": 0.003107
     },
     {
-     "entry_date": "2025-11-20",
-     "entry_z": -2.165,
-     "status": "reverted",
-     "exit_date": "2025-12-16",
-     "sessions": 16,
-     "spread_return": 0.009597
+     "entry_date": "2025-11-06",
+     "entry_z": -2.446,
+     "status": "timed_out",
+     "exit_date": "2025-12-09",
+     "sessions": 20,
+     "spread_return": -0.142118
     },
     {
      "entry_date": "2026-01-22",
@@ -1130,23 +1161,23 @@
     }
    ],
    "expected": {
-    "per_signal": 0.03305,
+    "per_signal": 0.02707,
     "us_backtest": 0.00752,
     "prior_signals": 20,
     "mcx_signals": 7,
-    "mcx_avg": 0.10599
+    "mcx_avg": 0.08292
    },
    "long_run": {
     "source": "FRED daily spot prices, monthly averages",
     "data_from": "1997-01",
     "data_to": "2026-11",
     "window_months": 120,
-    "ratio": 24.8445,
-    "usual": 21.4391,
+    "ratio": 27.5451,
+    "usual": 21.4349,
     "low": 7.7789,
     "high": 54.4394,
-    "z": 0.425,
-    "percentile": 0.708,
+    "z": 0.724,
+    "percentile": 0.75,
     "extreme": false,
     "analogues": null,
     "story": null,
@@ -1316,14 +1347,14 @@
     "tide": "away"
    },
    "relative_value": {
-    "z": 0.425,
+    "z": 0.724,
     "entry_z": 0.85,
-    "percentile": 0.708,
-    "ratio": 24.8445,
-    "usual": 21.4391,
+    "percentile": 0.75,
+    "ratio": 27.5451,
+    "usual": 21.4349,
     "window_months": 120,
-    "rich": null,
-    "cheap": null,
+    "rich": "WTI",
+    "cheap": "Natural gas",
     "side": null,
     "driver": null,
     "signal": false,
@@ -1359,23 +1390,22 @@
    ],
    "why": "The copper-gold ratio, read as growth against safety.",
    "source": "india",
-   "sessions": 109,
+   "sessions": 110,
    "data_from": "2026-07-01",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "short_history": true,
    "early": false,
    "ratio": 9.3e-05,
-   "usual_ratio": 9.7e-05,
+   "usual_ratio": 9.6e-05,
    "to_usual": {
-    "a": 0.04082,
-    "b": -0.0563
+    "a": 0.03444,
+    "b": -0.04733
    },
-   "beta": 0.6905,
+   "beta": 0.6984,
    "hedge": "regression",
-   "z": -1.402,
-   "z_ratio": 0.343,
+   "z": -1.186,
+   "z_ratio": 0.266,
    "z_recent": [
-    2.01,
     2.264,
     0.276,
     0.46,
@@ -1434,16 +1464,17 @@
     -2.785,
     -1.964,
     -2.029,
-    -1.402
+    -1.402,
+    -1.186
    ],
    "stretched": false,
    "rich": null,
    "cheap": null,
    "unconfirmed": false,
-   "eg_t": -2.039,
+   "eg_t": -2.102,
    "eg_crit_5pct": -3.393,
    "cointegrated": false,
-   "half_life": 10.3,
+   "half_life": 10.1,
    "replay": {
     "signals": 0,
     "closed": 0
@@ -1461,11 +1492,11 @@
     "data_from": "1992-01",
     "data_to": "2026-10",
     "window_months": 120,
-    "ratio": 3.5052,
+    "ratio": 3.5004,
     "usual": 4.1455,
     "low": 2.5799,
     "high": 5.5314,
-    "z": -0.777,
+    "z": -0.783,
     "percentile": 0.25,
     "extreme": false,
     "analogues": null,
@@ -1540,10 +1571,10 @@
     "tide": "toward"
    },
    "relative_value": {
-    "z": -0.777,
+    "z": -0.783,
     "entry_z": 1.5,
     "percentile": 0.25,
-    "ratio": 3.5052,
+    "ratio": 3.5004,
     "usual": 4.1455,
     "window_months": 120,
     "rich": "Gold",
@@ -1581,23 +1612,22 @@
    ],
    "why": "Monetary against industrial precious metal.",
    "source": "international",
-   "sessions": 309,
+   "sessions": 310,
    "data_from": "2025-08-15",
-   "date": "2026-12-01",
-   "short_history": true,
+   "date": "2026-12-02",
+   "short_history": false,
    "early": false,
-   "ratio": 2.742513,
-   "usual_ratio": 2.807369,
+   "ratio": 2.735186,
+   "usual_ratio": 2.781391,
    "to_usual": {
-    "a": 0.02365,
-    "b": -0.04634
+    "a": 0.01689,
+    "b": -0.03338
    },
-   "beta": 0.4926,
+   "beta": 0.4934,
    "hedge": "regression",
-   "z": -1.471,
-   "z_ratio": 1.407,
+   "z": -1.06,
+   "z_ratio": 1.308,
    "z_recent": [
-    0.174,
     -0.552,
     -0.974,
     -0.353,
@@ -1656,13 +1686,14 @@
     -1.822,
     -1.801,
     -1.387,
-    -1.471
+    -1.471,
+    -1.06
    ],
    "stretched": false,
    "rich": null,
    "cheap": null,
    "unconfirmed": false,
-   "eg_t": -2.445,
+   "eg_t": -2.449,
    "eg_crit_5pct": -3.362,
    "cointegrated": false,
    "half_life": 14.1,
@@ -1702,14 +1733,14 @@
    "long_run": {
     "source": "World Bank Pink Sheet monthly prices",
     "data_from": "1960-01",
-    "data_to": "2026-10",
+    "data_to": "2026-11",
     "window_months": 120,
-    "ratio": 2.7538,
-    "usual": 1.884,
+    "ratio": 2.7386,
+    "usual": 1.8954,
     "low": 1.2242,
     "high": 3.3765,
-    "z": 1.563,
-    "percentile": 0.95,
+    "z": 1.517,
+    "percentile": 0.942,
     "extreme": true,
     "analogues": {
      "months": 160,
@@ -1854,11 +1885,11 @@
     "tide": "away"
    },
    "relative_value": {
-    "z": 1.563,
+    "z": 1.517,
     "entry_z": 1.5,
-    "percentile": 0.95,
-    "ratio": 2.7538,
-    "usual": 1.884,
+    "percentile": 0.942,
+    "ratio": 2.7386,
+    "usual": 1.8954,
     "window_months": 120,
     "rich": "Gold",
     "cheap": "Platinum",
@@ -1899,21 +1930,21 @@
    ],
    "why": "The two largest base metals, substitutes in wiring and cable.",
    "source": "india",
-   "sessions": 64,
+   "sessions": 65,
    "data_from": "2026-09-01",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "short_history": true,
    "early": false,
-   "ratio": 3.86072,
-   "usual_ratio": 4.048424,
+   "ratio": 3.894495,
+   "usual_ratio": 4.050605,
    "to_usual": {
-    "a": 0.04862,
-    "b": -0.03651
+    "a": 0.04008,
+    "b": -0.02975
    },
-   "beta": 1.2764,
+   "beta": 1.3013,
    "hedge": "regression",
-   "z": -1.0,
-   "z_ratio": -1.398,
+   "z": -0.827,
+   "z_ratio": -1.19,
    "z_recent": [
     0.231,
     0.193,
@@ -1959,16 +1990,17 @@
     -2.123,
     -1.258,
     -1.193,
-    -1.0
+    -1.0,
+    -0.827
    ],
    "stretched": false,
    "rich": null,
    "cheap": null,
    "unconfirmed": false,
-   "eg_t": -1.005,
-   "eg_crit_5pct": -3.433,
+   "eg_t": -1.093,
+   "eg_crit_5pct": -3.432,
    "cointegrated": false,
-   "half_life": 18.8,
+   "half_life": 17.4,
    "replay": {
     "signals": 1,
     "closed": 1,
@@ -1999,12 +2031,12 @@
     "data_from": "1992-01",
     "data_to": "2026-10",
     "window_months": 120,
-    "ratio": 4.2161,
+    "ratio": 4.253,
     "usual": 3.5379,
     "low": 2.9245,
     "high": 4.7398,
-    "z": 1.709,
-    "percentile": 0.958,
+    "z": 1.794,
+    "percentile": 0.967,
     "extreme": true,
     "analogues": {
      "months": 77,
@@ -2079,10 +2111,10 @@
     "tide": "away"
    },
    "relative_value": {
-    "z": 1.709,
+    "z": 1.794,
     "entry_z": 1.5,
-    "percentile": 0.958,
-    "ratio": 4.2161,
+    "percentile": 0.967,
+    "ratio": 4.253,
     "usual": 3.5379,
     "window_months": 120,
     "rich": "Copper",
@@ -2124,21 +2156,21 @@
    ],
    "why": "Mined together and traded as a classic base-metal pair.",
    "source": "india",
-   "sessions": 46,
+   "sessions": 47,
    "data_from": "2026-09-10",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "short_history": true,
    "early": true,
-   "ratio": 1.9163,
-   "usual_ratio": 1.936909,
+   "ratio": 1.904442,
+   "usual_ratio": 1.941422,
    "to_usual": {
-    "a": 0.01075,
-    "b": -0.00539
+    "a": 0.01942,
+    "b": -0.00943
    },
-   "beta": 1.9799,
+   "beta": 2.0292,
    "hedge": "regression",
-   "z": -0.532,
-   "z_ratio": -1.118,
+   "z": -0.957,
+   "z_ratio": -1.354,
    "z_recent": [
     0.904,
     1.471,
@@ -2166,14 +2198,15 @@
     -1.956,
     -1.535,
     -0.675,
-    -0.532
+    -0.532,
+    -0.957
    ],
    "stretched": false,
    "rich": null,
    "cheap": null,
    "unconfirmed": false,
-   "eg_t": -4.427,
-   "eg_crit_5pct": -3.472,
+   "eg_t": -4.468,
+   "eg_crit_5pct": -3.469,
    "cointegrated": true,
    "half_life": 1.1,
    "replay": {
@@ -2193,11 +2226,11 @@
     "data_from": "1992-01",
     "data_to": "2026-10",
     "window_months": 120,
-    "ratio": 2.0014,
+    "ratio": 1.989,
     "usual": 1.3696,
     "low": 1.0975,
     "high": 2.146,
-    "z": 2.604,
+    "z": 2.561,
     "percentile": 0.975,
     "extreme": true,
     "analogues": {
@@ -2366,10 +2399,10 @@
     "tide": "away"
    },
    "relative_value": {
-    "z": 2.604,
+    "z": 2.561,
     "entry_z": 1.5,
     "percentile": 0.975,
-    "ratio": 2.0014,
+    "ratio": 1.989,
     "usual": 1.3696,
     "window_months": 120,
     "rich": "Zinc",
@@ -2411,21 +2444,21 @@
    ],
    "why": "Construction and manufacturing demand on both legs.",
    "source": "india",
-   "sessions": 59,
+   "sessions": 60,
    "data_from": "2026-09-08",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "short_history": true,
-   "early": true,
-   "ratio": 3.148614,
-   "usual_ratio": 3.337569,
+   "early": false,
+   "ratio": 3.213724,
+   "usual_ratio": 3.319766,
    "to_usual": {
-    "a": 0.06001,
-    "b": -0.02736
+    "a": 0.033,
+    "b": -0.01507
    },
-   "beta": 2.1011,
+   "beta": 2.1383,
    "hedge": "regression",
-   "z": -1.218,
-   "z_ratio": -1.876,
+   "z": -0.682,
+   "z_ratio": -1.468,
    "z_recent": [
     1.413,
     1.14,
@@ -2466,16 +2499,17 @@
     -1.368,
     -1.113,
     -1.557,
-    -1.218
+    -1.218,
+    -0.682
    ],
    "stretched": false,
    "rich": null,
    "cheap": null,
    "unconfirmed": false,
-   "eg_t": -1.491,
-   "eg_crit_5pct": -3.441,
+   "eg_t": -1.707,
+   "eg_crit_5pct": -3.44,
    "cointegrated": false,
-   "half_life": 7.9,
+   "half_life": 6.8,
    "replay": {
     "signals": 1,
     "closed": 1,
@@ -2506,12 +2540,12 @@
     "data_from": "1992-01",
     "data_to": "2026-10",
     "window_months": 120,
-    "ratio": 3.2835,
+    "ratio": 3.3514,
     "usual": 2.8133,
     "low": 1.9832,
     "high": 4.0498,
-    "z": 0.783,
-    "percentile": 0.692,
+    "z": 0.887,
+    "percentile": 0.75,
     "extreme": false,
     "analogues": null,
     "story": null,
@@ -2590,10 +2624,10 @@
     "tide": "away"
    },
    "relative_value": {
-    "z": 0.783,
+    "z": 0.887,
     "entry_z": 1.5,
-    "percentile": 0.692,
-    "ratio": 3.2835,
+    "percentile": 0.75,
+    "ratio": 3.3514,
     "usual": 2.8133,
     "window_months": 120,
     "rich": "Copper",
@@ -2631,21 +2665,21 @@
    ],
    "why": "Battery and steel demand against the broad industrial metal.",
    "source": "india",
-   "sessions": 62,
+   "sessions": 63,
    "data_from": "2026-08-28",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "short_history": true,
    "early": false,
-   "ratio": 1.276671,
-   "usual_ratio": 1.253747,
+   "ratio": 1.256309,
+   "usual_ratio": 1.23971,
    "to_usual": {
-    "a": -0.01796,
-    "b": 0.04886
+    "a": -0.01321,
+    "b": 0.03606
    },
-   "beta": 0.3798,
+   "beta": 0.3754,
    "hedge": "regression",
-   "z": 0.608,
-   "z_ratio": 2.008,
+   "z": 0.466,
+   "z_ratio": 1.67,
    "z_recent": [
     -1.643,
     -1.73,
@@ -2689,14 +2723,15 @@
     0.406,
     0.25,
     0.161,
-    0.608
+    0.608,
+    0.466
    ],
    "stretched": false,
    "rich": null,
    "cheap": null,
    "unconfirmed": false,
-   "eg_t": -2.056,
-   "eg_crit_5pct": -3.436,
+   "eg_t": -2.097,
+   "eg_crit_5pct": -3.435,
    "cointegrated": false,
    "half_life": 5.9,
    "replay": {
@@ -2729,11 +2764,11 @@
     "data_from": "1992-01",
     "data_to": "2026-10",
     "window_months": 120,
-    "ratio": 1.2488,
+    "ratio": 1.2289,
     "usual": 1.9876,
     "low": 1.064,
     "high": 3.4626,
-    "z": -1.898,
+    "z": -1.964,
     "percentile": 0.033,
     "extreme": true,
     "analogues": {
@@ -2900,10 +2935,10 @@
     "tide": "away"
    },
    "relative_value": {
-    "z": -1.898,
+    "z": -1.964,
     "entry_z": 1.5,
     "percentile": 0.033,
-    "ratio": 1.2488,
+    "ratio": 1.2289,
     "usual": 1.9876,
     "window_months": 120,
     "rich": "Copper",
@@ -2941,23 +2976,22 @@
    ],
    "why": "India's gold price against the landed cost of imported gold: the domestic premium.",
    "source": "parity",
-   "sessions": 107,
+   "sessions": 108,
    "data_from": "2026-06-10",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "short_history": true,
    "early": false,
-   "ratio": 1.015076,
-   "usual_ratio": 1.026793,
+   "ratio": 0.999202,
+   "usual_ratio": 1.026369,
    "to_usual": {
-    "a": 0.01154,
-    "b": -0.01141
+    "a": 0.02719,
+    "b": -0.02647
    },
    "beta": 1.0,
    "hedge": "fixed",
-   "z": -2.228,
-   "z_ratio": -2.228,
+   "z": -4.305,
+   "z_ratio": -4.305,
    "z_recent": [
-    -0.471,
     -0.495,
     -0.515,
     -0.636,
@@ -3016,16 +3050,17 @@
     0.91,
     -2.082,
     -1.787,
-    -2.228
+    -2.228,
+    -4.305
    ],
    "stretched": true,
    "rich": "Import cost",
    "cheap": "MCX gold",
    "unconfirmed": false,
-   "eg_t": -3.036,
+   "eg_t": -2.681,
    "eg_crit_5pct": -3.394,
    "cointegrated": false,
-   "half_life": 6.4,
+   "half_life": 7.0,
    "replay": {
     "signals": 0,
     "closed": 0
