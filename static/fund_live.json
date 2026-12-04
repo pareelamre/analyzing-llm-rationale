@@ -15,14 +15,14 @@
     "unrealized": {
       "blend_model": 3.5235,
       "event_model": 4.5984,
-      "pairs_model": 10.4619,
-      "put_premium": 57.13
+      "pairs_model": 9.7367,
+      "put_premium": 58.2126
     }
   },
   "by_asset_class": {
-    "commodity": 956.0202,
+    "commodity": 955.295,
     "event": 334.9815,
-    "option": 526.618
+    "option": 527.7006
   },
   "cash_usd": 7614.795,
   "cash_yield": {
@@ -1647,11 +1647,33 @@
     {
       "nav_usd": 9432.4147,
       "ts": "2026-12-04T08:01:28.692560+00:00"
+    },
+    {
+      "nav_usd": 9432.7721,
+      "ts": "2026-12-04T10:01:31.360888+00:00"
     }
   ],
   "cycle": {
     "orders": 0,
-    "passed": [],
+    "passed": [
+      {
+        "instrument": "copper-aluminium",
+        "label": "copper-aluminium",
+        "reason": "owner hold hold-copper-aluminium-2026-11-23: kept open although this trade needs the price ratio to move further from its 10-year normal (z +1.88): relative value says Copper is the dear leg, the one this trade holds"
+      },
+      {
+        "instrument": "mcx:COPPER",
+        "label": "Copper (MCX COPPER)",
+        "pair_key": "copper-aluminium",
+        "reason": "the fund holds this pair the other way round"
+      },
+      {
+        "instrument": "mcx:ALUMINI",
+        "label": "Aluminium (MCX ALUMINI)",
+        "pair_key": "copper-aluminium",
+        "reason": "the fund holds this pair the other way round"
+      }
+    ],
     "seeded": null,
     "signals": 4,
     "skipped": [
@@ -1726,11 +1748,6 @@
         "reason": "bid and ask are 31 cents apart: no price to trade on"
       },
       {
-        "instrument": "polymarket:bitcoin-above-54k-on-december-4-2026",
-        "label": "Will the price of Bitcoin be above $54,000 on December 4?",
-        "reason": "closes within a day"
-      },
-      {
         "instrument": "kalshi:KXFACTORP-35-27JAN01",
         "label": "Will a polynomial-time classical factoring algorithm be found before Jan 1, 2027?",
         "reason": "trivia question (sports, entertainment or novelty): not traded"
@@ -1738,6 +1755,11 @@
       {
         "instrument": "polymarket:bitcoin-above-56k-on-december-4-2026",
         "label": "Will the price of Bitcoin be above $56,000 on December 4?",
+        "reason": "closes within a day"
+      },
+      {
+        "instrument": "polymarket:bitcoin-above-54k-on-december-4-2026",
+        "label": "Will the price of Bitcoin be above $54,000 on December 4?",
         "reason": "closes within a day"
       },
       {
@@ -1756,8 +1778,8 @@
         "reason": "no live two-sided price"
       }
     ],
-    "traded": false,
-    "window": "13:31 IST is outside the trading hours"
+    "traded": true,
+    "window": "end-of-day check: exits and risk only, no new positions"
   },
   "earn_keep": {
     "blend_model": {
@@ -1798,7 +1820,7 @@
     }
   ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-04T08:01:28.692560+00:00",
+  "generated_at": "2026-12-04T10:01:31.360888+00:00",
   "guard": {
     "board": 33,
     "checked": 33,
@@ -1841,16 +1863,16 @@
     "holiday_list": true,
     "venues": {
       "bse_fo": {
-        "open": true,
-        "why": ""
+        "open": false,
+        "why": "BSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
       },
       "mcx": {
         "open": true,
         "why": ""
       },
       "nse_fo": {
-        "open": true,
-        "why": ""
+        "open": false,
+        "why": "NSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
       }
     }
   },
@@ -2026,7 +2048,7 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9432.4147,
+  "nav_usd": 9432.7721,
   "net_exposure_by_underlying": {
     "aluminium": -244.6398,
     "copper": 228.2072,
@@ -2076,16 +2098,16 @@
       "instrument_id": "mcx:ALUMINI",
       "kind": "linear",
       "label": "Aluminium (MCX ALUMINI)",
-      "mark": 300.9,
+      "mark": 302.2,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": 1.6949,
+      "pnl_usd": 0.6457,
       "quantity": 0.07506416717345492,
       "side": "SHORT",
       "underlying": "aluminium",
-      "value_usd": 246.3347,
+      "value_usd": 245.2855,
       "venue": "mcx"
     },
     {
@@ -2100,16 +2122,16 @@
       "instrument_id": "mcx:COPPER",
       "kind": "linear",
       "label": "Copper (MCX COPPER)",
-      "mark": 1149.65,
+      "mark": 1160.35,
       "marked": true,
       "multiplier": 2500.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": -2.1913,
+      "pnl_usd": -0.0884,
       "quantity": 0.0073110578867048815,
       "side": "LONG",
       "underlying": "copper",
-      "value_usd": 226.016,
+      "value_usd": 228.1188,
       "venue": "mcx"
     },
     {
@@ -2124,16 +2146,16 @@
       "instrument_id": "mcx:LEADMINI",
       "kind": "linear",
       "label": "Lead (MCX LEADMINI)",
-      "mark": 194.35,
+      "mark": 194.6,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 0.0,
+      "pnl_usd": 0.3039,
       "quantity": 0.1130653725523496,
       "side": "LONG",
       "underlying": "lead",
-      "value_usd": 236.3556,
+      "value_usd": 236.6596,
       "venue": "mcx"
     },
     {
@@ -2148,16 +2170,16 @@
       "instrument_id": "mcx:ZINCMINI",
       "kind": "linear",
       "label": "Zinc (MCX ZINCMINI)",
-      "mark": 351.6,
+      "mark": 354.85,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 10.9582,
+      "pnl_usd": 8.8755,
       "quantity": 0.05959928168036112,
       "side": "SHORT",
       "underlying": "zinc",
-      "value_usd": 247.3138,
+      "value_usd": 245.2311,
       "venue": "mcx"
     },
     {
@@ -2220,16 +2242,16 @@
       "instrument_id": "nse_fo:BANKNIFTY:put_spread:2026-12-29:59300/57000",
       "kind": "option",
       "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-      "mark": 2240.994,
+      "mark": 2248.8070000000002,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": null,
-      "pnl_usd": 27.0318,
+      "pnl_usd": 28.0642,
       "quantity": 12.289880162631071,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 296.1355,
+      "value_usd": 297.168,
       "venue": "nse_fo"
     },
     {
@@ -2244,16 +2266,16 @@
       "instrument_id": "nse_fo:NIFTY:put_spread:2026-12-08:24350/23600",
       "kind": "option",
       "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-      "mark": 749.142,
+      "mark": 749.305,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-10T20:01:18.295272+00:00",
       "pair_key": null,
-      "pnl_usd": 30.0982,
+      "pnl_usd": 30.1483,
       "quantity": 28.613537030612367,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 230.4825,
+      "value_usd": 230.5326,
       "venue": "nse_fo"
     }
   ],
@@ -2311,7 +2333,7 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -5.676,
+  "return_pct": -5.672,
   "risk": {
     "alerts": [],
     "limits": {
@@ -2339,6 +2361,16 @@
     "positions": [
       {
         "alerts": [],
+        "entry_worst_case_usd": 269.1,
+        "kind": "option",
+        "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
+        "pnl_usd": 28.06,
+        "side": "BULL",
+        "worst_case_share": 0.0315,
+        "worst_case_usd": 297.17
+      },
+      {
+        "alerts": [],
         "entry_worst_case_usd": 292.33,
         "kind": "binary",
         "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
@@ -2349,23 +2381,13 @@
       },
       {
         "alerts": [],
-        "entry_worst_case_usd": 269.1,
-        "kind": "option",
-        "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-        "pnl_usd": 27.03,
-        "side": "BULL",
-        "worst_case_share": 0.0314,
-        "worst_case_usd": 296.14
-      },
-      {
-        "alerts": [],
         "entry_worst_case_usd": 200.38,
         "kind": "option",
         "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-        "pnl_usd": 30.1,
+        "pnl_usd": 30.15,
         "side": "BULL",
         "worst_case_share": 0.0244,
-        "worst_case_usd": 230.48
+        "worst_case_usd": 230.53
       },
       {
         "alerts": [],
@@ -2379,47 +2401,47 @@
       },
       {
         "alerts": [],
-        "entry_worst_case_usd": 35.45,
-        "kind": "linear",
-        "label": "Zinc (MCX ZINCMINI)",
-        "pnl_usd": 10.96,
-        "side": "SHORT",
-        "worst_case_share": 0.0039,
-        "worst_case_usd": 37.1
-      },
-      {
-        "alerts": [],
         "entry_worst_case_usd": 36.7,
         "kind": "linear",
         "label": "Aluminium (MCX ALUMINI)",
-        "pnl_usd": 1.69,
+        "pnl_usd": 0.65,
         "side": "SHORT",
         "worst_case_share": 0.0039,
-        "worst_case_usd": 36.95
+        "worst_case_usd": 36.79
+      },
+      {
+        "alerts": [],
+        "entry_worst_case_usd": 35.45,
+        "kind": "linear",
+        "label": "Zinc (MCX ZINCMINI)",
+        "pnl_usd": 8.88,
+        "side": "SHORT",
+        "worst_case_share": 0.0039,
+        "worst_case_usd": 36.78
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Lead (MCX LEADMINI)",
-        "pnl_usd": 0.0,
+        "pnl_usd": 0.3,
         "side": "LONG",
         "worst_case_share": 0.0038,
-        "worst_case_usd": 35.45
+        "worst_case_usd": 35.5
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 34.23,
         "kind": "linear",
         "label": "Copper (MCX COPPER)",
-        "pnl_usd": -2.19,
+        "pnl_usd": -0.09,
         "side": "LONG",
         "worst_case_share": 0.0036,
-        "worst_case_usd": 33.9
+        "worst_case_usd": 34.22
       }
     ],
-    "worst_case_total_share": 0.1065,
-    "worst_case_total_usd": 1005.0
+    "worst_case_total_share": 0.1066,
+    "worst_case_total_usd": 1005.97
   },
   "scorecard": {
     "retired_records": [
