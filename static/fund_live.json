@@ -14,15 +14,15 @@
     },
     "unrealized": {
       "blend_model": 7.0469,
-      "event_model": 7.2261,
-      "pairs_model": 10.5076,
-      "put_premium": 57.7707
+      "event_model": 8.8684,
+      "pairs_model": 10.5093,
+      "put_premium": 57.8546
     }
   },
   "by_asset_class": {
-    "commodity": 956.0659,
-    "event": 341.1327,
-    "option": 527.2587
+    "commodity": 956.0676,
+    "event": 342.775,
+    "option": 527.3426
   },
   "cash_usd": 7615.5981,
   "cash_yield": {
@@ -1735,19 +1735,17 @@
     {
       "nav_usd": 9440.0554,
       "ts": "2026-12-05T20:01:11.761325+00:00"
+    },
+    {
+      "nav_usd": 9441.7833,
+      "ts": "2026-12-05T22:01:15.123982+00:00"
     }
   ],
   "cycle": {
     "orders": 0,
-    "passed": [
-      {
-        "instrument": "copper-aluminium",
-        "label": "copper-aluminium",
-        "reason": "owner hold hold-copper-aluminium-2026-11-23: kept open although this trade needs the price ratio to move further from its 10-year normal (z +1.77): relative value says Copper is the dear leg, the one this trade holds"
-      }
-    ],
+    "passed": [],
     "seeded": null,
-    "signals": 0,
+    "signals": 4,
     "skipped": [
       {
         "instrument": "polymarket:israel-x-iran-ceasefire-continues-through-december-15",
@@ -1782,7 +1780,7 @@
       {
         "instrument": "kalshi:KXNCAAFCOACHLEAVE-26KWHI-26DEC07",
         "label": "Kyle Whittingham out before Dec 7, 2026",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
+        "reason": "bid and ask are 11 cents apart: no price to trade on"
       },
       {
         "instrument": "kalshi:KXNFLRETIRE-MEVANS5-2829",
@@ -1835,18 +1833,13 @@
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
-        "instrument": "polymarket:por-scb-aro-2026-12-05-exact-score-any-other",
-        "label": "Exact Score: Any Other Score?",
-        "reason": "bid and ask are 11 cents apart: no price to trade on"
+        "instrument": "kalshi:KXNFLCOACHLEAVE-26BSCH-26DEC15",
+        "label": "Brian Schottenheimer out before Dec 15, 2026",
+        "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
         "instrument": "kalshi:KXNCAAFCOACHLEAVE-26LRIL-010127",
         "label": "Lincoln Riley out before Jan 1, 2027",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
-      },
-      {
-        "instrument": "kalshi:KXNFLCOACHLEAVE-26BSCH-26DEC15",
-        "label": "Brian Schottenheimer out before Dec 15, 2026",
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
@@ -1858,30 +1851,10 @@
         "instrument": "polymarket:col-ma-paf-2026-12-10-exact-score-any-other",
         "label": "Exact Score: Any Other Score?",
         "reason": "no live two-sided price"
-      },
-      {
-        "instrument": "mcx:COPPER",
-        "label": "Copper (MCX COPPER)",
-        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
-      },
-      {
-        "instrument": "mcx:ALUMINI",
-        "label": "Aluminium (MCX ALUMINI)",
-        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
-      },
-      {
-        "instrument": "mcx:ZINCMINI",
-        "label": "Zinc (MCX ZINCMINI)",
-        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
-      },
-      {
-        "instrument": "mcx:LEADMINI",
-        "label": "Lead (MCX LEADMINI)",
-        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
       }
     ],
-    "traded": true,
-    "window": "in window"
+    "traded": false,
+    "window": "03:31 IST is outside the trading hours"
   },
   "earn_keep": {
     "blend_model": {
@@ -1922,10 +1895,10 @@
     }
   ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-05T20:01:11.761325+00:00",
+  "generated_at": "2026-12-05T22:01:15.123982+00:00",
   "guard": {
-    "board": 38,
-    "checked": 38,
+    "board": 37,
+    "checked": 37,
     "checker": "Open-Jev 2B (Qwen3.5-2B base)",
     "days_recorded": 27,
     "dropped": [
@@ -2162,7 +2135,7 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9440.0554,
+  "nav_usd": 9441.7833,
   "net_exposure_by_underlying": {
     "aluminium": -244.6398,
     "copper": 228.2072,
@@ -2217,11 +2190,11 @@
       "multiplier": 1000.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": -1.2503,
+      "pnl_usd": -1.2505,
       "quantity": 0.07506416717345492,
       "side": "SHORT",
       "underlying": "aluminium",
-      "value_usd": 243.3894,
+      "value_usd": 243.3892,
       "venue": "mcx"
     },
     {
@@ -2241,11 +2214,11 @@
       "multiplier": 2500.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": 3.6436,
+      "pnl_usd": 3.6442,
       "quantity": 0.0073110578867048815,
       "side": "LONG",
       "underlying": "copper",
-      "value_usd": 231.8508,
+      "value_usd": 231.8514,
       "venue": "mcx"
     },
     {
@@ -2265,7 +2238,7 @@
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 0.3645,
+      "pnl_usd": 0.3646,
       "quantity": 0.1130653725523496,
       "side": "LONG",
       "underlying": "lead",
@@ -2289,11 +2262,11 @@
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 7.7498,
+      "pnl_usd": 7.7511,
       "quantity": 0.05959928168036112,
       "side": "SHORT",
       "underlying": "zinc",
-      "value_usd": 244.1055,
+      "value_usd": 244.1067,
       "venue": "mcx"
     },
     {
@@ -2308,16 +2281,16 @@
       "instrument_id": "kalshi:KXUSAEXPANDTERRITORY-29JAN21",
       "kind": "binary",
       "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
-      "mark": 0.912,
+      "mark": 0.917,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-09T20:01:19.050785+00:00",
       "pair_key": null,
-      "pnl_usd": 7.2261,
+      "pnl_usd": 8.8684,
       "quantity": 328.4603464036354,
       "side": "NO",
       "underlying": "kalshi:KXUSAEXPANDTERRITORY-29JAN21",
-      "value_usd": 299.5558,
+      "value_usd": 301.1981,
       "venue": "kalshi"
     },
     {
@@ -2361,11 +2334,11 @@
       "multiplier": 1.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": null,
-      "pnl_usd": 27.733,
+      "pnl_usd": 27.7803,
       "quantity": 12.289880162631071,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 296.8367,
+      "value_usd": 296.884,
       "venue": "nse_fo"
     },
     {
@@ -2385,11 +2358,11 @@
       "multiplier": 1.0,
       "opened_at": "2026-11-10T20:01:18.295272+00:00",
       "pair_key": null,
-      "pnl_usd": 30.0377,
+      "pnl_usd": 30.0744,
       "quantity": 28.613537030612367,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 230.422,
+      "value_usd": 230.4586,
       "venue": "nse_fo"
     }
   ],
@@ -2447,7 +2420,7 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -5.599,
+  "return_pct": -5.582,
   "risk": {
     "alerts": [],
     "limits": {
@@ -2469,7 +2442,7 @@
       {
         "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
         "side": "NO",
-        "worst_case_share": 0.0317
+        "worst_case_share": 0.0319
       }
     ],
     "positions": [
@@ -2478,30 +2451,30 @@
         "entry_worst_case_usd": 292.33,
         "kind": "binary",
         "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
-        "pnl_usd": 7.23,
+        "pnl_usd": 8.87,
         "side": "NO",
-        "worst_case_share": 0.0317,
-        "worst_case_usd": 299.56
+        "worst_case_share": 0.0319,
+        "worst_case_usd": 301.2
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 269.1,
         "kind": "option",
         "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-        "pnl_usd": 27.73,
+        "pnl_usd": 27.78,
         "side": "BULL",
         "worst_case_share": 0.0314,
-        "worst_case_usd": 296.84
+        "worst_case_usd": 296.88
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 200.38,
         "kind": "option",
         "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-        "pnl_usd": 30.04,
+        "pnl_usd": 30.07,
         "side": "BULL",
         "worst_case_share": 0.0244,
-        "worst_case_usd": 230.42
+        "worst_case_usd": 230.46
       },
       {
         "alerts": [],
@@ -2554,8 +2527,8 @@
         "worst_case_usd": 34.78
       }
     ],
-    "worst_case_total_share": 0.1072,
-    "worst_case_total_usd": 1011.82
+    "worst_case_total_share": 0.1073,
+    "worst_case_total_usd": 1013.54
   },
   "scorecard": {
     "retired_records": [
