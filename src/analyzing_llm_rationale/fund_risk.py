@@ -25,9 +25,9 @@ from typing import Any, Iterable, Mapping, Optional
 #: The most one new position may lose, as a share of the fund.
 MAX_LOSS_PER_POSITION = 0.03
 #: Strategies the owner lets risk more per position, because their record earned it. Put premium
-#: passed two out-of-sample tests, and its own score sizes each spread at 4.1% (owner, 2026-11-29);
-#: everything else keeps MAX_LOSS_PER_POSITION.
-MAX_LOSS_BY_ANALYST: dict[str, float] = {"put_premium": 0.041}
+#: passed two out-of-sample tests; its own score sizes each spread at 4.1% (2026-11-29), and the owner
+#: raised it to 5% (2026-12-06, fund_scorecard.OWNER_SIZE); everything else keeps MAX_LOSS_PER_POSITION.
+MAX_LOSS_BY_ANALYST: dict[str, float] = {"put_premium": 0.05}
 #: The most everything held may lose together; above it no new risk is added.
 MAX_LOSS_TOTAL = 0.40
 #: A severe 20-session move for a futures leg, by asset class.

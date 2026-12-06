@@ -1809,6 +1809,18 @@ sizes each spread at 4.1%. Two spreads come to 8.2%, inside the 10% options cap,
 (correlation 0.71), so a crash could cost most of it. The owner's 2026-11-22 instruction to trim the Bank Nifty
 spread to 3% is withdrawn (`configs/fund_owner_actions.json`). It applies from the next spread sold: the sleeve still
 holds one spread per index to expiry, so a spread held today is not topped up.
+## Put spreads at 5% (owner, 2026-12-06)
+
+The owner said the fund was "moving sideways" and asked to add to the profits. It was: 81% of it was cash, because the
+index put spreads are the only strategy with a proven edge and they risked 4.1% of the fund each. The owner chose
+"Raise to 5% each". In the two-index backtest (Nifty and Bank Nifty sold on the same days, 2010-2026), 2% each made
++3.1% a year with a worst fall of -8%, and 5% each +7.3% a year with a worst fall of -19.6%; in 22 of 194 months both lost.
+
+- Each new spread risks 5% of the fund (`fund_scorecard.OWNER_SIZE`, `fund_risk.MAX_LOSS_BY_ANALYST`); the scorecard still
+  shows the record's own 4.1%. A spread held now is not topped up: Nifty's next spread (after 8 December) and Bank Nifty's
+  (after 29 December) are the first at 5%.
+- The options cap counts the spreads' current value, so it rises from 10% to 12%; what the spreads may lose stays 5% each.
+
 ## Idle cash earns the T-bill rate (owner, 2026-11-29)
 
 About $6,300 of the fund's $9,433 is cash, against a 20% floor of about $1,900. Limits are not what hold it back:
