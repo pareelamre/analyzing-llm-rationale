@@ -115,7 +115,7 @@ class RiskTrimTests(unittest.TestCase):
 
 
 class AnalystLimitTests(unittest.TestCase):
-    """2026-11-29: put premium may risk 4.1% per spread; everything else keeps 3%."""
+    """Put premium may risk 5% per spread (owner, 2026-12-06; 4.1% from 2026-11-29); everything else keeps 3%."""
 
     SPREAD = {"id": "nse_fo:NIFTY:put_spread:2026-12-29:24350/23600", "label": "Nifty put spread", "venue": "nse_fo",
               "asset_class": "option", "underlying": "india_equity", "currency": "USD", "multiplier": 1.0}
@@ -124,8 +124,9 @@ class AnalystLimitTests(unittest.TestCase):
         return orch.Signal(analyst=analyst, instrument=self.SPREAD, side="BULL", price=100.0, edge=0.1, trust=0.5168)
 
     def test_a_put_premium_spread_is_sized_to_its_own_limit(self):
-        [order] = orch.plan(_snap(), [self._signal("put_premium")], {}, {})["orders"]
-        self.assertAlmostEqual(order.quantity * order.price, 0.041 * NAV, places=2)
+        [order] = orch.plan(_snap(), [orch.Signal(analyst="put_premium", instrument=self.SPREAD, side="BULL", price=100.0,
+                                                 edge=0.1, trust=0.625)], {}, {})["orders"]
+        self.assertAlmostEqual(order.quantity * order.price, 0.05 * NAV, places=2)
 
     def test_another_analysts_spread_keeps_three_percent(self):
         [order] = orch.plan(_snap(), [self._signal("options_model")], {}, {})["orders"]
@@ -137,11 +138,11 @@ class AnalystLimitTests(unittest.TestCase):
                     "quantity": 100.0, "mark": value / 100.0, "attribution": {analyst: 1.0}}
         out = orch.plan(_snap([held("put_premium", 400.0), held("options_model", 400.0)]), [], {}, {}, risk_trims=True)
         self.assertEqual([o.instrument["id"] for o in out["orders"]], ["kalshi:options_model"])
-        # A spread 10% past its own limit is trimmed back to 4.1%.
-        out = orch.plan(_snap([held("put_premium", 460.0)]), [], {}, {}, risk_trims=True)
+        # A spread 10% past its own limit is trimmed back to 5%.
+        out = orch.plan(_snap([held("put_premium", 560.0)]), [], {}, {}, risk_trims=True)
         [order] = out["orders"]
-        self.assertAlmostEqual(order.quantity, 100.0 * (1 - 0.041 * NAV / 460.0), places=2)
-        self.assertIn("4.1%", order.reason)
+        self.assertAlmostEqual(order.quantity, 100.0 * (1 - 0.05 * NAV / 560.0), places=2)
+        self.assertIn("5%", order.reason)
 
     def test_the_board_lists_only_positions_over_their_own_limit(self):
         spread = {**_binary(400.0, label="Put spread"), "kind": "option", "asset_class": "option",
@@ -149,7 +150,7 @@ class AnalystLimitTests(unittest.TestCase):
         bet = {**_binary(400.0, iid="kalshi:B", label="Bet"), "attribution": {"blend_model": 1.0}}
         out = risk.review(_snap([spread, bet]))
         self.assertEqual([r["label"] for r in out["over_limit"]], ["Bet"])
-        self.assertEqual(out["limits"]["max_loss_by_analyst"], {"put_premium": 0.041})
+        self.assertEqual(out["limits"]["max_loss_by_analyst"], {"put_premium": 0.05})
 
 
 if __name__ == "__main__":

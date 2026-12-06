@@ -102,7 +102,9 @@ EXIT_MIN_PRICE = 0.02
 #: Option structures (fund_options): the most one may lose, as a share of the fund at trust
 #: 0.25 (it scales with trust like the pairs budget), and the most all of them together may.
 OPTION_RISK = 0.02
-OPTION_CLASS_CAP = 0.10
+#: Counts the spreads' current value, not their risk: two at 5% risk (owner, 2026-12-06) plus a held one's
+#: gains need room past 10%. What they may lose stays 5% each (fund_risk.MAX_LOSS_BY_ANALYST).
+OPTION_CLASS_CAP = 0.12
 #: Brokerage, exchange charges and taxes on every leg, per rupee at risk.
 OPTION_COST = 0.02
 OPTION_SIDES = ("BULL", "BEAR", "MOVE", "RANGE")

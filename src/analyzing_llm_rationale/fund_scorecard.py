@@ -35,6 +35,11 @@ MAX_SCALE = 2.5
 #: markets size by Kelly per market; 2% stands for a typical starting position there.
 STARTING_SIZE = {"option": orch.OPTION_RISK, "pair": 2 * orch.PAIR_RISK, "event": 0.02}
 
+#: Sizes the owner chose for a proven strategy, as a share of the fund at risk per position. They replace the
+#: record's own size and never go past MAX_SCALE. "Raise to 5% each" (owner, 2026-12-06): the record sizes each put
+#: spread at 4.1% (a quarter-Kelly bet at the low end of its range, shared by the two spreads).
+OWNER_SIZE: dict[str, float] = {"put_premium": 0.05}
+
 #: The strategies the fund runs, and how each is sized.
 STRATEGIES = {
     "put_premium": {"label": "Put premium (Nifty and Bank Nifty put spreads)", "kind": "option",
@@ -279,12 +284,17 @@ def scorecard(conn: Optional[sqlite3.Connection], fund_id: str, root: Path,
         score = pool(tests, live)
         rho = together(analyst, root)
         status, scale, kelly = allocate(score, spec["kind"], rho)
+        why = _why(status, score, kelly, scale, rho)
+        if status == "proven" and analyst in OWNER_SIZE:
+            record = _size_text(spec["kind"], scale)
+            scale = round(min(MAX_SCALE, OWNER_SIZE[analyst] / STARTING_SIZE[spec["kind"]]), 4)
+            why += f" The owner set {_size_text(spec['kind'], scale)} (its record alone gives {record})."
         live_score = pool([], live)
         rows.append({
             "analyst": analyst, "label": spec["label"], "market": spec["market"], "kind": spec["kind"],
             "status": status, "scale": scale, "trust": round(orch.DEFAULT_TRUST * scale, 4),
             "size": _size_text(spec["kind"], scale), "starting_size": _size_text(spec["kind"], 1.0),
-            "kelly_at_low": kelly, "together": rho, "score": score, "why": _why(status, score, kelly, scale, rho),
+            "kelly_at_low": kelly, "together": rho, "score": score, "why": why,
             "context": context,
             "tests": [{"label": e.label, "trades": e.trades, "counted": e.counted, "mean": e.mean, "sd": e.sd,
                        "source": e.source} for e in tests],

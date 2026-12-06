@@ -119,10 +119,12 @@ class ScorecardTests(unittest.TestCase):
                          ["reports/fund_ndx_put_eval.json", "reports/fund_banknifty_put_eval.json"])
         self.assertTrue(all(t["counted"] == t["trades"] * sc.PROXY_WEIGHT for t in put["tests"]))
         self.assertAlmostEqual(put["together"], 0.7071, places=3)
-        self.assertAlmostEqual(put["scale"] * sc.STARTING_SIZE["option"],
-                               put["kelly_at_low"] / (1 + put["together"]), places=4)
-        self.assertEqual(put["size"], "4.1% of the fund at risk per spread")
+        # Its record gives 4.1% a spread; the owner set 5% (2026-12-06).
+        self.assertAlmostEqual(put["kelly_at_low"] / (1 + put["together"]), 0.041, places=3)
+        self.assertAlmostEqual(put["scale"] * sc.STARTING_SIZE["option"], sc.OWNER_SIZE["put_premium"], places=4)
+        self.assertEqual(put["size"], "5.0% of the fund at risk per spread")
         self.assertIn("move together", put["why"])
+        self.assertIn("The owner set 5.0% of the fund at risk per spread (its record alone gives 4.1%", put["why"])
         self.assertEqual((rows["pairs_model"]["status"], rows["pairs_model"]["size"]),
                          ("trial", "2.5% of the fund per leg"))
         self.assertEqual((rows["blend_model"]["status"], rows["blend_model"]["size"]),
@@ -213,15 +215,15 @@ class ApplyTests(unittest.TestCase):
                                     "reason": "the scorecard gives Blend no money: Failed: below zero."}])
 
     def test_a_proven_put_spread_at_the_cap_is_held_to_its_own_risk_limit(self):
-        # Trust at the 2.5x cap would put 5% at risk; fund_risk holds put premium to 4.1% of the
-        # fund per spread (owner, 2026-11-29) and everything else to 3%.
+        # Trust at the 2.5x cap puts 5% at risk, which is also put premium's own limit (owner, 2026-12-06);
+        # a 3x trust would still be held to 5%, and everything else to 3%.
         inst = {"id": "nse_fo:NIFTY:put_spread:2026-12-08:x", "label": "spread", "asset_class": "option",
                 "underlying": "NIFTY", "currency": "INR", "multiplier": 1.0}
-        s = orch.Signal(analyst="put_premium", instrument=inst, side="BULL", price=50.0, edge=0.1, trust=0.625)
+        s = orch.Signal(analyst="put_premium", instrument=inst, side="BULL", price=50.0, edge=0.1, trust=0.75)
         snap = {"nav_usd": 10_000.0, "cash_usd": 10_000.0, "positions": [], "by_asset_class": {},
                 "net_exposure_by_underlying": {}}
         [order] = orch.plan(snap, [s], {}, {}, rates={"INR": 88.0})["orders"]
-        self.assertAlmostEqual(order.quantity * order.price / 88.0, 410.0)
+        self.assertAlmostEqual(order.quantity * order.price / 88.0, 500.0)
 
 
 if __name__ == "__main__":
