@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-12-06T15:38:43.721225+00:00",
+  "rule": "docs/fund.md, Weekly Nifty put spreads (pre-registered 2026-12-06)",
+  "data": {
+    "nifty": [
+      "2008-01-01",
+      "2026-12-04"
+    ],
+    "pricing": "Black-76 at India VIX (a 30-day volatility), flat; half-spread max(0.5 pt, 1%) per leg; 2% charges"
+  },
+  "backtest_verdict": "GO",
+  "note": "A GO still needs the live check: the market's price of the picked spread at least 80% of the model's.",
+  "put_spread": {
+    "trades": 823,
+    "first": "2010-03-22",
+    "last": "2026-11-26",
+    "mean_return": 0.0396,
+    "mean_return_ci": [
+      0.01103,
+      0.06584
+    ],
+    "stdev": 0.4055,
+    "win_share": 0.8104,
+    "worst": -1.02,
+    "best": 0.3424,
+    "largest_fall_in_cumulative_return": -6.35,
+    "kinds": {
+      "put_spread": 823
+    },
+    "years_positive": "13/17",
+    "by_year": {
+      "2010": 0.1161,
+      "2011": -0.0577,
+      "2012": 0.0633,
+      "2013": -0.0863,
+      "2014": 0.0683,
+      "2015": -0.0486,
+      "2016": 0.0303,
+      "2017": 0.1356,
+      "2018": 0.042,
+      "2019": 0.041,
+      "2020": 0.0646,
+      "2021": 0.143,
+      "2022": 0.0153,
+      "2023": 0.0695,
+      "2024": 0.062,
+      "2025": 0.0293,
+      "2026": -0.0044
+    },
+    "fund_at_2pct_risk": {
+      "annual_return": 0.039,
+      "largest_fall": -0.1209
+    },
+    "fund_at_5pct_risk": {
+      "annual_return": 0.0932,
+      "largest_fall": -0.2891
+    }
+  },
+  "since_2019": {
+    "trades": 390,
+    "first": "2019-01-07",
+    "last": "2026-11-26",
+    "mean_return": 0.05331,
+    "mean_return_ci": [
+      0.01593,
+      0.09146
+    ],
+    "stdev": 0.3852,
+    "win_share": 0.8154,
+    "worst": -1.02,
+    "best": 0.2642,
+    "largest_fall_in_cumulative_return": -4.2181,
+    "kinds": {
+      "put_spread": 390
+    },
+    "years_positive": "7/8",
+    "by_year": {
+      "2019": 0.041,
+      "2020": 0.0646,
+      "2021": 0.143,
+      "2022": 0.0153,
+      "2023": 0.0695,
+      "2024": 0.062,
+      "2025": 0.0293,
+      "2026": -0.0044
+    },
+    "fund_at_2pct_risk": {
+      "annual_return": 0.0536,
+      "largest_fall": -0.0824
+    },
+    "fund_at_5pct_risk": {
+      "annual_return": 0.1327,
+      "largest_fall": -0.203
+    }
+  }
+}

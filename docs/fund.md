@@ -1843,6 +1843,31 @@ both from 2010 and from 2019 (when weekly options became the market's busiest). 
 not enough to trade: on the next session, the market's own price of the spread the rule would pick must be at least 80% of the
 model's (`fund_options` on Upstox's live chain). Otherwise the backtest is taken to overstate the premium, and nothing changes.
 
+### Result (2026-12-06): backtest GO; the live check is due on 7 December
+
+| | Trades | Mean net return per rupee at risk (95%) | Wins | Fund at 2% at risk a week | at 5% |
+|---|---|---|---|---|---|
+| 2010-2026 | 823 | +4.0% (+1.1% to +6.6%) | 81% | +3.9% a year, worst fall -12% | +9.3%, -29% |
+| Since 2019 | 390 | +5.3% (+1.6% to +9.1%) | 82% | +5.4%, -8% | +13.3%, -20% |
+
+Both intervals clear zero, so the backtest passes. It priced weekly options at India VIX, a 30-day volatility, so the rule
+fixed beforehand still needs the market's own price (`scripts/fund_weekly_put_live_check.py`, on the session of
+7 December). A preview on 4 December's last trades, which is not the verdict: the 15 December spread (25,350 / 24,950) paid
+a credit of 59.2 at the market against 65.2 at the model, 91% (the bar is 80%). If the check passes, the weekly spread is a
+new idea on trial at the starting size, 2% of the fund at risk; it sells the same downside as the monthly spreads, so a crash
+would hit all of them (the owner's call, asked 2026-12-06).
+
+## Turn of the month: result (2026-12-06): NO-GO on all three
+
+| | Trades | Mean net return a trade (95%) | Since 2013 (95%) | Other 4-session windows |
+|---|---|---|---|---|
+| Nifty 50 | 227 | +0.37% (+0.04% to +0.70%) | +0.23% (-0.06% to +0.53%) | -0.13% |
+| Nifty Bank | 227 | +0.43% (-0.09% to +0.97%) | +0.20% (-0.25% to +0.65%) | +0.05% |
+| Nasdaq-100 | 491 | +0.41% (+0.13% to +0.68%) | +0.20% (-0.16% to +0.56%) | +0.10% |
+
+The effect was there in the older years and has roughly halved since the studies were published; since 2013 no interval clears
+zero, so no index passes. Even at full strength it would add under 1% a year at 20% of the fund per trade. Nothing changes.
+
 ## Put spreads at 5% (owner, 2026-12-06)
 
 The owner said the fund was "moving sideways" and asked to add to the profits. It was: 81% of it was cash, because the
