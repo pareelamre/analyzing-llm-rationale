@@ -1809,6 +1809,40 @@ sizes each spread at 4.1%. Two spreads come to 8.2%, inside the 10% options cap,
 (correlation 0.71), so a crash could cost most of it. The owner's 2026-11-22 instruction to trim the Bank Nifty
 spread to 3% is withdrawn (`configs/fund_owner_actions.json`). It applies from the next spread sold: the sleeve still
 holds one spread per index to expiry, so a spread held today is not topped up.
+## Turn of the month (pre-registered 2026-12-06, before any result)
+
+**Why.** The owner asked for more strategies to grow the fund. Stock indices have earned much of their return in the
+few days around the turn of each month (Lakonishok and Smidt 1988; McConnell and Xu 2008 found it in 30 of 35
+countries). The fund can trade Nifty and Bank Nifty futures and Kalshi's US Tech 100 perpetual, and was never tested on it.
+
+**Rule.** Long the index from the close of the second-to-last session of each month to the close of the third session of
+the next (four daily returns). The net return of a trade is the index's return, less the risk-free return over the
+calendar days held (India: 6.5% a year; US: FRED's three-month bill, DTB3), less costs: 0.06% a round trip on NSE
+futures, 0.10% on the Kalshi perpetual.
+
+**Data.** Daily closes: Nifty 50 and Nifty Bank from Upstox's open candles (2008 on), the Nasdaq-100 from FRED
+(NASDAQ100, 1986 on), through 2026-12-04 (`scripts/fund_tom_eval.py`).
+
+**Verdict, per index.** GO if, over at least 150 trades, the 95% interval of the mean net return (4,000 bootstrap draws over
+trades) is entirely above zero, both over the whole history and since 2013 (after the studies above). GO is the case for a
+trial analyst, sized by the scorecard like the others; NO-GO is recorded and nothing changes. Described, not judged: the mean
+of all other four-session windows, and the fund at 20% of its value per trade.
+
+## Weekly Nifty put spreads (pre-registered 2026-12-06, before any result)
+
+**Why.** The put spreads are the fund's only proven edge, and they trade once a month per index. Nifty also lists weekly
+options (Bank Nifty's weeklies ended in November 2024). If weekly spreads earn the same premium, the sleeve could trade four
+times as often.
+
+**Rule.** The Nifty put-spread test unchanged except the horizon: every 5 sessions the index model is refit at the 5-session
+horizon, `fund_options` picks the put credit spread from its distribution, priced with Black-76 at India VIX, half-spreads and
+the 2% charges, and held to the close 5 sessions later. Holds never overlap (`scripts/fund_weekly_put_eval.py`).
+
+**Verdict.** GO if, over at least 300 trades, the 95% interval of the mean net return per rupee at risk is entirely above zero,
+both from 2010 and from 2019 (when weekly options became the market's busiest). India VIX is a 30-day volatility, so a GO is
+not enough to trade: on the next session, the market's own price of the spread the rule would pick must be at least 80% of the
+model's (`fund_options` on Upstox's live chain). Otherwise the backtest is taken to overstate the premium, and nothing changes.
+
 ## Put spreads at 5% (owner, 2026-12-06)
 
 The owner said the fund was "moving sideways" and asked to add to the profits. It was: 81% of it was cash, because the
