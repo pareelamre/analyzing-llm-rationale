@@ -1791,19 +1791,24 @@
     {
       "nav_usd": 9439.9258,
       "ts": "2026-12-06T18:01:19.616174+00:00"
+    },
+    {
+      "nav_usd": 9439.9258,
+      "ts": "2026-12-06T20:01:33.862465+00:00"
     }
   ],
   "cycle": {
     "orders": 0,
-    "passed": [],
-    "seeded": null,
-    "signals": 4,
-    "skipped": [
+    "passed": [
       {
-        "instrument": "polymarket:israel-x-iran-ceasefire-continues-through-december-15",
-        "label": "Israel x Iran ceasefire continues through December 15?",
-        "reason": "its forecast points away from its own rationale (rationale checker), so the market prices it alone"
-      },
+        "instrument": "copper-aluminium",
+        "label": "copper-aluminium",
+        "reason": "owner hold hold-copper-aluminium-2026-11-23: kept open although this trade needs the price ratio to move further from its 10-year normal (z +1.77): relative value says Copper is the dear leg, the one this trade holds"
+      }
+    ],
+    "seeded": null,
+    "signals": 0,
+    "skipped": [
       {
         "instrument": "kalshi:KXMEDIARELEASEPRISONBREAK-30JAN01-28JAN01",
         "label": "Will A New Season of Prison Break be released Worldwide before Jan 1, 2028?",
@@ -1815,16 +1820,6 @@
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
-        "instrument": "kalshi:KXAGICO-COMP-27Q4",
-        "label": "Will any company announce that it has achieved Artificial General Intelligence (AGI) before Jan 1, 2028?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
-      },
-      {
-        "instrument": "kalshi:KXMARRIAGESTYLESKRAVITZ-HSZK-27JUL01",
-        "label": "Will Harry Styles and Zoe Kravitz be married Before Jul 1, 2027?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
-      },
-      {
         "instrument": "kalshi:KXNFLRETIRE-MEVANS5-2829",
         "label": "Will Mike Evans announce his retirement before the 2028-29 NFL season?",
         "reason": "trivia question (sports, entertainment or novelty): not traded"
@@ -1832,6 +1827,16 @@
       {
         "instrument": "kalshi:KXNFLRETIRE-DADAMS17-2829",
         "label": "Will Davante Adams announce his retirement before the 2028-29 NFL season?",
+        "reason": "trivia question (sports, entertainment or novelty): not traded"
+      },
+      {
+        "instrument": "kalshi:KXAGICO-COMP-27Q4",
+        "label": "Will any company announce that it has achieved Artificial General Intelligence (AGI) before Jan 1, 2028?",
+        "reason": "trivia question (sports, entertainment or novelty): not traded"
+      },
+      {
+        "instrument": "kalshi:KXMARRIAGESTYLESKRAVITZ-HSZK-27JUL01",
+        "label": "Will Harry Styles and Zoe Kravitz be married Before Jul 1, 2027?",
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
@@ -1865,6 +1870,11 @@
         "reason": "closes within a day"
       },
       {
+        "instrument": "kalshi:KXNFLCOACHLEAVE-26BSCH-26DEC15",
+        "label": "Brian Schottenheimer out before Dec 15, 2026",
+        "reason": "trivia question (sports, entertainment or novelty): not traded"
+      },
+      {
         "instrument": "kalshi:KXFACTORP-35-27JAN01",
         "label": "Will a polynomial-time classical factoring algorithm be found before Jan 1, 2027?",
         "reason": "trivia question (sports, entertainment or novelty): not traded"
@@ -1875,9 +1885,14 @@
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
-        "instrument": "kalshi:KXNFLCOACHLEAVE-26BSCH-26DEC15",
-        "label": "Brian Schottenheimer out before Dec 15, 2026",
+        "instrument": "kalshi:KXNCAAFCOACHLEAVE-26DSWI-010127",
+        "label": "Dabo Swinney out before Jan 1, 2027",
         "reason": "trivia question (sports, entertainment or novelty): not traded"
+      },
+      {
+        "instrument": "polymarket:col-ma-paf-2026-12-10-exact-score-any-other",
+        "label": "Exact Score: Any Other Score?",
+        "reason": "no live two-sided price"
       },
       {
         "instrument": "polymarket:col-egn-kau-2026-12-10-exact-score-any-other",
@@ -1885,13 +1900,28 @@
         "reason": "no live two-sided price"
       },
       {
-        "instrument": "polymarket:col-ma-paf-2026-12-10-exact-score-any-other",
-        "label": "Exact Score: Any Other Score?",
-        "reason": "no live two-sided price"
+        "instrument": "mcx:COPPER",
+        "label": "Copper (MCX COPPER)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+      },
+      {
+        "instrument": "mcx:ALUMINI",
+        "label": "Aluminium (MCX ALUMINI)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+      },
+      {
+        "instrument": "mcx:ZINCMINI",
+        "label": "Zinc (MCX ZINCMINI)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+      },
+      {
+        "instrument": "mcx:LEADMINI",
+        "label": "Lead (MCX LEADMINI)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
       }
     ],
-    "traded": false,
-    "window": "23:31 IST is outside the trading hours"
+    "traded": true,
+    "window": "in window"
   },
   "earn_keep": {
     "blend_model": {
@@ -1932,20 +1962,13 @@
     }
   ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-06T18:01:19.616174+00:00",
+  "generated_at": "2026-12-06T20:01:33.862465+00:00",
   "guard": {
-    "board": 33,
-    "checked": 33,
+    "board": 35,
+    "checked": 35,
     "checker": "Open-Jev 2B (Qwen3.5-2B base)",
     "days_recorded": 28,
-    "dropped": [
-      {
-        "forecast": 0.42,
-        "forecasted_at": "2026-12-05T17:27:49.882210+00:00",
-        "label": "Israel x Iran ceasefire continues through December 15?",
-        "rationale_yes": 0.9053
-      }
-    ],
+    "dropped": [],
     "flags": [
       {
         "forecast": 0.12,
@@ -1961,7 +1984,7 @@
       }
     ],
     "kind": "checker",
-    "markets": 82,
+    "markets": 140,
     "mode": "live",
     "unchecked": 0
   },
