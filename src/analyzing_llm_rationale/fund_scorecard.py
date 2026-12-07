@@ -92,6 +92,8 @@ TESTED = (
      "result": "+7.5% per rupee at risk (97.5% range +1.2% to +13.1%), but its options barely trade"},
     {"idea": "Put spreads on Nifty Fin Service", "market": "Index options", "date": "2026-11-29", "verdict": "Not traded",
      "result": "+7.1% per rupee at risk (97.5% range +0.9% to +12.8%), but it moves with Bank Nifty (0.94)"},
+    {"idea": "Turn of the month", "market": "Indices", "date": "2026-12-06", "verdict": "NO-GO",
+     "result": "since 2013 no index clears zero: Nifty +0.23% a trade (95% -0.06% to +0.53%)"},
 )
 
 
