@@ -402,6 +402,21 @@ class FundCycleTests(unittest.TestCase):
                 self.assertEqual(cycle.put_sleeve_modes(), {"NIFTY": "GO", "BANKNIFTY": "OFF"})
         self.assertEqual(cycle.put_sleeve_modes()["BANKNIFTY"], "GO")  # the repo's own reports
 
+    def test_the_weekly_sleeve_trades_only_after_its_backtest_and_its_price_check_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report, check = Path(tmp) / "weekly.json", Path(tmp) / "check.json"
+            with mock.patch.object(cycle, "WEEKLY_REPORT_PATH", report), mock.patch.object(cycle, "WEEKLY_CHECK_PATH", check):
+                self.assertEqual(cycle.weekly_sleeve_mode(), "OFF")
+                report.write_text(json.dumps({"backtest_verdict": "GO"}))
+                self.assertEqual(cycle.weekly_sleeve_mode(), "OFF")
+                check.write_text(json.dumps({"label": "preview", "verdict": "PASS"}))
+                self.assertEqual(cycle.weekly_sleeve_mode(), "OFF")  # a preview is not the check
+                check.write_text(json.dumps({"label": "live check", "verdict": "FAIL"}))
+                self.assertEqual(cycle.weekly_sleeve_mode(), "OFF")
+                check.write_text(json.dumps({"label": "live check", "verdict": "PASS"}))
+                self.assertEqual(cycle.weekly_sleeve_mode(), "GO")
+        self.assertEqual(cycle.weekly_sleeve_mode(), "GO")  # the repo's own reports (7 December check)
+
     def test_a_held_spread_blocks_only_its_own_index(self):
         self.assertEqual(cycle.sleeve_symbol("nse_fo:BANKNIFTY:put_spread:2026-12-29:57000/55000"), "BANKNIFTY")
         self.assertEqual(cycle.sleeve_symbol("nse_fo:NIFTY:put_spread:2026-12-08:24500/24000"), "NIFTY")

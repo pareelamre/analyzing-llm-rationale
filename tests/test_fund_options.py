@@ -344,6 +344,31 @@ class PutSleeveTests(unittest.TestCase):
         self.assertEqual(order.attribution, {"put_premium": 1.0})
         self.assertAlmostEqual(order.notional / 88.0, orch.OPTION_RISK * 10_000)
 
+    def test_the_weekly_sleeve_sells_the_expiry_nearest_five_sessions(self):
+        out = fo.put_spread_signal(_forecast(), self._rows(), NOW, quote_fn=self._market(0.01), price_source="x",
+                                   analyst="weekly_put", weekly=True)
+        s = out["signal"]
+        self.assertEqual((s.analyst, s.side, s.instrument["structure"]), ("weekly_put", "BULL", "put_spread"))
+        self.assertEqual(s.instrument["expiry"], "2026-11-17")  # the weekly, not the 8 Dec expiry 20 sessions out
+        self.assertEqual(s.reason, fo.WEEKLY_RULE)
+        self.assertEqual(s.facts[0]["source"], fo.WEEKLY_DOC)
+        # Only the 20-session expiry listed: the weekly sleeve has nothing in its 3-8 band and says so.
+        far = [r for r in self._rows() if r["instrument_key"].endswith("D")]
+        none = fo.put_spread_signal(_forecast(), far, NOW, quote_fn=self._market(0.01), price_source="x",
+                                    analyst="weekly_put", weekly=True)
+        self.assertEqual((none["signal"], none["skipped"]["label"]), (None, fo.WEEKLY_LABEL))
+        self.assertIn("3 to 8 sessions", none["skipped"]["reason"])
+
+    def test_a_weekly_spread_waits_when_the_fund_holds_a_spread_on_the_same_expiry(self):
+        out = fo.put_spread_signal(_forecast(), self._rows(), NOW, quote_fn=self._market(0.01), price_source="x",
+                                   analyst="weekly_put", weekly=True)
+        held = [{"instrument_id": "nse_fo:NIFTY:put_spread:2026-11-17:1/2", "side": "BULL", "kind": "option",
+                 "quantity": 1, "mark": 50.0, "attribution": {"put_premium": 1.0}}]
+        plan = orch.plan({"nav_usd": 10_000.0, "cash_usd": 6_000.0, "positions": held, "by_asset_class": {},
+                          "net_exposure_by_underlying": {}}, [out["signal"]], {}, {}, rates={"INR": 88.0})
+        self.assertEqual(plan["orders"], [])
+        self.assertIn("already holds a structure", plan["passed"][0]["reason"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1843,7 +1843,7 @@ both from 2010 and from 2019 (when weekly options became the market's busiest). 
 not enough to trade: on the next session, the market's own price of the spread the rule would pick must be at least 80% of the
 model's (`fund_options` on Upstox's live chain). Otherwise the backtest is taken to overstate the premium, and nothing changes.
 
-### Result (2026-12-06): backtest GO; the live check is due on 7 December
+### Result (2026-12-06): backtest GO
 
 | | Trades | Mean net return per rupee at risk (95%) | Wins | Fund at 2% at risk a week | at 5% |
 |---|---|---|---|---|---|
@@ -1856,6 +1856,26 @@ fixed beforehand still needs the market's own price (`scripts/fund_weekly_put_li
 a credit of 59.2 at the market against 65.2 at the model, 91% (the bar is 80%). If the check passes, the weekly spread is a
 new idea on trial at the starting size, 2% of the fund at risk; it sells the same downside as the monthly spreads, so a crash
 would hit all of them (the owner's call, asked 2026-12-06).
+
+### Live check (7 December): PASS; the weekly sleeve trades on trial at 2% (owner, 2026-12-07)
+
+Run on the session of 7 December, after the close, on its last trades (`reports/fund_weekly_put_live_check.json`):
+the rule picks the 15 December spread, 25,600 / 25,200, 6 sessions out. The market paid a credit of 65.6 against
+75.5 at Black-76 on India VIX (14.96): 87%, above the 80% bar. The owner had answered "Yes, add them" if it passed.
+
+- A new analyst, `weekly_put`, sells one Nifty weekly put credit spread at a time on the listed expiry nearest 5
+  sessions out (3 to 8), held to expiry (`fund_options.WEEKLY_*`, `put_spread_signal(weekly=True)`). It trades only
+  while the backtest says GO and the price check says PASS (`fund_cycle.weekly_sleeve_mode`; a preview does not count).
+- It is on trial: its backtest reuses the Nifty data the monthly rule was designed on, so the scorecard counts none of it
+  and its own record decides. While on trial it risks 2% of the fund per spread, the owner's size
+  (`fund_scorecard.OWNER_TRIAL_SIZE`), not half the starting size; once its record has 20 positions it is proven
+  (sized by its record) or failed (no money), as for every strategy.
+- If the fund already holds a spread on the same Nifty expiry (a monthly spread near its end), the weekly one waits a
+  week: the fund keeps one structure per index and expiry.
+- The options cap rises from 12% to 14% of the fund (`orch.OPTION_CLASS_CAP`), so the two monthly spreads at 5% and the
+  weekly at 2% fit with room for a held one's gains.
+- Risk: all three spreads lose when Indian stocks fall sharply. In the backtest the weekly spreads alone at 2% had a
+  worst fall of -12% (since 2019, -8%).
 
 ## Turn of the month: result (2026-12-06): NO-GO on all three
 

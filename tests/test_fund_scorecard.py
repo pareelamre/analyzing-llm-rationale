@@ -130,6 +130,12 @@ class ScorecardTests(unittest.TestCase):
         self.assertEqual((rows["blend_model"]["status"], rows["blend_model"]["size"]),
                          ("trial", "1/32 of the Kelly bet per market"))
         self.assertIn("Brier", rows["blend_model"]["context"])
+        # The weekly spreads are on trial at the owner's 2% (2026-12-07), not half the starting size.
+        weekly = rows["weekly_put"]
+        self.assertEqual((weekly["status"], weekly["size"], weekly["tests"]),
+                         ("trial", "2.0% of the fund at risk per spread", []))
+        self.assertIn("While on trial the owner set 2.0%", weekly["why"])
+        self.assertIn("823 weeks", weekly["context"])
         self.assertTrue(all(t["idea"] and t["result"] and t["verdict"] for t in card["tested"]))
 
     def test_losses_in_the_fund_take_a_proven_strategys_money_away(self):
@@ -147,6 +153,17 @@ class ScorecardTests(unittest.TestCase):
         self.assertEqual((put["status"], put["scale"]), ("trial", sc.TRIAL_SCALE))
         put = lose(20)  # 20 more and even the high end is below zero
         self.assertEqual((put["status"], put["scale"]), ("failed", 0.0))
+
+    def test_the_owners_trial_size_ends_when_the_weekly_record_fails(self):
+        conn = _fund()
+        spread = {"id": "nse_fo:NIFTY:put_spread:w", "label": "weekly", "venue": "nse_fo", "asset_class": "option",
+                  "underlying": "NIFTY", "currency": "USD", "multiplier": 1.0, "legs": [{"strike": 1}]}
+        for i in range(25):
+            ledger.buy(conn, FUND, spread, "BULL", 1, 50.0, attribution={"weekly_put": 1.0}, now="2026-12-08T00:00:00+00:00")
+            ledger.sell(conn, FUND, spread["id"], "BULL", 1, 0.0 if i % 5 else 60.0, action="expire",
+                        now="2026-12-08T01:00:00+00:00")
+        weekly = {r["analyst"]: r for r in sc.scorecard(conn, FUND, _ROOT)["strategies"]}["weekly_put"]
+        self.assertEqual((weekly["status"], weekly["scale"], weekly["size"]), ("failed", 0.0, "no money"))
 
     def test_a_strategy_with_no_test_and_a_losing_record_fails(self):
         conn = _fund()
@@ -166,7 +183,7 @@ class ScorecardTests(unittest.TestCase):
         card = sc.scorecard(conn, FUND, _ROOT)
         self.assertEqual(card["retired_records"], [{"analyst": "agent_transfer", "positions": 1, "realized_usd": 1.0}])
         self.assertEqual({r["analyst"]: r["live"]["positions"] for r in card["strategies"]},
-                         {"put_premium": 0, "pairs_model": 0, "blend_model": 0})
+                         {"put_premium": 0, "weekly_put": 0, "pairs_model": 0, "blend_model": 0})
 
     def test_bank_nifty_counts_and_shares_the_size_only_while_its_test_says_go(self):
         import json
