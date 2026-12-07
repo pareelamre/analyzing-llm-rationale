@@ -39,14 +39,22 @@ STARTING_SIZE = {"option": orch.OPTION_RISK, "pair": 2 * orch.PAIR_RISK, "event"
 #: record's own size and never go past MAX_SCALE. "Raise to 5% each" (owner, 2026-12-06): the record sizes each put
 #: spread at 4.1% (a quarter-Kelly bet at the low end of its range, shared by the two spreads).
 OWNER_SIZE: dict[str, float] = {"put_premium": 0.05}
+#: Sizes the owner chose for a strategy on trial, in place of half the starting size. "Yes, add them" at 2% at risk
+#: (owner, 2026-12-07), once the weekly spreads' check of the market's prices passed.
+OWNER_TRIAL_SIZE: dict[str, float] = {"weekly_put": 0.02}
 
 #: The strategies the fund runs, and how each is sized.
 STRATEGIES = {
     "put_premium": {"label": "Put premium (Nifty and Bank Nifty put spreads)", "kind": "option",
                     "market": "Index options"},
+    "weekly_put": {"label": "Weekly put premium (Nifty weekly put spreads)", "kind": "option",
+                   "market": "Index options"},
     "pairs_model": {"label": "Commodity pairs", "kind": "pair", "market": "Commodities"},
     "blend_model": {"label": "Blend analyst (market and model)", "kind": "event", "market": "Prediction markets"},
 }
+
+#: The weekly Nifty put-spread test (docs/fund.md, "Weekly Nifty put spreads").
+WEEKLY_REPORT = "fund_weekly_put_eval.json"
 
 #: The Bank Nifty put-spread test (docs/fund.md, "Bank Nifty put spreads").
 BANK_NIFTY_REPORT = "fund_banknifty_put_eval.json"
@@ -154,6 +162,13 @@ def test_evidence(analyst: str, root: Path) -> tuple[list[Evidence], Optional[st
             return [ndx], context
         return [ndx, bank], (f"{context} Bank Nifty counts at half weight: it shares the Nifty backtest's months "
                              f"and much of its movement.")
+    if analyst == "weekly_put":
+        test = _load(root / "reports" / WEEKLY_REPORT).get("put_spread") or {}
+        if not test.get("trades"):
+            return [], "Its backtest report is missing."
+        return [], (f"Its Nifty backtest ({test['trades']} weeks, {float(test['mean_return']) * 100:+.1f}% per rupee "
+                    f"at risk) passed, and so did the check of the market's prices, but it reuses the Nifty data the "
+                    f"monthly spreads were designed on, so it is not counted: its own record decides.")
     if analyst == "pairs_model":
         return [], ("No out-of-sample test yet: the US backtest (2011-2026) chose which pairs to trade, "
                     "so it is not counted.")
@@ -291,6 +306,10 @@ def scorecard(conn: Optional[sqlite3.Connection], fund_id: str, root: Path,
             record = _size_text(spec["kind"], scale)
             scale = round(min(MAX_SCALE, OWNER_SIZE[analyst] / STARTING_SIZE[spec["kind"]]), 4)
             why += f" The owner set {_size_text(spec['kind'], scale)} (its record alone gives {record})."
+        elif status == "trial" and analyst in OWNER_TRIAL_SIZE:
+            record = _size_text(spec["kind"], scale)
+            scale = round(min(MAX_SCALE, OWNER_TRIAL_SIZE[analyst] / STARTING_SIZE[spec["kind"]]), 4)
+            why += f" While on trial the owner set {_size_text(spec['kind'], scale)} (half the starting size is {record})."
         live_score = pool([], live)
         rows.append({
             "analyst": analyst, "label": spec["label"], "market": spec["market"], "kind": spec["kind"],

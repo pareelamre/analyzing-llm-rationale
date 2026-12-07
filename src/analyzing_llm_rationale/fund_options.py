@@ -578,17 +578,32 @@ SLEEVE_RULES = {
 SLEEVE_RULE = SLEEVE_RULES["NIFTY"]
 SLEEVE_DOCS = {"NIFTY": "docs/fund.md, Put premium sleeve", "BANKNIFTY": "docs/fund.md, Bank Nifty put spreads"}
 
+#: The weekly put sleeve (docs/fund.md, "Weekly Nifty put spreads", owner 2026-12-07): the same spread on Nifty's
+#: weekly options, on the listed expiry nearest 5 sessions out within 3 to 8, one at a time, held to expiry.
+WEEKLY_SYMBOL = "NIFTY"
+WEEKLY_SESSIONS = (5.0, 3.0, 8.0)
+WEEKLY_RULE = ("sell one Nifty weekly put credit spread at a time, held to expiry; tested on Nifty 2010-2026 "
+               "(823 weeks) and checked against the market's prices on 7 December 2026")
+WEEKLY_DOC = "docs/fund.md, Weekly Nifty put spreads"
+WEEKLY_LABEL = "Nifty weekly put premium"
+
 
 def put_spread_signal(forecast: Mapping[str, Any], rows: Sequence[Mapping[str, Any]], now: datetime, *,
                       quote_fn: QuoteFn, price_source: str, trust: float = orch.DEFAULT_TRUST,
-                      analyst: str = "put_premium", symbol: str = SLEEVE_SYMBOL) -> dict[str, Any]:
-    """The sleeve's put credit spread on one index ({"signal", "quotes"}), or why there is none ({"skipped"})."""
+                      analyst: str = "put_premium", symbol: str = SLEEVE_SYMBOL, weekly: bool = False) -> dict[str, Any]:
+    """The sleeve's put credit spread on one index ({"signal", "quotes"}), or why there is none ({"skipped"}).
+    ``weekly`` picks the weekly sleeve's expiry band, rule and label instead of the monthly sleeve's."""
     name, spot_key = INDEX_OPTIONS[symbol]
-    short, rule = SLEEVE_NAMES[symbol], SLEEVE_RULES[symbol]
+    short = SLEEVE_NAMES[symbol]
+    rule = WEEKLY_RULE if weekly else SLEEVE_RULES[symbol]
+    doc = WEEKLY_DOC if weekly else SLEEVE_DOCS[symbol]
+    label = WEEKLY_LABEL if weekly else f"{short} put premium"
+    sessions = WEEKLY_SESSIONS if weekly else SLEEVE_SESSIONS
+    built_by = "weekly put sleeve" if weekly else "put premium sleeve"
 
     def skip(why: str) -> dict[str, Any]:
         return {"signal": None, "quotes": {}, "skipped": {"instrument": f"nse_fo:{symbol}",
-                                                          "label": f"{short} put premium", "reason": why}}
+                                                          "label": label, "reason": why}}
 
     fc = {f["name"]: f for f in forecast.get("indices") or []}.get(name)
     if not fc or not fc.get("horizons"):
@@ -604,7 +619,7 @@ def put_spread_signal(forecast: Mapping[str, Any], rows: Sequence[Mapping[str, A
         return skip(f"no {name} price")
     priced_at = datetime.fromisoformat(spot_q["at"]) if spot_q.get("at") else now
     chains = option_contracts(rows, symbol, today)
-    target, low, high = SLEEVE_SESSIONS
+    target, low, high = sessions
     band = [(abs(tau - target), e, tau) for e in chains
             if low <= (tau := sessions_left(priced_at, e, holidays)) <= high]
     if not band:
@@ -632,10 +647,10 @@ def put_spread_signal(forecast: Mapping[str, Any], rows: Sequence[Mapping[str, A
     source = f"index model, {as_of} close"
     return {"skipped": None, "quotes": {inst["id"]: q}, "signal": orch.Signal(
         analyst=analyst, instrument=inst, side=s.side, price=q["ask"], edge=edge, trust=trust, reason=rule,
-        facts=[orch._fact("rule", rule, SLEEVE_DOCS[symbol]),
+        facts=[orch._fact("rule", rule, doc),
                orch._fact("index", f"{name} at {_num(spot)}", f"Upstox, {spot_q.get('source', 'quote')}"),
                orch._fact("expiry", f"{expiry.day} {expiry:%b %Y}, {tau:.1f} sessions left", "NSE"),
-               orch._fact("structure", _legs_text(s), "put premium sleeve"),
+               orch._fact("structure", _legs_text(s), built_by),
                orch._fact("credit", f"{_rupees(s.const - q['ask'])} per unit", price_source),
                orch._fact("the most it can lose", f"{_rupees(q['ask'])} per unit", price_source),
                orch._fact("model value at expiry", f"{_rupees(worth)} per unit", source),

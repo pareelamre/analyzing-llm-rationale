@@ -78,6 +78,10 @@ PUT_SLEEVE_REPORT_PATH = ROOT / "reports" / "fund_ndx_put_eval.json"
 BANKNIFTY_SLEEVE_REPORT_PATH = ROOT / "reports" / "fund_banknifty_put_eval.json"
 #: The put premium sleeve's analyst (docs/fund.md, "Put premium sleeve").
 PUT_SLEEVE = "put_premium"
+#: The weekly put sleeve (docs/fund.md, "Weekly Nifty put spreads"): its backtest and its check of the market's prices.
+WEEKLY_SLEEVE = "weekly_put"
+WEEKLY_REPORT_PATH = ROOT / "reports" / "fund_weekly_put_eval.json"
+WEEKLY_CHECK_PATH = ROOT / "reports" / "fund_weekly_put_live_check.json"
 BLEND_PATH = ROOT / "configs" / "fund_blend.json"
 #: Owner instructions carried out at the next trading cycle (trims to a risk limit).
 OWNER_ACTIONS_PATH = ROOT / "configs" / "fund_owner_actions.json"
@@ -527,6 +531,15 @@ def put_sleeve_modes() -> dict[str, str]:
     return {"NIFTY": base, "BANKNIFTY": base if bank else "OFF"}
 
 
+def weekly_sleeve_mode() -> str:
+    """The weekly put sleeve trades only while its backtest says GO and the check of the market's prices passed
+    (a preview does not count)."""
+    check = _load_json(WEEKLY_CHECK_PATH)
+    ok = (_load_json(WEEKLY_REPORT_PATH).get("backtest_verdict") == "GO" and check.get("verdict") == "PASS"
+          and not str(check.get("label") or "").startswith("preview"))
+    return "GO" if ok else "OFF"
+
+
 def sleeve_symbol(instrument_id: str) -> str:
     """The index of a sleeve spread, from its id ``nse_fo:{symbol}:...``."""
     parts = instrument_id.split(":")
@@ -534,9 +547,9 @@ def sleeve_symbol(instrument_id: str) -> str:
 
 
 def options_cycle(index_forecast: dict, now: datetime, quote_fn, price_source: str, held: dict, *,
-                  sleeve: Sequence[str] = ()) -> dict:
-    """The options analyst's signals, values and quotes, and the put premium sleeve's spread on each
-    index in ``sleeve``, or why there were none."""
+                  sleeve: Sequence[str] = (), weekly: bool = False) -> dict:
+    """The options analyst's signals, values and quotes, the put premium sleeve's spread on each
+    index in ``sleeve``, and with ``weekly`` the weekly sleeve's Nifty spread, or why there were none."""
     empty = {"signals": [], "skipped": [], "values": {}, "quotes": {}, "sleeve": []}
     if not index_forecast.get("indices"):
         return empty
@@ -547,6 +560,9 @@ def options_cycle(index_forecast: dict, now: datetime, quote_fn, price_source: s
     out = fo.option_signals(index_forecast, rows, now, quote_fn=quote_fn, price_source=price_source, held=held)
     out["sleeve"] = [fo.put_spread_signal(index_forecast, rows, now, quote_fn=quote_fn, price_source=price_source,
                                           symbol=symbol) for symbol in sleeve]
+    if weekly:
+        out["sleeve"].append(fo.put_spread_signal(index_forecast, rows, now, quote_fn=quote_fn, price_source=price_source,
+                                                  analyst=WEEKLY_SLEEVE, symbol=fo.WEEKLY_SYMBOL, weekly=True))
     return out
 
 
@@ -823,15 +839,22 @@ def run(now: Optional[datetime] = None) -> dict:
     sleeve_ids = {p["instrument_id"] for p in snapshot["positions"] if PUT_SLEEVE in (p.get("attribution") or {})}
     sleeve_wanted = [sym for sym in fo.SLEEVE_SYMBOLS
                      if sleeve_modes.get(sym) == "GO" and sym not in {sleeve_symbol(i) for i in sleeve_ids}]
+    # The weekly sleeve holds one Nifty weekly spread at a time, also to expiry.
+    weekly_mode = weekly_sleeve_mode()
+    weekly_ids = {p["instrument_id"] for p in snapshot["positions"] if WEEKLY_SLEEVE in (p.get("attribution") or {})}
+    weekly_wanted = weekly_mode == "GO" and not weekly_ids
     if can_trade:
         nse_open, nse_closed = hours["nse_fo"]
         if nse_open:
             options = options_cycle(_load_json(INDEX_FORECAST_PATH), now, quote_fn, price_source, option_specs,
-                                    sleeve=sleeve_wanted)
+                                    sleeve=sleeve_wanted, weekly=weekly_wanted)
             quotes.update(options["quotes"])
         else:
             option_skips = [{"instrument": f"nse_fo:{sym}", "label": f"{fo.SLEEVE_NAMES[sym]} put premium",
                              "reason": nse_closed} for sym in sleeve_wanted]
+            if weekly_wanted:
+                option_skips.append({"instrument": f"nse_fo:{fo.WEEKLY_SYMBOL}", "label": fo.WEEKLY_LABEL,
+                                     "reason": nse_closed})
         # The options analyst is retired: only a failed option list and the sleeve's own skips are reported.
         option_skips += [s for s in options["skipped"] if s.get("instrument") == "nse_fo"]
         for spread in options.get("sleeve") or []:
@@ -858,7 +881,7 @@ def run(now: Optional[datetime] = None) -> dict:
         option_skips += left
         result = orch.plan(snapshot, signals, quotes, hedges, forecasts=forecasts, held_pairs=held_pairs,
                            pair_rows=pair_rows, rates=rates, rv_rule=rv_rule, entries=not is_check(now),
-                           option_values={k: v for k, v in options["values"].items() if k not in sleeve_ids},
+                           option_values={k: v for k, v in options["values"].items() if k not in sleeve_ids | weekly_ids},
                            owner_trims=_load_json(OWNER_ACTIONS_PATH).get("trims") or [],
                            owner_holds=_load_json(OWNER_ACTIONS_PATH).get("holds") or [],
                            risk_trims=os.environ.get("FUND_RISK_TRIMS", "1") == "1")
@@ -919,7 +942,10 @@ def run(now: Optional[datetime] = None) -> dict:
                                      "trained_on": blend.get("trained_on")}
     payload["settled"] = settled_events
     payload["options"] = {"mode": "OFF", "put_sleeve": {"mode": sleeve_modes["NIFTY"], "modes": sleeve_modes,
-                                                        "holding": sorted(sleeve_ids)},
+                                                        "holding": sorted(sleeve_ids),
+                                                        "weekly": {"mode": weekly_mode, "holding": sorted(weekly_ids),
+                                                                   "risk_per_structure": orch.OPTION_RISK
+                                                                   * _scale(card, WEEKLY_SLEEVE)}},
                           "prices": price_source, "settled": settled,
                           "indices": [name for name, _key in fo.INDEX_OPTIONS.values()],
                           "risk_per_structure": orch.OPTION_RISK * _scale(card, PUT_SLEEVE),
@@ -975,7 +1001,7 @@ def build_payload(conn: sqlite3.Connection, snapshot: dict, universe: dict, *, n
         t["evidence"] = json.loads(t.pop("evidence_json") or "[]")
     curve = [{"ts": r[0], "nav_usd": r[1]} for r in conn.execute(
         "SELECT ts, nav_usd FROM fund_nav WHERE fund_id = ? ORDER BY ts", (FUND_ID,))]
-    analysts = sorted({s.analyst for s in signals} | {"blend_model", "pairs_model", PUT_SLEEVE})
+    analysts = sorted({s.analyst for s in signals} | {"blend_model", "pairs_model", PUT_SLEEVE, WEEKLY_SLEEVE})
     return {
         "generated_at": now.isoformat(), "fund_id": FUND_ID, "paper": True,
         "nav_usd": snapshot["nav_usd"], "cash_usd": snapshot["cash_usd"], "starting_value": snapshot["starting_value"],
