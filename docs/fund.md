@@ -2030,7 +2030,9 @@ time per index, 21 sessions to expiry. Each later session, the held spread is pr
 at that day's volatility over the sessions left, the tests' half-spreads, and the fund's 2% charges per rupee at risk
 paid again (closing trades both legs again). When closing would keep at least half of the most the spread can earn
 (after those costs), it is closed, and a new spread is sold at the same close by the unchanged rule. Otherwise it is
-held to expiry as now, and the next spread is sold at the expiry close. Only one level (half) is tried. The baseline
+held to expiry as now, and the next spread is sold at the expiry close. A spread whose credit cannot beat its charges
+is always held to expiry, so the rule never closes early at a loss (added with the code, before any run). Only one
+level (half) is tried. The baseline
 is the same simulation with no early close, which is the published tests' rule.
 
 **Measure.** Money made per year per rupee at risk: the sum of the trades' net returns in each calendar year (each
