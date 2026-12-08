@@ -16,15 +16,15 @@
     "unrealized": {
       "blend_model": 7.0469,
       "event_model": 6.8977,
-      "pairs_model": 16.0567,
-      "put_premium": 59.8607,
-      "weekly_put": 0.7577
+      "pairs_model": 15.4866,
+      "put_premium": 61.6621,
+      "weekly_put": 1.4034
     }
   },
   "by_asset_class": {
-    "commodity": 961.615,
+    "commodity": 961.0449,
     "event": 340.8042,
-    "option": 719.0848
+    "option": 721.5319
   },
   "cash_usd": 7429.0314,
   "cash_yield": {
@@ -1909,14 +1909,29 @@
     {
       "nav_usd": 9450.5354,
       "ts": "2026-12-08T18:01:15.274682+00:00"
+    },
+    {
+      "nav_usd": 9452.4125,
+      "ts": "2026-12-08T20:01:02.216221+00:00"
     }
   ],
   "cycle": {
     "orders": 0,
-    "passed": [],
+    "passed": [
+      {
+        "instrument": "copper-aluminium",
+        "label": "copper-aluminium",
+        "reason": "owner hold hold-copper-aluminium-2026-11-23: kept open although this trade needs the price ratio to move further from its 10-year normal (z +1.68): relative value says Copper is the dear leg, the one this trade holds"
+      }
+    ],
     "seeded": null,
-    "signals": 4,
+    "signals": 0,
     "skipped": [
+      {
+        "instrument": "polymarket:friedrich-merz-out-as-chancellor-of-germany-before-2027",
+        "label": "Friedrich Merz out as Chancellor of Germany before December 31, 2026?",
+        "reason": "its forecast points away from its own rationale (rationale checker), so the market prices it alone"
+      },
       {
         "instrument": "kalshi:KXMEDIARELEASEPRISONBREAK-30JAN01-28JAN01",
         "label": "Will A New Season of Prison Break be released Worldwide before Jan 1, 2028?",
@@ -1933,11 +1948,6 @@
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
-        "instrument": "kalshi:KXMARRIAGESTYLESKRAVITZ-HSZK-27JUL01",
-        "label": "Will Harry Styles and Zoe Kravitz be married Before Jul 1, 2027?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
-      },
-      {
         "instrument": "kalshi:KXAGICO-COMP-27Q4",
         "label": "Will any company announce that it has achieved Artificial General Intelligence (AGI) before Jan 1, 2028?",
         "reason": "trivia question (sports, entertainment or novelty): not traded"
@@ -1945,6 +1955,11 @@
       {
         "instrument": "kalshi:KXNFLRETIRE-MEVANS5-2829",
         "label": "Will Mike Evans announce his retirement before the 2028-29 NFL season?",
+        "reason": "trivia question (sports, entertainment or novelty): not traded"
+      },
+      {
+        "instrument": "kalshi:KXMARRIAGESTYLESKRAVITZ-HSZK-27JUL01",
+        "label": "Will Harry Styles and Zoe Kravitz be married Before Jul 1, 2027?",
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
@@ -1975,6 +1990,11 @@
       {
         "instrument": "kalshi:KXNFLCOACHLEAVE-26BSCH-26DEC15",
         "label": "Brian Schottenheimer out before Dec 15, 2026",
+        "reason": "bid and ask are 14 cents apart: no price to trade on"
+      },
+      {
+        "instrument": "polymarket:ucl-ast-psg-2026-12-08-psg",
+        "label": "Will Paris Saint-Germain FC win on 2026-12-08?",
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
@@ -2001,10 +2021,30 @@
         "instrument": "polymarket:col-egn-kau-2026-12-10-exact-score-any-other",
         "label": "Exact Score: Any Other Score?",
         "reason": "no live two-sided price"
+      },
+      {
+        "instrument": "mcx:COPPER",
+        "label": "Copper (MCX COPPER)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+      },
+      {
+        "instrument": "mcx:ALUMINI",
+        "label": "Aluminium (MCX ALUMINI)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+      },
+      {
+        "instrument": "mcx:ZINCMINI",
+        "label": "Zinc (MCX ZINCMINI)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+      },
+      {
+        "instrument": "mcx:LEADMINI",
+        "label": "Lead (MCX LEADMINI)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
       }
     ],
-    "traded": false,
-    "window": "23:31 IST is outside the trading hours"
+    "traded": true,
+    "window": "in window"
   },
   "earn_keep": {
     "blend_model": {
@@ -2045,14 +2085,33 @@
     }
   ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-08T18:01:15.274682+00:00",
+  "generated_at": "2026-12-08T20:01:02.216221+00:00",
   "guard": {
-    "board": 37,
-    "checked": 37,
+    "board": 38,
+    "checked": 38,
     "checker": "Open-Jev 2B (Qwen3.5-2B base)",
     "days_recorded": 30,
-    "dropped": [],
+    "dropped": [
+      {
+        "forecast": 0.04,
+        "forecasted_at": "2026-12-08T17:41:07.066393+00:00",
+        "label": "Friedrich Merz out as Chancellor of Germany before December 31, 2026?",
+        "rationale_yes": 0.8747
+      }
+    ],
     "flags": [
+      {
+        "forecast": 0.18000000000000005,
+        "forecasted_at": "2026-12-08T17:52:41.574092+00:00",
+        "label": "will-the-central-bank-of-colombia-make-no-change-to-the-monetary-policy-interest-rate-at-the-december-2026-meeting",
+        "rationale_yes": 0.8393
+      },
+      {
+        "forecast": 0.040000000000000036,
+        "forecasted_at": "2026-12-08T17:41:07.066393+00:00",
+        "label": "friedrich-merz-out-as-chancellor-of-germany-before-2027",
+        "rationale_yes": 0.8747
+      },
       {
         "forecast": 0.72,
         "forecasted_at": "2026-12-07T17:50:19.231883+00:00",
@@ -2073,7 +2132,7 @@
       }
     ],
     "kind": "checker",
-    "markets": 83,
+    "markets": 164,
     "mode": "live",
     "unchecked": 0
   },
@@ -2085,8 +2144,8 @@
         "why": "BSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
       },
       "mcx": {
-        "open": true,
-        "why": ""
+        "open": false,
+        "why": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
       },
       "nse_fo": {
         "open": false,
@@ -2266,7 +2325,7 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9450.5354,
+  "nav_usd": 9452.4125,
   "net_exposure_by_underlying": {
     "aluminium": -244.6398,
     "copper": 228.2072,
@@ -2323,16 +2382,16 @@
       "instrument_id": "mcx:ALUMINI",
       "kind": "linear",
       "label": "Aluminium (MCX ALUMINI)",
-      "mark": 302.95,
+      "mark": 303.0,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": 0.0404,
+      "pnl_usd": -0.0,
       "quantity": 0.07506416717345492,
       "side": "SHORT",
       "underlying": "aluminium",
-      "value_usd": 244.6802,
+      "value_usd": 244.6398,
       "venue": "mcx"
     },
     {
@@ -2347,16 +2406,16 @@
       "instrument_id": "mcx:COPPER",
       "kind": "linear",
       "label": "Copper (MCX COPPER)",
-      "mark": 1166.05,
+      "mark": 1165.6,
       "marked": true,
       "multiplier": 2500.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": 1.0332,
+      "pnl_usd": 0.9479,
       "quantity": 0.0073110578867048815,
       "side": "LONG",
       "underlying": "copper",
-      "value_usd": 229.2405,
+      "value_usd": 229.1551,
       "venue": "mcx"
     },
     {
@@ -2371,16 +2430,16 @@
       "instrument_id": "mcx:LEADMINI",
       "kind": "linear",
       "label": "Lead (MCX LEADMINI)",
-      "mark": 196.8,
+      "mark": 196.5,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 2.9827,
+      "pnl_usd": 2.6264,
       "quantity": 0.1130653725523496,
       "side": "LONG",
       "underlying": "lead",
-      "value_usd": 239.3383,
+      "value_usd": 238.982,
       "venue": "mcx"
     },
     {
@@ -2395,16 +2454,16 @@
       "instrument_id": "mcx:ZINCMINI",
       "kind": "linear",
       "label": "Zinc (MCX ZINCMINI)",
-      "mark": 350.0,
+      "mark": 350.2,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 12.0003,
+      "pnl_usd": 11.9124,
       "quantity": 0.05959928168036112,
       "side": "SHORT",
       "underlying": "zinc",
-      "value_usd": 248.356,
+      "value_usd": 248.268,
       "venue": "mcx"
     },
     {
@@ -2472,11 +2531,11 @@
       "multiplier": 1.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": null,
-      "pnl_usd": 29.1603,
+      "pnl_usd": 30.1753,
       "quantity": 12.289880162631071,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 298.264,
+      "value_usd": 299.279,
       "venue": "nse_fo"
     },
     {
@@ -2496,11 +2555,11 @@
       "multiplier": 1.0,
       "opened_at": "2026-11-10T20:01:18.295272+00:00",
       "pair_key": null,
-      "pnl_usd": 30.7004,
+      "pnl_usd": 31.4868,
       "quantity": 28.613537030612367,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 231.0847,
+      "value_usd": 231.871,
       "venue": "nse_fo"
     },
     {
@@ -2520,11 +2579,11 @@
       "multiplier": 1.0,
       "opened_at": "2026-12-08T04:01:24.572578+00:00",
       "pair_key": null,
-      "pnl_usd": 0.7577,
+      "pnl_usd": 1.4034,
       "quantity": 57.07151485396354,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 189.7362,
+      "value_usd": 190.3818,
       "venue": "nse_fo"
     }
   ],
@@ -2582,7 +2641,7 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -5.495,
+  "return_pct": -5.476,
   "risk": {
     "alerts": [],
     "limits": {
@@ -2610,6 +2669,16 @@
     "positions": [
       {
         "alerts": [],
+        "entry_worst_case_usd": 269.1,
+        "kind": "option",
+        "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
+        "pnl_usd": 30.18,
+        "side": "BULL",
+        "worst_case_share": 0.0317,
+        "worst_case_usd": 299.28
+      },
+      {
+        "alerts": [],
         "entry_worst_case_usd": 292.33,
         "kind": "binary",
         "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
@@ -2620,33 +2689,23 @@
       },
       {
         "alerts": [],
-        "entry_worst_case_usd": 269.1,
-        "kind": "option",
-        "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-        "pnl_usd": 29.16,
-        "side": "BULL",
-        "worst_case_share": 0.0316,
-        "worst_case_usd": 298.26
-      },
-      {
-        "alerts": [],
         "entry_worst_case_usd": 200.38,
         "kind": "option",
         "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-        "pnl_usd": 30.7,
+        "pnl_usd": 31.49,
         "side": "BULL",
         "worst_case_share": 0.0245,
-        "worst_case_usd": 231.08
+        "worst_case_usd": 231.87
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 188.98,
         "kind": "option",
         "label": "Nifty 50 put credit spread 25,250/25,600, 15 Dec 2026",
-        "pnl_usd": 0.76,
+        "pnl_usd": 1.4,
         "side": "BULL",
         "worst_case_share": 0.0201,
-        "worst_case_usd": 189.74
+        "worst_case_usd": 190.38
       },
       {
         "alerts": [],
@@ -2663,17 +2722,17 @@
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Zinc (MCX ZINCMINI)",
-        "pnl_usd": 12.0,
+        "pnl_usd": 11.91,
         "side": "SHORT",
         "worst_case_share": 0.0039,
-        "worst_case_usd": 37.25
+        "worst_case_usd": 37.24
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 36.7,
         "kind": "linear",
         "label": "Aluminium (MCX ALUMINI)",
-        "pnl_usd": 0.04,
+        "pnl_usd": 0.0,
         "side": "SHORT",
         "worst_case_share": 0.0039,
         "worst_case_usd": 36.7
@@ -2683,24 +2742,24 @@
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Lead (MCX LEADMINI)",
-        "pnl_usd": 2.98,
+        "pnl_usd": 2.63,
         "side": "LONG",
         "worst_case_share": 0.0038,
-        "worst_case_usd": 35.9
+        "worst_case_usd": 35.85
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 34.23,
         "kind": "linear",
         "label": "Copper (MCX COPPER)",
-        "pnl_usd": 1.03,
+        "pnl_usd": 0.95,
         "side": "LONG",
         "worst_case_share": 0.0036,
-        "worst_case_usd": 34.39
+        "worst_case_usd": 34.37
       }
     ],
-    "worst_case_total_share": 0.1274,
-    "worst_case_total_usd": 1204.13
+    "worst_case_total_share": 0.1276,
+    "worst_case_total_usd": 1206.5
   },
   "scorecard": {
     "retired_records": [
