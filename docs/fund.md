@@ -2048,6 +2048,24 @@ GO: the monthly Nifty and Bank Nifty spreads close at half their most and the sl
 trading window (the weekly spreads are not part of this test and keep holding to expiry). NO-GO: recorded, nothing
 changes. Data: daily closes through 2026-12-04 (`scripts/fund_put_takeprofit_eval.py`).
 
+### Result (2026-12-08): NO-GO
+
+| | Trades (closed early) | Sessions held | Mean per trade | Wins | Per year, held to expiry | Per year, taking profit | Largest fall at 5%, held / taking profit |
+|---|---|---|---|---|---|---|---|
+| Nifty | 194 / 362 (306) | 21 / 11.2 | +6.7% / +3.7% | 82% / 89% | +76.7 points | +78.4 points | -11.4% / -14.6% |
+| Bank Nifty | 195 / 365 (311) | 21 / 11.2 | +6.8% / +1.9% | 84% / 87% | +77.8 points | **+40.3 points** | -11.5% / **-19.0%** |
+| Nasdaq-100 | 283 / 532 (459) | 21 / 11.2 | +10.3% / +5.9% | 85% / 90% | +121.5 points | +130.7 points | -12.1% / **-19.2%** |
+
+(Per year: the sum of the trades' net returns per rupee at risk in each calendar year, averaged over the years.)
+Pooled yearly difference, 95% interval: -32.2 to +18.6 points. All three conditions fail: Nifty gains only +1.7 points
+a year and Bank Nifty loses 37.5, the interval spans zero, and every index's largest fall is 3 to 7.5 points deeper.
+
+Closing at half the most doubles the trades and raises the win rate, but each trade earns about half as much, the
+second set of charges eats much of the gain, and a crash still hits whichever spread is open: a fresh spread sold
+after an early close carries its full risk again. The held-to-expiry results match the published tests (194, 195 and
+283 trades; +6.7%, +6.8% and +10.3% per trade), so the simulation is the same rule. The sleeve keeps holding each
+spread to expiry.
+
 ## Earn your keep (owner, 2026-11-30)
 
 **Why.** The owner: "I just want to earn money from prediction markets. I don't care if we have an edge or not, as long as

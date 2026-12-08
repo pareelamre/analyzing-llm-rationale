@@ -102,6 +102,8 @@ TESTED = (
      "result": "+7.1% per rupee at risk (97.5% range +0.9% to +12.8%), but it moves with Bank Nifty (0.94)"},
     {"idea": "Turn of the month", "market": "Indices", "date": "2026-12-06", "verdict": "NO-GO",
      "result": "since 2013 no index clears zero: Nifty +0.23% a trade (95% -0.06% to +0.53%)"},
+    {"idea": "Taking profit early on put spreads", "market": "Index options", "date": "2026-12-08", "verdict": "NO-GO",
+     "result": "+1.7, -37.5 and +9.3 points a year (bar was 1 point on each); every largest fall deeper"},
 )
 
 
