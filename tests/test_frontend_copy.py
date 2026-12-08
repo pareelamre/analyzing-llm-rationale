@@ -1011,6 +1011,26 @@ function escHtml(s) {
                 self.assertIn('<div class="market-table-wrap">', index)
                 self.assertIn('.market-table-wrap {', index)
 
+    def test_phones_do_not_pan_sideways(self):
+        # Owner, 2026-12-08: the site did not work well on phones. At 375px the edge
+        # board's market table was ~790px wide and dragged the whole board sideways,
+        # the fund chart's text shrank to ~4px, and a long link in a forecast pushed
+        # the chat sideways.
+        for name, index in self._both().items():
+            with self.subTest(build=name):
+                self.assertIn('<table class="eb-table eb-markets-table">', index)
+                self.assertIn('<td class="eb-lead-cell">${lead}</td></tr>', index)
+                self.assertIn(".eb-markets-table > tbody > tr.eb-row { border-bottom", index)
+                self.assertIn(".chat-md, .msg-user { overflow-wrap: break-word; }", index)
+                self.assertIn("function _eqChartSize(W, H) {", index)
+                self.assertIn("_equitySvg(curves, ..._eqChartSize(760, 300)", index)
+                self.assertIn("label: 'Foresea Fund' }], ..._eqChartSize(760, 260)", index)
+                self.assertIn(".market-table { min-width: 0; }", index)
+                self.assertIn(
+                    ".prompt-model-select, .auth-input, #feedbackMsg, #feedbackEmail { font-size: 16px !important; }",
+                    index,
+                )
+
     def test_the_landing_market_timestamps_are_dynamic(self):
         for name, index in self._both().items():
             with self.subTest(file=name):
