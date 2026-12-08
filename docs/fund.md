@@ -2002,6 +2002,70 @@ Pooled +0.6 points (-0.1 to +1.3): not entirely above zero, and no index reaches
 trades in high-volatility months did better in all three, but a 25% lean either way is too small to turn that into
 money, and a bigger lean would be a setting chosen after seeing this. The sleeve keeps its size.
 
+## Leverage on the put spreads (owner, 2026-12-08): stays at 5% each
+
+The owner offered to use leverage on the index options "if we are doing well". The fund's live record is two spreads
+(Nifty 8 December, Bank Nifty 29 December); the evidence is the backtests. Two-index backtest (Nifty and Bank Nifty
+sold on the same days, 195 decisions, 2010-2026), simple monthly path:
+
+| Risk per spread | Per year | Largest fall | Worst month |
+|---|---|---|---|
+| 4.1% (the record's own size) | +6.2% | -16.1% | -8.4% |
+| 5% (now) | +7.4% | -19.6% | -10.2% |
+| 7.5% | +10.7% | -28.9% | -15.3% |
+| 10% | +13.5% | -38.0% | -20.4% |
+| 15% | +17.7% | -54.6% | -30.6% |
+
+The Indian data start in 2010, so no 2008-type crash is in it. The owner chose "Keep 5% each". Nothing changes.
+
+## Taking profit early on the put spreads (pre-registered 2026-12-08, before any result)
+
+**Why.** The owner wants the most profit from the index options without more leverage. The sleeve holds each spread
+to expiry. Option sellers often buy a spread back once most of its credit is earned and sell a fresh one: the last
+weeks of a spread earn little and carry most of its crash risk. The fund never tested it.
+
+**Rule.** The published put-spread tests, unchanged in what they sell and how they price it: Nifty (India VIX), Bank
+Nifty (India VIX times the Bank Nifty/Nifty 60-session volatility ratio) and the Nasdaq-100 (VXN), one spread at a
+time per index, 21 sessions to expiry. Each later session, the held spread is priced to close at that close: Black-76
+at that day's volatility over the sessions left, the tests' half-spreads, and the fund's 2% charges per rupee at risk
+paid again (closing trades both legs again). When closing would keep at least half of the most the spread can earn
+(after those costs), it is closed, and a new spread is sold at the same close by the unchanged rule. Otherwise it is
+held to expiry as now, and the next spread is sold at the expiry close. A spread whose credit cannot beat its charges
+is always held to expiry, so the rule never closes early at a loss (added with the code, before any run). Only one
+level (half) is tried. The baseline
+is the same simulation with no early close, which is the published tests' rule.
+
+**Measure.** Money made per year per rupee at risk: the sum of the trades' net returns in each calendar year (each
+trade risks the same share of the fund). Both rules run over the same sessions.
+
+**Verdict.** GO only if all three hold:
+1. On each of the three indices, the mean yearly sum is at least 1 point higher than holding to expiry.
+2. The pooled 95% interval (4,000 bootstrap draws over index-years) of the yearly difference is entirely above zero.
+3. On each index, at 5% of the fund at risk per spread, the largest fall of the fund's path (trades in date order) is
+   no more than 2 points deeper than holding to expiry.
+
+GO: the monthly Nifty and Bank Nifty spreads close at half their most and the sleeve sells the next one in the same
+trading window (the weekly spreads are not part of this test and keep holding to expiry). NO-GO: recorded, nothing
+changes. Data: daily closes through 2026-12-04 (`scripts/fund_put_takeprofit_eval.py`).
+
+### Result (2026-12-08): NO-GO
+
+| | Trades (closed early) | Sessions held | Mean per trade | Wins | Per year, held to expiry | Per year, taking profit | Largest fall at 5%, held / taking profit |
+|---|---|---|---|---|---|---|---|
+| Nifty | 194 / 362 (306) | 21 / 11.2 | +6.7% / +3.7% | 82% / 89% | +76.7 points | +78.4 points | -11.4% / -14.6% |
+| Bank Nifty | 195 / 365 (311) | 21 / 11.2 | +6.8% / +1.9% | 84% / 87% | +77.8 points | **+40.3 points** | -11.5% / **-19.0%** |
+| Nasdaq-100 | 283 / 532 (459) | 21 / 11.2 | +10.3% / +5.9% | 85% / 90% | +121.5 points | +130.7 points | -12.1% / **-19.2%** |
+
+(Per year: the sum of the trades' net returns per rupee at risk in each calendar year, averaged over the years.)
+Pooled yearly difference, 95% interval: -32.2 to +18.6 points. All three conditions fail: Nifty gains only +1.7 points
+a year and Bank Nifty loses 37.5, the interval spans zero, and every index's largest fall is 3 to 7.5 points deeper.
+
+Closing at half the most doubles the trades and raises the win rate, but each trade earns about half as much, the
+second set of charges eats much of the gain, and a crash still hits whichever spread is open: a fresh spread sold
+after an early close carries its full risk again. The held-to-expiry results match the published tests (194, 195 and
+283 trades; +6.7%, +6.8% and +10.3% per trade), so the simulation is the same rule. The sleeve keeps holding each
+spread to expiry.
+
 ## Earn your keep (owner, 2026-11-30)
 
 **Why.** The owner: "I just want to earn money from prediction markets. I don't care if we have an edge or not, as long as
