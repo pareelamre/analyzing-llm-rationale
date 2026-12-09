@@ -11,22 +11,22 @@
       "blend_model": -76.8005,
       "event_model": 78.8392,
       "pairs_model": -16.5634,
-      "put_premium": 8.8381
+      "put_premium": 40.3103
     },
     "unrealized": {
       "blend_model": 7.0469,
       "event_model": 6.8977,
-      "pairs_model": 15.6425,
-      "put_premium": 62.2174,
-      "weekly_put": 1.4034
+      "pairs_model": 15.8868,
+      "put_premium": 30.6135,
+      "weekly_put": 1.8862
     }
   },
   "by_asset_class": {
-    "commodity": 961.2008,
+    "commodity": 961.4451,
     "event": 340.8042,
-    "option": 722.0872
+    "option": 490.5818
   },
-  "cash_usd": 7429.8212,
+  "cash_usd": 7661.6777,
   "cash_yield": {
     "buffer_usd": 500.0,
     "earned_usd": 7.01,
@@ -1925,6 +1925,10 @@
     {
       "nav_usd": 9453.9133,
       "ts": "2026-12-09T00:01:27.801796+00:00"
+    },
+    {
+      "nav_usd": 9454.5088,
+      "ts": "2026-12-09T02:00:54.689821+00:00"
     }
   ],
   "cycle": {
@@ -1937,6 +1941,11 @@
         "instrument": "polymarket:friedrich-merz-out-as-chancellor-of-germany-before-2027",
         "label": "Friedrich Merz out as Chancellor of Germany before December 31, 2026?",
         "reason": "its forecast points away from its own rationale (rationale checker), so the market prices it alone"
+      },
+      {
+        "instrument": "polymarket:will-the-fed-increase-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808636",
+        "label": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+        "reason": "closes within a day"
       },
       {
         "instrument": "kalshi:KXMEDIARELEASEPRISONBREAK-30JAN01-28JAN01",
@@ -2025,7 +2034,7 @@
       }
     ],
     "traded": false,
-    "window": "05:31 IST is outside the trading hours"
+    "window": "07:30 IST is outside the trading hours"
   },
   "earn_keep": {
     "blend_model": {
@@ -2066,7 +2075,7 @@
     }
   ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-09T00:01:27.801796+00:00",
+  "generated_at": "2026-12-09T02:00:54.689821+00:00",
   "guard": {
     "board": 37,
     "checked": 37,
@@ -2306,11 +2315,11 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9453.9133,
+  "nav_usd": 9454.5088,
   "net_exposure_by_underlying": {
     "aluminium": -244.6398,
     "copper": 228.2072,
-    "india_equity": 658.4665,
+    "india_equity": 458.0822,
     "kalshi:KXUSAEXPANDTERRITORY-29JAN21": 292.3297,
     "kalshi:KXZELENSKYPUTIN-29-VPUT": 34.5299,
     "lead": 236.3556,
@@ -2329,8 +2338,7 @@
     "prices": "last trades (Upstox open data), 2% taken off each side",
     "put_sleeve": {
       "holding": [
-        "nse_fo:BANKNIFTY:put_spread:2026-12-29:59300/57000",
-        "nse_fo:NIFTY:put_spread:2026-12-08:24350/23600"
+        "nse_fo:BANKNIFTY:put_spread:2026-12-29:59300/57000"
       ],
       "mode": "GO",
       "modes": {
@@ -2346,7 +2354,14 @@
       }
     },
     "risk_per_structure": 0.05,
-    "settled": []
+    "settled": [
+      {
+        "instrument": "nse_fo:NIFTY:put_spread:2026-12-08:24350/23600",
+        "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
+        "level": 25935.35,
+        "value": 750.0
+      }
+    ]
   },
   "owner_actions": [],
   "paper": true,
@@ -2411,16 +2426,16 @@
       "instrument_id": "mcx:LEADMINI",
       "kind": "linear",
       "label": "Lead (MCX LEADMINI)",
-      "mark": 196.5,
+      "mark": 196.7,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 2.6264,
+      "pnl_usd": 2.8707,
       "quantity": 0.1130653725523496,
       "side": "LONG",
       "underlying": "lead",
-      "value_usd": 238.982,
+      "value_usd": 239.2263,
       "venue": "mcx"
     },
     {
@@ -2507,40 +2522,16 @@
       "instrument_id": "nse_fo:BANKNIFTY:put_spread:2026-12-29:59300/57000",
       "kind": "option",
       "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-      "mark": 2258.121,
+      "mark": 2257.239,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": null,
-      "pnl_usd": 30.7306,
+      "pnl_usd": 30.6135,
       "quantity": 12.289880162631071,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 299.8343,
-      "venue": "nse_fo"
-    },
-    {
-      "asset_class": "option",
-      "attribution": {
-        "put_premium": 1.0
-      },
-      "awaiting_result": false,
-      "collateral_usd": 200.38425800000002,
-      "currency": "INR",
-      "entry_price": 655.647,
-      "instrument_id": "nse_fo:NIFTY:put_spread:2026-12-08:24350/23600",
-      "kind": "option",
-      "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-      "mark": 750.0469999999999,
-      "marked": true,
-      "multiplier": 1.0,
-      "opened_at": "2026-11-10T20:01:18.295272+00:00",
-      "pair_key": null,
-      "pnl_usd": 31.4868,
-      "quantity": 28.613537030612367,
-      "side": "BULL",
-      "underlying": "india_equity",
-      "value_usd": 231.871,
+      "value_usd": 299.7172,
       "venue": "nse_fo"
     },
     {
@@ -2555,16 +2546,16 @@
       "instrument_id": "nse_fo:NIFTY:put_spread:2026-12-15:25600/25250",
       "kind": "option",
       "label": "Nifty 50 put credit spread 25,250/25,600, 15 Dec 2026",
-      "mark": 308.759,
+      "mark": 309.542,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-12-08T04:01:24.572578+00:00",
       "pair_key": null,
-      "pnl_usd": 1.4034,
+      "pnl_usd": 1.8862,
       "quantity": 57.07151485396354,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 190.3818,
+      "value_usd": 190.8646,
       "venue": "nse_fo"
     }
   ],
@@ -2594,7 +2585,7 @@
       "snapshots": 80988
     }
   },
-  "realized_pnl_usd": -646.3024,
+  "realized_pnl_usd": -614.8302,
   "retired": [
     {
       "analyst": "event_model",
@@ -2622,7 +2613,7 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -5.461,
+  "return_pct": -5.455,
   "risk": {
     "alerts": [],
     "limits": {
@@ -2644,7 +2635,7 @@
       {
         "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
         "side": "NO",
-        "worst_case_share": 0.0317
+        "worst_case_share": 0.0316
       }
     ],
     "positions": [
@@ -2653,10 +2644,10 @@
         "entry_worst_case_usd": 269.1,
         "kind": "option",
         "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-        "pnl_usd": 30.73,
+        "pnl_usd": 30.61,
         "side": "BULL",
         "worst_case_share": 0.0317,
-        "worst_case_usd": 299.83
+        "worst_case_usd": 299.72
       },
       {
         "alerts": [],
@@ -2665,28 +2656,18 @@
         "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
         "pnl_usd": 6.9,
         "side": "NO",
-        "worst_case_share": 0.0317,
+        "worst_case_share": 0.0316,
         "worst_case_usd": 299.23
-      },
-      {
-        "alerts": [],
-        "entry_worst_case_usd": 200.38,
-        "kind": "option",
-        "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-        "pnl_usd": 31.49,
-        "side": "BULL",
-        "worst_case_share": 0.0245,
-        "worst_case_usd": 231.87
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 188.98,
         "kind": "option",
         "label": "Nifty 50 put credit spread 25,250/25,600, 15 Dec 2026",
-        "pnl_usd": 1.4,
+        "pnl_usd": 1.89,
         "side": "BULL",
-        "worst_case_share": 0.0201,
-        "worst_case_usd": 190.38
+        "worst_case_share": 0.0202,
+        "worst_case_usd": 190.86
       },
       {
         "alerts": [],
@@ -2723,10 +2704,10 @@
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Lead (MCX LEADMINI)",
-        "pnl_usd": 2.63,
+        "pnl_usd": 2.87,
         "side": "LONG",
         "worst_case_share": 0.0038,
-        "worst_case_usd": 35.85
+        "worst_case_usd": 35.88
       },
       {
         "alerts": [],
@@ -2739,8 +2720,8 @@
         "worst_case_usd": 34.38
       }
     ],
-    "worst_case_total_share": 0.1277,
-    "worst_case_total_usd": 1207.07
+    "worst_case_total_share": 0.1032,
+    "worst_case_total_usd": 975.6
   },
   "scorecard": {
     "retired_records": [
@@ -2769,24 +2750,24 @@
       {
         "analyst": "put_premium",
         "context": "The Nifty backtest it was designed on is in-sample, so it is not counted. Bank Nifty counts at half weight: it shares the Nifty backtest's months and much of its movement.",
-        "kelly_at_low": 0.07058,
+        "kelly_at_low": 0.07171,
         "kind": "option",
         "label": "Put premium (Nifty and Bank Nifty put spreads)",
         "live": {
           "high": null,
           "low": null,
-          "mean": null,
-          "positions": 0,
-          "realized_usd": 0
+          "mean": 0.15706,
+          "positions": 1,
+          "realized_usd": 31.47
         },
         "market": "Index options",
         "scale": 2.5,
         "score": {
-          "counted": 238.5,
-          "high": 0.13653,
-          "low": 0.04045,
-          "mean": 0.08849,
-          "sd": 0.37852
+          "counted": 239.5,
+          "high": 0.13661,
+          "low": 0.04093,
+          "mean": 0.08877,
+          "sd": 0.37775
         },
         "size": "5.0% of the fund at risk per spread",
         "starting_size": "2.0% of the fund at risk per spread",
@@ -2811,7 +2792,7 @@
         ],
         "together": 0.7071,
         "trust": 0.625,
-        "why": "The low end of its range is above zero. A quarter-Kelly bet at that low end is 7.1% of the fund at risk. Its two spreads move together (correlation 0.71), so each gets that divided by 1.71: 4.1%. The owner set 5.0% of the fund at risk per spread (its record alone gives 4.1% of the fund at risk per spread)."
+        "why": "The low end of its range is above zero. A quarter-Kelly bet at that low end is 7.2% of the fund at risk. Its two spreads move together (correlation 0.71), so each gets that divided by 1.71: 4.2%. The owner set 5.0% of the fund at risk per spread (its record alone gives 4.2% of the fund at risk per spread)."
       },
       {
         "analyst": "weekly_put",
@@ -3043,6 +3024,31 @@
   "shadow": {},
   "starting_value": 10000.0,
   "trades": [
+    {
+      "action": "expire",
+      "attribution": {
+        "put_premium": 1.0
+      },
+      "cycle_id": "expiry-2026-12-08",
+      "evidence": [
+        {
+          "figure": "Nifty 50: 25,935.35",
+          "source": "Upstox daily close"
+        }
+      ],
+      "instrument_id": "nse_fo:NIFTY:put_spread:2026-12-08:24350/23600",
+      "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
+      "note": "Expired: Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026. Nifty 50 closed at 25,935.35 on 2026-12-08, so the structure paid \u20b9750.00 per unit.",
+      "note_source": "facts",
+      "notional_usd": 231.8565050158798,
+      "pair_key": null,
+      "price": 750.0,
+      "purpose": "expiry",
+      "quantity": 28.613537030612367,
+      "realized_pnl_usd": 31.472247015879788,
+      "side": "BULL",
+      "ts": "2026-12-09T02:00:54.689821+00:00"
+    },
     {
       "action": "open",
       "attribution": {
@@ -4541,63 +4547,6 @@
       "realized_pnl_usd": 0.8000000000000007,
       "side": "YES",
       "ts": "2026-11-14T16:01:14.886911+00:00"
-    },
-    {
-      "action": "open",
-      "attribution": {
-        "put_premium": 1.0
-      },
-      "cycle_id": "fund-20261110T2001",
-      "evidence": [
-        {
-          "figure": "rule: sell one Nifty put credit spread at a time, held to expiry; tested on Nifty 2010-2026 and, out of sample, the Nasdaq-100 2003-2026",
-          "source": "docs/fund.md, Put premium sleeve"
-        },
-        {
-          "figure": "index: Nifty 50 at 25,044.65",
-          "source": "Upstox, last trade"
-        },
-        {
-          "figure": "expiry: 8 Dec 2026, 19.0 sessions left",
-          "source": "NSE"
-        },
-        {
-          "figure": "structure: sell 24,350 put; buy 23,600 put",
-          "source": "put premium sleeve"
-        },
-        {
-          "figure": "credit: \u20b994.35 per unit",
-          "source": "last trades (Upstox open data), 2% taken off each side"
-        },
-        {
-          "figure": "the most it can lose: \u20b9655.65 per unit",
-          "source": "last trades (Upstox open data), 2% taken off each side"
-        },
-        {
-          "figure": "model value at expiry: \u20b9627.36 per unit",
-          "source": "index model, 2026-11-09 close"
-        },
-        {
-          "figure": "market forward: 25,082.60",
-          "source": "put-call parity at 25,050"
-        },
-        {
-          "figure": "size: 2.0% of the fund",
-          "source": "orchestrator"
-        }
-      ],
-      "instrument_id": "nse_fo:NIFTY:put_spread:2026-12-08:24350/23600",
-      "label": "Nifty 50 put credit spread 23,600/24,350, 8 Dec 2026",
-      "note": "The trader is selling a credit spread on the Nifty 50 index, betting that the price will stay above 24,350 by December 8, 2026, while collecting an initial credit of \u20b994.35 per unit. This position limits the maximum possible loss to \u20b9655.65 per unit, and the trade currently represents 2.0% of the total fund size.",
-      "note_source": "model",
-      "notional_usd": 200.38425800000002,
-      "pair_key": null,
-      "price": 655.647,
-      "purpose": "view",
-      "quantity": 28.613537030612367,
-      "realized_pnl_usd": 0.0,
-      "side": "BULL",
-      "ts": "2026-11-10T20:01:18.295272+00:00"
     }
   ],
   "universe": {
