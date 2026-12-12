@@ -2109,19 +2109,17 @@
     {
       "nav_usd": 9471.6996,
       "ts": "2026-12-12T10:01:24.525954+00:00"
+    },
+    {
+      "nav_usd": 9471.6996,
+      "ts": "2026-12-12T11:17:46.322902+00:00"
     }
   ],
   "cycle": {
     "orders": 0,
-    "passed": [
-      {
-        "instrument": "copper-aluminium",
-        "label": "copper-aluminium",
-        "reason": "owner hold hold-copper-aluminium-2026-11-23: kept open although this trade needs the price ratio to move further from its 10-year normal (z +1.68): relative value says Copper is the dear leg, the one this trade holds"
-      }
-    ],
+    "passed": [],
     "seeded": null,
-    "signals": 0,
+    "signals": 4,
     "skipped": [
       {
         "instrument": "polymarket:friedrich-merz-out-as-chancellor-of-germany-before-2027",
@@ -2129,33 +2127,13 @@
         "reason": "its forecast points away from its own rationale (rationale checker), so the market prices it alone"
       },
       {
-        "instrument": "nse_fo:NIFTY",
-        "label": "Nifty put premium",
-        "reason": "NSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
-      },
-      {
-        "instrument": "mcx:COPPER",
-        "label": "Copper (MCX COPPER)",
-        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
-      },
-      {
-        "instrument": "mcx:ALUMINI",
-        "label": "Aluminium (MCX ALUMINI)",
-        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
-      },
-      {
-        "instrument": "mcx:ZINCMINI",
-        "label": "Zinc (MCX ZINCMINI)",
-        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
-      },
-      {
-        "instrument": "mcx:LEADMINI",
-        "label": "Lead (MCX LEADMINI)",
-        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+        "instrument": "kalshi:KXNCAAFCOACHLEAVE-26DSWI-010127",
+        "label": "Dabo Swinney out before Jan 1, 2027",
+        "reason": "no live two-sided price"
       }
     ],
-    "traded": true,
-    "window": "end-of-day check: exits and risk only, no new positions"
+    "traded": false,
+    "window": "16:47 IST is outside the trading hours"
   },
   "earn_keep": {
     "blend_model": {
@@ -2196,10 +2174,10 @@
     }
   ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-12T10:01:24.525954+00:00",
+  "generated_at": "2026-12-12T11:17:46.322902+00:00",
   "guard": {
-    "board": 33,
-    "checked": 33,
+    "board": 32,
+    "checked": 32,
     "checker": "Open-Jev 2B (Qwen3.5-2B base)",
     "days_recorded": 32,
     "dropped": [
