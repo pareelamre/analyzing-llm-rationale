@@ -14,7 +14,7 @@
       "put_premium": 40.3103
     },
     "unrealized": {
-      "blend_model": 7.7516,
+      "blend_model": 8.4563,
       "event_model": 6.8977,
       "pairs_model": 17.4363,
       "put_premium": 33.4788,
@@ -23,7 +23,7 @@
   },
   "by_asset_class": {
     "commodity": 962.9946,
-    "event": 341.5089,
+    "event": 342.2136,
     "option": 502.3667
   },
   "cash_usd": 7664.1247,
@@ -2105,27 +2105,62 @@
     {
       "nav_usd": 9470.9949,
       "ts": "2026-12-12T08:08:35.645289+00:00"
+    },
+    {
+      "nav_usd": 9471.6996,
+      "ts": "2026-12-12T10:01:24.525954+00:00"
     }
   ],
   "cycle": {
     "orders": 0,
-    "passed": [],
+    "passed": [
+      {
+        "instrument": "copper-aluminium",
+        "label": "copper-aluminium",
+        "reason": "owner hold hold-copper-aluminium-2026-11-23: kept open although this trade needs the price ratio to move further from its 10-year normal (z +1.68): relative value says Copper is the dear leg, the one this trade holds"
+      }
+    ],
     "seeded": null,
-    "signals": 4,
+    "signals": 0,
     "skipped": [
       {
         "instrument": "polymarket:friedrich-merz-out-as-chancellor-of-germany-before-2027",
         "label": "Friedrich Merz out as Chancellor of Germany before December 31, 2026?",
         "reason": "its forecast points away from its own rationale (rationale checker), so the market prices it alone"
+      },
+      {
+        "instrument": "nse_fo:NIFTY",
+        "label": "Nifty put premium",
+        "reason": "NSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
+      },
+      {
+        "instrument": "mcx:COPPER",
+        "label": "Copper (MCX COPPER)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+      },
+      {
+        "instrument": "mcx:ALUMINI",
+        "label": "Aluminium (MCX ALUMINI)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+      },
+      {
+        "instrument": "mcx:ZINCMINI",
+        "label": "Zinc (MCX ZINCMINI)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+      },
+      {
+        "instrument": "mcx:LEADMINI",
+        "label": "Lead (MCX LEADMINI)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
       }
     ],
-    "traded": false,
-    "window": "13:38 IST is outside the trading hours"
+    "traded": true,
+    "window": "end-of-day check: exits and risk only, no new positions"
   },
   "earn_keep": {
     "blend_model": {
       "since": "2026-11-30T20:01:14.782140+00:00",
-      "total_usd": -69.05
+      "total_usd": -68.34
     }
   },
   "exit_watch": {},
@@ -2161,7 +2196,7 @@
     }
   ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-12T08:08:35.645289+00:00",
+  "generated_at": "2026-12-12T10:01:24.525954+00:00",
   "guard": {
     "board": 33,
     "checked": 33,
@@ -2370,7 +2405,7 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9470.9949,
+  "nav_usd": 9471.6996,
   "net_exposure_by_underlying": {
     "aluminium": -244.6398,
     "copper": 228.2072,
@@ -2546,16 +2581,16 @@
       "instrument_id": "kalshi:KXZELENSKYPUTIN-29-VPUT",
       "kind": "binary",
       "label": "Volodymyr Zelenskyy and Vladimir Putin meet before Jan 20, 2029?",
-      "mark": 0.6,
+      "mark": 0.61,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-27T04:01:17.177237+00:00",
       "pair_key": null,
-      "pnl_usd": 7.7516,
+      "pnl_usd": 8.4563,
       "quantity": 70.46919089135656,
       "side": "NO",
       "underlying": "kalshi:KXZELENSKYPUTIN-29-VPUT",
-      "value_usd": 42.2815,
+      "value_usd": 42.9862,
       "venue": "kalshi"
     },
     {
@@ -2661,7 +2696,7 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -5.29,
+  "return_pct": -5.283,
   "risk": {
     "alerts": [],
     "limits": {
@@ -2722,10 +2757,10 @@
         "entry_worst_case_usd": 34.53,
         "kind": "binary",
         "label": "Volodymyr Zelenskyy and Vladimir Putin meet before Jan 20, 2029?",
-        "pnl_usd": 7.75,
+        "pnl_usd": 8.46,
         "side": "NO",
         "worst_case_share": 0.0045,
-        "worst_case_usd": 42.28
+        "worst_case_usd": 42.99
       },
       {
         "alerts": [],
@@ -2769,7 +2804,7 @@
       }
     ],
     "worst_case_total_share": 0.1044,
-    "worst_case_total_usd": 988.32
+    "worst_case_total_usd": 989.03
   },
   "scorecard": {
     "retired_records": [
