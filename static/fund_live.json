@@ -17,15 +17,15 @@
     "unrealized": {
       "blend_model": 6.3422,
       "event_model": -6.5692,
-      "pairs_model": 24.452,
-      "put_premium": 35.3086,
-      "weekly_put": -21.4296
+      "pairs_model": 21.8496,
+      "put_premium": 35.5533,
+      "weekly_put": -14.0042
     }
   },
   "by_asset_class": {
-    "commodity": 970.0103,
+    "commodity": 967.4079,
     "event": 326.6326,
-    "option": 472.6739
+    "option": 480.3441
   },
   "cash_usd": 7695.2536,
   "cash_yield": {
@@ -2386,11 +2386,33 @@
     {
       "nav_usd": 9464.5705,
       "ts": "2026-12-17T08:01:15.484709+00:00"
+    },
+    {
+      "nav_usd": 9469.6383,
+      "ts": "2026-12-17T10:01:08.187117+00:00"
     }
   ],
   "cycle": {
     "orders": 0,
-    "passed": [],
+    "passed": [
+      {
+        "instrument": "copper-aluminium",
+        "label": "copper-aluminium",
+        "reason": "owner hold hold-copper-aluminium-2026-11-23: kept open although this trade needs the price ratio to move further from its 10-year normal (z +1.69): relative value says Copper is the dear leg, the one this trade holds"
+      },
+      {
+        "instrument": "mcx:COPPER",
+        "label": "Copper (MCX COPPER)",
+        "pair_key": "copper-aluminium",
+        "reason": "the fund holds this pair the other way round"
+      },
+      {
+        "instrument": "mcx:ALUMINI",
+        "label": "Aluminium (MCX ALUMINI)",
+        "pair_key": "copper-aluminium",
+        "reason": "the fund holds this pair the other way round"
+      }
+    ],
     "seeded": null,
     "signals": 4,
     "skipped": [
@@ -2402,17 +2424,7 @@
       {
         "instrument": "kalshi:KXMEDIARELEASEPRISONBREAK-30JAN01-28JAN01",
         "label": "Will A New Season of Prison Break be released Worldwide before Jan 1, 2028?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
-      },
-      {
-        "instrument": "kalshi:KXMARRIAGESTYLESKRAVITZ-HSZK-28JAN01",
-        "label": "Will Harry Styles and Zoe Kravitz be married Before Jan 1, 2028?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
-      },
-      {
-        "instrument": "kalshi:KXAGICO-COMP-27Q4",
-        "label": "Will any company announce that it has achieved Artificial General Intelligence (AGI) before Jan 1, 2028?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
+        "reason": "bid and ask are 96 cents apart: no price to trade on"
       },
       {
         "instrument": "kalshi:KXNFLRETIRE-DADAMS17-2829",
@@ -2420,8 +2432,8 @@
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
-        "instrument": "kalshi:KXNFLRETIRE-MSTAFFORD9-2829",
-        "label": "Will Matthew Stafford announce his retirement before the 2028-29 NFL season?",
+        "instrument": "kalshi:KXAGICO-COMP-27Q4",
+        "label": "Will any company announce that it has achieved Artificial General Intelligence (AGI) before Jan 1, 2028?",
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
@@ -2432,12 +2444,32 @@
       {
         "instrument": "kalshi:KXMARRIAGESTYLESKRAVITZ-HSZK-27JUL01",
         "label": "Will Harry Styles and Zoe Kravitz be married Before Jul 1, 2027?",
+        "reason": "bid and ask are 74 cents apart: no price to trade on"
+      },
+      {
+        "instrument": "kalshi:KXNFLRETIRE-MSTAFFORD9-2829",
+        "label": "Will Matthew Stafford announce his retirement before the 2028-29 NFL season?",
+        "reason": "bid and ask are 70 cents apart: no price to trade on"
+      },
+      {
+        "instrument": "kalshi:KXHODGE-32-27JAN01",
+        "label": "Will the Hodge Conjecture be resolved before 2027?",
+        "reason": "bid and ask are 49 cents apart: no price to trade on"
+      },
+      {
+        "instrument": "kalshi:KXMARRIAGESTYLESKRAVITZ-HSZK-28JAN01",
+        "label": "Will Harry Styles and Zoe Kravitz be married Before Jan 1, 2028?",
         "reason": "trivia question (sports, entertainment or novelty): not traded"
+      },
+      {
+        "instrument": "kalshi:KXNFLRETIRE-MSTAFFORD9-2728",
+        "label": "Will Matthew Stafford announce his retirement before the 2027-28 NFL season?",
+        "reason": "bid and ask are 68 cents apart: no price to trade on"
       },
       {
         "instrument": "kalshi:KXMEDIARELEASEPRISONBREAK-30JAN01-27JUL01",
         "label": "Will A New Season of Prison Break be released Worldwide before Jul 1, 2027?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
+        "reason": "bid and ask are 36 cents apart: no price to trade on"
       },
       {
         "instrument": "kalshi:KXNFLRETIRE-MEVANS5-2728",
@@ -2445,9 +2477,9 @@
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
-        "instrument": "kalshi:KXNFLRETIRE-MSTAFFORD9-2728",
-        "label": "Will Matthew Stafford announce his retirement before the 2027-28 NFL season?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
+        "instrument": "kalshi:KXNCAAFCOACHLEAVE-26LRIL-010127",
+        "label": "Lincoln Riley out before Jan 1, 2027",
+        "reason": "bid and ask are 19 cents apart: no price to trade on"
       },
       {
         "instrument": "kalshi:KXNCAAFCOACHLEAVE-26BBEL-010127",
@@ -2455,18 +2487,13 @@
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
-        "instrument": "kalshi:KXFACTORP-35-27JAN01",
-        "label": "Will a polynomial-time classical factoring algorithm be found before Jan 1, 2027?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
-      },
-      {
-        "instrument": "kalshi:KXNCAAFCOACHLEAVE-26LRIL-010127",
-        "label": "Lincoln Riley out before Jan 1, 2027",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
-      },
-      {
         "instrument": "polymarket:will-avengers-doomsday-be-the-top-grossing-movie-of-2026",
         "label": "Will Avengers: Doomsday be the top grossing movie of 2026?",
+        "reason": "trivia question (sports, entertainment or novelty): not traded"
+      },
+      {
+        "instrument": "kalshi:KXFACTORP-35-27JAN01",
+        "label": "Will a polynomial-time classical factoring algorithm be found before Jan 1, 2027?",
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
@@ -2478,15 +2505,20 @@
         "instrument": "kalshi:KXNCAAFCOACHLEAVE-26DSWI-010127",
         "label": "Dabo Swinney out before Jan 1, 2027",
         "reason": "no live two-sided price"
+      },
+      {
+        "instrument": "nse_fo:NIFTY",
+        "label": "Nifty put premium",
+        "reason": "NSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
       }
     ],
-    "traded": false,
-    "window": "13:31 IST is outside the trading hours"
+    "traded": true,
+    "window": "end-of-day check: exits and risk only, no new positions"
   },
   "earn_keep": {
     "blend_model": {
       "since": "2026-11-30T20:01:14.782140+00:00",
-      "total_usd": -69.75
+      "total_usd": -70.46
     }
   },
   "exit_watch": {},
@@ -2522,7 +2554,7 @@
     }
   ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-17T08:01:15.484709+00:00",
+  "generated_at": "2026-12-17T10:01:08.187117+00:00",
   "guard": {
     "board": 37,
     "checked": 37,
@@ -2553,16 +2585,16 @@
     "holiday_list": true,
     "venues": {
       "bse_fo": {
-        "open": true,
-        "why": ""
+        "open": false,
+        "why": "BSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
       },
       "mcx": {
         "open": true,
         "why": ""
       },
       "nse_fo": {
-        "open": true,
-        "why": ""
+        "open": false,
+        "why": "NSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
       }
     }
   },
@@ -2738,7 +2770,7 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9464.5705,
+  "nav_usd": 9469.6383,
   "net_exposure_by_underlying": {
     "aluminium": -244.6398,
     "copper": 228.2072,
@@ -2794,16 +2826,16 @@
       "instrument_id": "mcx:ALUMINI",
       "kind": "linear",
       "label": "Aluminium (MCX ALUMINI)",
-      "mark": 295.45,
+      "mark": 296.6,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": 6.1511,
+      "pnl_usd": 5.2142,
       "quantity": 0.07506416717345492,
       "side": "SHORT",
       "underlying": "aluminium",
-      "value_usd": 250.7909,
+      "value_usd": 249.8539,
       "venue": "mcx"
     },
     {
@@ -2818,16 +2850,16 @@
       "instrument_id": "mcx:COPPER",
       "kind": "linear",
       "label": "Copper (MCX COPPER)",
-      "mark": 1142.05,
+      "mark": 1145.0,
       "marked": true,
       "multiplier": 2500.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": -3.7196,
+      "pnl_usd": -3.1344,
       "quantity": 0.0073110578867048815,
       "side": "LONG",
       "underlying": "copper",
-      "value_usd": 224.4877,
+      "value_usd": 225.0729,
       "venue": "mcx"
     },
     {
@@ -2842,16 +2874,16 @@
       "instrument_id": "mcx:LEADMINI",
       "kind": "linear",
       "label": "Lead (MCX LEADMINI)",
-      "mark": 198.8,
+      "mark": 198.6,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 5.4609,
+      "pnl_usd": 5.2154,
       "quantity": 0.1130653725523496,
       "side": "LONG",
       "underlying": "lead",
-      "value_usd": 241.8165,
+      "value_usd": 241.5711,
       "venue": "mcx"
     },
     {
@@ -2866,16 +2898,16 @@
       "instrument_id": "mcx:ZINCMINI",
       "kind": "linear",
       "label": "Zinc (MCX ZINCMINI)",
-      "mark": 343.1,
+      "mark": 346.2,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 16.5597,
+      "pnl_usd": 14.5544,
       "quantity": 0.05959928168036112,
       "side": "SHORT",
       "underlying": "zinc",
-      "value_usd": 252.9153,
+      "value_usd": 250.91,
       "venue": "mcx"
     },
     {
@@ -2938,16 +2970,16 @@
       "instrument_id": "nse_fo:BANKNIFTY:put_spread:2026-12-29:59300/57000",
       "kind": "option",
       "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-      "mark": 2282.147,
+      "mark": 2283.982,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": null,
-      "pnl_usd": 35.3086,
+      "pnl_usd": 35.5533,
       "quantity": 12.289880162631071,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 304.4123,
+      "value_usd": 304.6571,
       "venue": "nse_fo"
     },
     {
@@ -2962,16 +2994,16 @@
       "instrument_id": "nse_fo:NIFTY:put_spread:2026-12-22:25550/25200",
       "kind": "option",
       "label": "Nifty 50 put credit spread 25,200/25,550, 22 Dec 2026",
-      "mark": 264.96500000000003,
+      "mark": 276.658,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-12-16T04:01:02.990604+00:00",
       "pair_key": null,
-      "pnl_usd": -21.4296,
+      "pnl_usd": -14.0042,
       "quantity": 58.50938951809387,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 168.2616,
+      "value_usd": 175.687,
       "venue": "nse_fo"
     }
   ],
@@ -3029,7 +3061,7 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -5.354,
+  "return_pct": -5.304,
   "risk": {
     "alerts": [],
     "limits": {
@@ -3060,10 +3092,10 @@
         "entry_worst_case_usd": 269.1,
         "kind": "option",
         "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-        "pnl_usd": 35.31,
+        "pnl_usd": 35.55,
         "side": "BULL",
         "worst_case_share": 0.0322,
-        "worst_case_usd": 304.41
+        "worst_case_usd": 304.66
       },
       {
         "alerts": [],
@@ -3080,10 +3112,10 @@
         "entry_worst_case_usd": 189.69,
         "kind": "option",
         "label": "Nifty 50 put credit spread 25,200/25,550, 22 Dec 2026",
-        "pnl_usd": -21.43,
+        "pnl_usd": -14.0,
         "side": "BULL",
-        "worst_case_share": 0.0178,
-        "worst_case_usd": 168.26
+        "worst_case_share": 0.0186,
+        "worst_case_usd": 175.69
       },
       {
         "alerts": [],
@@ -3100,44 +3132,44 @@
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Zinc (MCX ZINCMINI)",
-        "pnl_usd": 16.56,
+        "pnl_usd": 14.55,
         "side": "SHORT",
         "worst_case_share": 0.004,
-        "worst_case_usd": 37.94
+        "worst_case_usd": 37.64
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 36.7,
         "kind": "linear",
         "label": "Aluminium (MCX ALUMINI)",
-        "pnl_usd": 6.15,
+        "pnl_usd": 5.21,
         "side": "SHORT",
         "worst_case_share": 0.004,
-        "worst_case_usd": 37.62
+        "worst_case_usd": 37.48
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Lead (MCX LEADMINI)",
-        "pnl_usd": 5.46,
+        "pnl_usd": 5.22,
         "side": "LONG",
         "worst_case_share": 0.0038,
-        "worst_case_usd": 36.27
+        "worst_case_usd": 36.24
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 34.23,
         "kind": "linear",
         "label": "Copper (MCX COPPER)",
-        "pnl_usd": -3.72,
+        "pnl_usd": -3.13,
         "side": "LONG",
         "worst_case_share": 0.0036,
-        "worst_case_usd": 33.67
+        "worst_case_usd": 33.76
       }
     ],
-    "worst_case_total_share": 0.0998,
-    "worst_case_total_usd": 944.8
+    "worst_case_total_share": 0.1005,
+    "worst_case_total_usd": 952.1
   },
   "scorecard": {
     "retired_records": [
