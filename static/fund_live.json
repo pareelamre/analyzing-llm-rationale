@@ -15,17 +15,17 @@
       "weekly_put": 27.7512
     },
     "unrealized": {
-      "blend_model": 7.0469,
-      "event_model": -3.2846,
-      "pairs_model": 21.3722,
-      "put_premium": 36.0859,
-      "weekly_put": 4.683
+      "blend_model": 6.3422,
+      "event_model": -6.5692,
+      "pairs_model": 18.868,
+      "put_premium": 36.213,
+      "weekly_put": 14.0808
     }
   },
   "by_asset_class": {
-    "commodity": 966.9305,
-    "event": 330.6219,
-    "option": 499.5639
+    "commodity": 964.4263,
+    "event": 326.6326,
+    "option": 509.0888
   },
   "cash_usd": 7696.0776,
   "cash_yield": {
@@ -2450,11 +2450,33 @@
     {
       "nav_usd": 9493.194,
       "ts": "2026-12-18T08:01:26.090310+00:00"
+    },
+    {
+      "nav_usd": 9496.2254,
+      "ts": "2026-12-18T08:58:56.995939+00:00"
     }
   ],
   "cycle": {
     "orders": 0,
-    "passed": [],
+    "passed": [
+      {
+        "instrument": "copper-aluminium",
+        "label": "copper-aluminium",
+        "reason": "owner hold hold-copper-aluminium-2026-11-23: kept open although this trade needs the price ratio to move further from its 10-year normal (z +1.72): relative value says Copper is the dear leg, the one this trade holds"
+      },
+      {
+        "instrument": "mcx:COPPER",
+        "label": "Copper (MCX COPPER)",
+        "pair_key": "copper-aluminium",
+        "reason": "the fund holds this pair the other way round"
+      },
+      {
+        "instrument": "mcx:ALUMINI",
+        "label": "Aluminium (MCX ALUMINI)",
+        "pair_key": "copper-aluminium",
+        "reason": "the fund holds this pair the other way round"
+      }
+    ],
     "seeded": null,
     "signals": 4,
     "skipped": [
@@ -2494,13 +2516,13 @@
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
-        "instrument": "kalshi:KXAGICO-COMP-27Q4",
-        "label": "Will any company announce that it has achieved Artificial General Intelligence (AGI) before Jan 1, 2028?",
+        "instrument": "kalshi:KXNFLRETIRE-MEVANS5-2829",
+        "label": "Will Mike Evans announce his retirement before the 2028-29 NFL season?",
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
-        "instrument": "kalshi:KXNFLRETIRE-MEVANS5-2829",
-        "label": "Will Mike Evans announce his retirement before the 2028-29 NFL season?",
+        "instrument": "kalshi:KXAGICO-COMP-27Q4",
+        "label": "Will any company announce that it has achieved Artificial General Intelligence (AGI) before Jan 1, 2028?",
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
@@ -2552,15 +2574,20 @@
         "instrument": "kalshi:KXNCAAFCOACHLEAVE-26DSWI-010127",
         "label": "Dabo Swinney out before Jan 1, 2027",
         "reason": "no live two-sided price"
+      },
+      {
+        "instrument": "nse_fo:NIFTY",
+        "label": "Nifty put premium",
+        "reason": "a leg of the put spread is too thin to trade"
       }
     ],
-    "traded": false,
-    "window": "13:31 IST is outside the trading hours"
+    "traded": true,
+    "window": "end-of-day check: exits and risk only, no new positions"
   },
   "earn_keep": {
     "blend_model": {
       "since": "2026-11-30T20:01:14.782140+00:00",
-      "total_usd": -69.75
+      "total_usd": -70.46
     }
   },
   "exit_watch": {},
@@ -2596,7 +2623,7 @@
     }
   ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-18T08:01:26.090310+00:00",
+  "generated_at": "2026-12-18T08:58:56.995939+00:00",
   "guard": {
     "board": 38,
     "checked": 38,
@@ -2830,7 +2857,7 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9493.194,
+  "nav_usd": 9496.2254,
   "net_exposure_by_underlying": {
     "aluminium": -244.6398,
     "copper": 228.2072,
@@ -2886,16 +2913,16 @@
       "instrument_id": "mcx:ALUMINI",
       "kind": "linear",
       "label": "Aluminium (MCX ALUMINI)",
-      "mark": 295.5,
+      "mark": 296.8,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": 6.1021,
+      "pnl_usd": 5.0444,
       "quantity": 0.07506416717345492,
       "side": "SHORT",
       "underlying": "aluminium",
-      "value_usd": 250.7419,
+      "value_usd": 249.6842,
       "venue": "mcx"
     },
     {
@@ -2910,16 +2937,16 @@
       "instrument_id": "mcx:COPPER",
       "kind": "linear",
       "label": "Copper (MCX COPPER)",
-      "mark": 1141.95,
+      "mark": 1142.8,
       "marked": true,
       "multiplier": 2500.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": -3.7344,
+      "pnl_usd": -3.566,
       "quantity": 0.0073110578867048815,
       "side": "LONG",
       "underlying": "copper",
-      "value_usd": 224.4729,
+      "value_usd": 224.6413,
       "venue": "mcx"
     },
     {
@@ -2958,16 +2985,16 @@
       "instrument_id": "mcx:ZINCMINI",
       "kind": "linear",
       "label": "Zinc (MCX ZINCMINI)",
-      "mark": 346.3,
+      "mark": 348.8,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 14.4702,
+      "pnl_usd": 12.8552,
       "quantity": 0.05959928168036112,
       "side": "SHORT",
       "underlying": "zinc",
-      "value_usd": 250.8258,
+      "value_usd": 249.2108,
       "venue": "mcx"
     },
     {
@@ -2982,16 +3009,16 @@
       "instrument_id": "kalshi:KXUSAEXPANDTERRITORY-29JAN21",
       "kind": "binary",
       "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
-      "mark": 0.88,
+      "mark": 0.87,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-09T20:01:19.050785+00:00",
       "pair_key": null,
-      "pnl_usd": -3.2846,
+      "pnl_usd": -6.5692,
       "quantity": 328.4603464036354,
       "side": "NO",
       "underlying": "kalshi:KXUSAEXPANDTERRITORY-29JAN21",
-      "value_usd": 289.0451,
+      "value_usd": 285.7605,
       "venue": "kalshi"
     },
     {
@@ -3006,16 +3033,16 @@
       "instrument_id": "kalshi:KXZELENSKYPUTIN-29-VPUT",
       "kind": "binary",
       "label": "Volodymyr Zelenskyy and Vladimir Putin meet before Jan 20, 2029?",
-      "mark": 0.59,
+      "mark": 0.58,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-27T04:01:17.177237+00:00",
       "pair_key": null,
-      "pnl_usd": 7.0469,
+      "pnl_usd": 6.3422,
       "quantity": 70.46919089135656,
       "side": "NO",
       "underlying": "kalshi:KXZELENSKYPUTIN-29-VPUT",
-      "value_usd": 41.5768,
+      "value_usd": 40.8721,
       "venue": "kalshi"
     },
     {
@@ -3030,16 +3057,16 @@
       "instrument_id": "nse_fo:BANKNIFTY:put_spread:2026-12-29:59300/57000",
       "kind": "option",
       "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-      "mark": 2291.069,
+      "mark": 2292.023,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": null,
-      "pnl_usd": 36.0859,
+      "pnl_usd": 36.213,
       "quantity": 12.289880162631071,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 305.1897,
+      "value_usd": 305.3167,
       "venue": "nse_fo"
     },
     {
@@ -3054,16 +3081,16 @@
       "instrument_id": "nse_fo:NIFTY:put_spread:2026-12-22:25550/25200",
       "kind": "option",
       "label": "Nifty 50 put credit spread 25,200/25,550, 22 Dec 2026",
-      "mark": 306.49899999999997,
+      "mark": 321.318,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-12-16T04:01:02.990604+00:00",
       "pair_key": null,
-      "pnl_usd": 4.683,
+      "pnl_usd": 14.0808,
       "quantity": 58.50938951809387,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 194.3742,
+      "value_usd": 203.7721,
       "venue": "nse_fo"
     }
   ],
@@ -3121,7 +3148,7 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -5.068,
+  "return_pct": -5.038,
   "risk": {
     "alerts": [],
     "limits": {
@@ -3143,7 +3170,7 @@
       {
         "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
         "side": "NO",
-        "worst_case_share": 0.0304
+        "worst_case_share": 0.0301
       }
     ],
     "positions": [
@@ -3152,60 +3179,60 @@
         "entry_worst_case_usd": 269.1,
         "kind": "option",
         "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-        "pnl_usd": 36.09,
+        "pnl_usd": 36.21,
         "side": "BULL",
-        "worst_case_share": 0.0321,
-        "worst_case_usd": 305.19
+        "worst_case_share": 0.0322,
+        "worst_case_usd": 305.32
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 292.33,
         "kind": "binary",
         "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
-        "pnl_usd": -3.28,
+        "pnl_usd": -6.57,
         "side": "NO",
-        "worst_case_share": 0.0304,
-        "worst_case_usd": 289.05
+        "worst_case_share": 0.0301,
+        "worst_case_usd": 285.76
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 189.69,
         "kind": "option",
         "label": "Nifty 50 put credit spread 25,200/25,550, 22 Dec 2026",
-        "pnl_usd": 4.68,
+        "pnl_usd": 14.08,
         "side": "BULL",
-        "worst_case_share": 0.0205,
-        "worst_case_usd": 194.37
+        "worst_case_share": 0.0215,
+        "worst_case_usd": 203.77
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 34.53,
         "kind": "binary",
         "label": "Volodymyr Zelenskyy and Vladimir Putin meet before Jan 20, 2029?",
-        "pnl_usd": 7.05,
+        "pnl_usd": 6.34,
         "side": "NO",
-        "worst_case_share": 0.0044,
-        "worst_case_usd": 41.58
-      },
-      {
-        "alerts": [],
-        "entry_worst_case_usd": 35.45,
-        "kind": "linear",
-        "label": "Zinc (MCX ZINCMINI)",
-        "pnl_usd": 14.47,
-        "side": "SHORT",
-        "worst_case_share": 0.004,
-        "worst_case_usd": 37.62
+        "worst_case_share": 0.0043,
+        "worst_case_usd": 40.87
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 36.7,
         "kind": "linear",
         "label": "Aluminium (MCX ALUMINI)",
-        "pnl_usd": 6.1,
+        "pnl_usd": 5.04,
         "side": "SHORT",
-        "worst_case_share": 0.004,
-        "worst_case_usd": 37.61
+        "worst_case_share": 0.0039,
+        "worst_case_usd": 37.45
+      },
+      {
+        "alerts": [],
+        "entry_worst_case_usd": 35.45,
+        "kind": "linear",
+        "label": "Zinc (MCX ZINCMINI)",
+        "pnl_usd": 12.86,
+        "side": "SHORT",
+        "worst_case_share": 0.0039,
+        "worst_case_usd": 37.38
       },
       {
         "alerts": [],
@@ -3222,14 +3249,14 @@
         "entry_worst_case_usd": 34.23,
         "kind": "linear",
         "label": "Copper (MCX COPPER)",
-        "pnl_usd": -3.73,
+        "pnl_usd": -3.57,
         "side": "LONG",
         "worst_case_share": 0.0035,
-        "worst_case_usd": 33.67
+        "worst_case_usd": 33.7
       }
     ],
-    "worst_case_total_share": 0.1027,
-    "worst_case_total_usd": 975.22
+    "worst_case_total_share": 0.1032,
+    "worst_case_total_usd": 980.38
   },
   "scorecard": {
     "retired_records": [
