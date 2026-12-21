@@ -1,9 +1,9 @@
-# What Foresea learned, week to 2026-12-15
+# What Foresea learned, week to 2026-12-21
 
-**Blended odds:** kept as they were. On the 102 newest settled markets, which neither fit has seen, Brier 0.13646 in use, 0.13877 new, price alone 0.13546 (better in 0.1015 of draws; the bar is 0.0005 and 0.9).
+**Blended odds:** kept as they were. On the 144 newest settled markets, which neither fit has seen, Brier 0.16298 in use, 0.16102 new, price alone 0.16194 (better in 0.8235 of draws; the bar is 0.0005 and 0.9).
 
 **Where the model is worse than the price** (markets settled in 60 days):
-- None: 236 markets, model 0.1819 against price 0.1709
+- None: 305 markets, model 0.2015 against price 0.187
 
 **What the fund lost money on this week:**
 - nothing over $5
