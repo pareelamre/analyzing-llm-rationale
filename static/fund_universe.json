@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-22",
   "expiries": {
     "BSE_FO|1100929": "2026-11-26",
     "BSE_FO|1102569": "2026-11-26",
@@ -19,6 +19,7 @@
     "MCX_FO|578636": "2026-11-30",
     "MCX_FO|578639": "2026-11-30",
     "MCX_FO|580378": "2027-01-19",
+    "MCX_FO|581136": "2027-01-25",
     "MCX_FO|581710": "2026-12-31",
     "MCX_FO|581714": "2026-12-31",
     "MCX_FO|581716": "2026-12-31",
@@ -48,7 +49,21 @@
       "tick_size": 10.0,
       "underlying": "india_equity",
       "venue": "nse_fo",
-      "volume_usd": 1029136691.35
+      "volume_usd": 795406299.42
+    },
+    {
+      "asset_class": "index",
+      "contract_size": "0.000100",
+      "currency": "USD",
+      "expiry": null,
+      "id": "kalshi_perp:KXUSTECH100PERP",
+      "key": "KXUSTECH100PERP",
+      "label": "US Tech 100 (Kalshi perp)",
+      "multiplier": 1.0,
+      "tick_size": "0.0001",
+      "underlying": "us_equity",
+      "venue": "kalshi_perp",
+      "volume_usd": 536960669.16
     },
     {
       "asset_class": "index",
@@ -63,21 +78,7 @@
       "tick_size": 20.0,
       "underlying": "india_equity",
       "venue": "nse_fo",
-      "volume_usd": 473445567.09
-    },
-    {
-      "asset_class": "index",
-      "contract_size": "0.000100",
-      "currency": "USD",
-      "expiry": null,
-      "id": "kalshi_perp:KXUSTECH100PERP",
-      "key": "KXUSTECH100PERP",
-      "label": "US Tech 100 (Kalshi perp)",
-      "multiplier": 1.0,
-      "tick_size": "0.0001",
-      "underlying": "us_equity",
-      "venue": "kalshi_perp",
-      "volume_usd": 318700884.29
+      "volume_usd": 383190322.07
     },
     {
       "asset_class": "index",
@@ -91,7 +92,7 @@
       "tick_size": "0.0001",
       "underlying": "us_equity",
       "venue": "kalshi_perp",
-      "volume_usd": 77877295.59
+      "volume_usd": 244738343.42
     },
     {
       "asset_class": "index",
@@ -106,7 +107,7 @@
       "tick_size": 5.0,
       "underlying": "india_equity",
       "venue": "nse_fo",
-      "volume_usd": 52403056.84
+      "volume_usd": 41723625.1
     },
     {
       "asset_class": "index",
@@ -121,7 +122,7 @@
       "tick_size": 5.0,
       "underlying": "india_equity",
       "venue": "bse_fo",
-      "volume_usd": 24489472.5
+      "volume_usd": 18884893.49
     },
     {
       "asset_class": "index",
@@ -135,7 +136,7 @@
       "tick_size": "0.0001",
       "underlying": "us_equity",
       "venue": "kalshi_perp",
-      "volume_usd": 12994706.72
+      "volume_usd": 9029390.02
     },
     {
       "asset_class": "index",
@@ -150,7 +151,7 @@
       "tick_size": 10.0,
       "underlying": "india_equity",
       "venue": "nse_fo",
-      "volume_usd": 2519759.99
+      "volume_usd": 1919380.6
     },
     {
       "asset_class": "index",
@@ -165,7 +166,7 @@
       "tick_size": 20.0,
       "underlying": "india_equity",
       "venue": "nse_fo",
-      "volume_usd": 1400784.87
+      "volume_usd": 1061163.47
     },
     {
       "asset_class": "index",
@@ -180,7 +181,7 @@
       "tick_size": 100.0,
       "underlying": "india_equity",
       "venue": "bse_fo",
-      "volume_usd": 275864.32
+      "volume_usd": 417559.75
     }
   ],
   "pairs": [
@@ -198,7 +199,7 @@
         "tick_size": 100.0,
         "underlying": "gold",
         "venue": "mcx",
-        "volume_usd": 2855372287.04
+        "volume_usd": 2272993289.73
       },
       "b": {
         "asset_class": "commodity",
@@ -213,12 +214,83 @@
         "tick_size": 100.0,
         "underlying": "silver",
         "venue": "mcx",
-        "volume_usd": 1610690801.12
+        "volume_usd": 1316173603.54
       },
       "key": "gold-silver",
       "kind": "spread",
       "label": "Gold / Silver (MCX)",
-      "volume_usd": 1610690801.1221652
+      "volume_usd": 1316173603.5438344
+    },
+    {
+      "a": {
+        "asset_class": "commodity",
+        "contract": "COPPER FUT 31 DEC 26",
+        "currency": "INR",
+        "expiry": "2026-12-31",
+        "id": "mcx:COPPER",
+        "key": "MCX_FO|581714",
+        "label": "Copper (MCX COPPER)",
+        "lot_size": 2500,
+        "multiplier": 2500.0,
+        "tick_size": 5.0,
+        "underlying": "copper",
+        "venue": "mcx",
+        "volume_usd": 333983665.94
+      },
+      "b": {
+        "asset_class": "commodity",
+        "contract": "GOLDPETAL FUT 31 DEC 26",
+        "currency": "INR",
+        "expiry": "2026-12-31",
+        "id": "mcx:GOLDPETAL",
+        "key": "MCX_FO|578631",
+        "label": "Gold (MCX GOLDPETAL)",
+        "lot_size": 1,
+        "multiplier": 1.0,
+        "tick_size": 100.0,
+        "underlying": "gold",
+        "venue": "mcx",
+        "volume_usd": 2272993289.73
+      },
+      "key": "copper-gold",
+      "kind": "spread",
+      "label": "Copper / Gold (MCX)",
+      "volume_usd": 333983665.94001985
+    },
+    {
+      "a": {
+        "asset_class": "commodity",
+        "contract": "GOLDPETAL FUT 31 DEC 26",
+        "currency": "INR",
+        "expiry": "2026-12-31",
+        "id": "mcx:GOLDPETAL",
+        "key": "MCX_FO|578631",
+        "label": "Gold (MCX GOLDPETAL)",
+        "lot_size": 1,
+        "multiplier": 1.0,
+        "tick_size": 100.0,
+        "underlying": "gold",
+        "venue": "mcx",
+        "volume_usd": 2272993289.73
+      },
+      "b": {
+        "asset_class": "commodity",
+        "contract_size": "0.001000",
+        "currency": "USD",
+        "expiry": null,
+        "id": "kalshi_perp:KXGOLDPERP",
+        "key": "KXGOLDPERP",
+        "label": "Gold (Kalshi)",
+        "multiplier": 1.0,
+        "tick_size": "0.0001",
+        "underlying": "gold",
+        "venue": "kalshi_perp",
+        "volume_usd": 259799767.84
+      },
+      "key": "gold-mcx-kalshi",
+      "kind": "cross_venue",
+      "label": "Gold: MCX / Kalshi perp",
+      "volume_usd": 259799767.840185
     },
     {
       "a": {
@@ -234,27 +306,27 @@
         "tick_size": 100.0,
         "underlying": "crude",
         "venue": "mcx",
-        "volume_usd": 417721365.25
+        "volume_usd": 116379479.14
       },
       "b": {
         "asset_class": "commodity",
-        "contract": "NATGASMINI FUT 28 DEC 26",
+        "contract": "NATGASMINI FUT 25 JAN 27",
         "currency": "INR",
-        "expiry": "2026-12-28",
+        "expiry": "2027-01-25",
         "id": "mcx:NATGASMINI",
-        "key": "MCX_FO|578250",
+        "key": "MCX_FO|581136",
         "label": "Natgas (MCX NATGASMINI)",
         "lot_size": 250,
         "multiplier": 250.0,
         "tick_size": 10.0,
         "underlying": "natgas",
         "venue": "mcx",
-        "volume_usd": 1053555041.42
+        "volume_usd": 1124084887.62
       },
       "key": "crude-natgas",
       "kind": "spread",
       "label": "Crude / Natural gas (MCX)",
-      "volume_usd": 417721365.24613345
+      "volume_usd": 116379479.13645835
     },
     {
       "a": {
@@ -270,78 +342,7 @@
         "tick_size": 5.0,
         "underlying": "copper",
         "venue": "mcx",
-        "volume_usd": 384024240.88
-      },
-      "b": {
-        "asset_class": "commodity",
-        "contract": "GOLDPETAL FUT 31 DEC 26",
-        "currency": "INR",
-        "expiry": "2026-12-31",
-        "id": "mcx:GOLDPETAL",
-        "key": "MCX_FO|578631",
-        "label": "Gold (MCX GOLDPETAL)",
-        "lot_size": 1,
-        "multiplier": 1.0,
-        "tick_size": 100.0,
-        "underlying": "gold",
-        "venue": "mcx",
-        "volume_usd": 2855372287.04
-      },
-      "key": "copper-gold",
-      "kind": "spread",
-      "label": "Copper / Gold (MCX)",
-      "volume_usd": 384024240.87739193
-    },
-    {
-      "a": {
-        "asset_class": "commodity",
-        "contract": "GOLDPETAL FUT 31 DEC 26",
-        "currency": "INR",
-        "expiry": "2026-12-31",
-        "id": "mcx:GOLDPETAL",
-        "key": "MCX_FO|578631",
-        "label": "Gold (MCX GOLDPETAL)",
-        "lot_size": 1,
-        "multiplier": 1.0,
-        "tick_size": 100.0,
-        "underlying": "gold",
-        "venue": "mcx",
-        "volume_usd": 2855372287.04
-      },
-      "b": {
-        "asset_class": "commodity",
-        "contract_size": "0.001000",
-        "currency": "USD",
-        "expiry": null,
-        "id": "kalshi_perp:KXGOLDPERP",
-        "key": "KXGOLDPERP",
-        "label": "Gold (Kalshi)",
-        "multiplier": 1.0,
-        "tick_size": "0.0001",
-        "underlying": "gold",
-        "venue": "kalshi_perp",
-        "volume_usd": 123587753.41
-      },
-      "key": "gold-mcx-kalshi",
-      "kind": "cross_venue",
-      "label": "Gold: MCX / Kalshi perp",
-      "volume_usd": 123587753.4053
-    },
-    {
-      "a": {
-        "asset_class": "commodity",
-        "contract": "COPPER FUT 31 DEC 26",
-        "currency": "INR",
-        "expiry": "2026-12-31",
-        "id": "mcx:COPPER",
-        "key": "MCX_FO|581714",
-        "label": "Copper (MCX COPPER)",
-        "lot_size": 2500,
-        "multiplier": 2500.0,
-        "tick_size": 5.0,
-        "underlying": "copper",
-        "venue": "mcx",
-        "volume_usd": 384024240.88
+        "volume_usd": 333983665.94
       },
       "b": {
         "asset_class": "commodity",
@@ -356,12 +357,12 @@
         "tick_size": 5.0,
         "underlying": "zinc",
         "venue": "mcx",
-        "volume_usd": 81405041.85
+        "volume_usd": 70172581.62
       },
       "key": "copper-zinc",
       "kind": "spread",
       "label": "Copper / Zinc (MCX)",
-      "volume_usd": 81405041.84963867
+      "volume_usd": 70172581.62127191
     },
     {
       "a": {
@@ -377,7 +378,7 @@
         "tick_size": 100.0,
         "underlying": "silver",
         "venue": "mcx",
-        "volume_usd": 1610690801.12
+        "volume_usd": 1316173603.54
       },
       "b": {
         "asset_class": "commodity",
@@ -391,12 +392,12 @@
         "tick_size": "0.0001",
         "underlying": "silver",
         "venue": "kalshi_perp",
-        "volume_usd": 51030795.64
+        "volume_usd": 43160488.12
       },
       "key": "silver-mcx-kalshi",
       "kind": "cross_venue",
       "label": "Silver: MCX / Kalshi perp",
-      "volume_usd": 51030795.6354
+      "volume_usd": 43160488.116375
     },
     {
       "a": {
@@ -411,7 +412,7 @@
         "tick_size": "0.0001",
         "underlying": "gold",
         "venue": "kalshi_perp",
-        "volume_usd": 123587753.41
+        "volume_usd": 259799767.84
       },
       "b": {
         "asset_class": "commodity",
@@ -425,12 +426,12 @@
         "tick_size": "0.0001",
         "underlying": "silver",
         "venue": "kalshi_perp",
-        "volume_usd": 51030795.64
+        "volume_usd": 43160488.12
       },
       "key": "gold-silver-kalshi",
       "kind": "spread",
       "label": "Gold / Silver (Kalshi perps)",
-      "volume_usd": 51030795.6354
+      "volume_usd": 43160488.116375
     },
     {
       "a": {
@@ -446,7 +447,7 @@
         "tick_size": 5.0,
         "underlying": "copper",
         "venue": "mcx",
-        "volume_usd": 384024240.88
+        "volume_usd": 333983665.94
       },
       "b": {
         "asset_class": "commodity",
@@ -461,12 +462,12 @@
         "tick_size": 5.0,
         "underlying": "aluminium",
         "venue": "mcx",
-        "volume_usd": 36447370.03
+        "volume_usd": 36075557.28
       },
       "key": "copper-aluminium",
       "kind": "spread",
       "label": "Copper / Aluminium (MCX)",
-      "volume_usd": 36447370.0267241
+      "volume_usd": 36075557.27588315
     },
     {
       "a": {
@@ -482,7 +483,7 @@
         "tick_size": 100.0,
         "underlying": "crude",
         "venue": "mcx",
-        "volume_usd": 417721365.25
+        "volume_usd": 116379479.14
       },
       "b": {
         "asset_class": "commodity",
@@ -496,12 +497,12 @@
         "tick_size": "0.0001",
         "underlying": "crude",
         "venue": "kalshi_perp",
-        "volume_usd": 7406952.83
+        "volume_usd": 3096852.57
       },
       "key": "crude-mcx-kalshi",
       "kind": "cross_venue",
       "label": "Crude: MCX / Kalshi WTI future",
-      "volume_usd": 7406952.8334
+      "volume_usd": 3096852.567073
     },
     {
       "a": {
@@ -517,7 +518,7 @@
         "tick_size": 5.0,
         "underlying": "zinc",
         "venue": "mcx",
-        "volume_usd": 81405041.85
+        "volume_usd": 70172581.62
       },
       "b": {
         "asset_class": "commodity",
@@ -532,13 +533,13 @@
         "tick_size": 5.0,
         "underlying": "lead",
         "venue": "mcx",
-        "volume_usd": 1759830.55
+        "volume_usd": 1674609.76
       },
       "key": "zinc-lead",
       "kind": "spread",
       "label": "Zinc / Lead (MCX)",
-      "volume_usd": 1759830.5512227523
+      "volume_usd": 1674609.7570778166
     }
   ],
-  "usdinr": 92.74908592
+  "usdinr": 92.34654347
 }
