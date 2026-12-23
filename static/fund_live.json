@@ -12,22 +12,21 @@
       "event_model": 78.8392,
       "pairs_model": -16.5634,
       "put_premium": 40.3103,
-      "weekly_put": 27.7512
+      "weekly_put": 5.7868
     },
     "unrealized": {
       "blend_model": 6.3422,
-      "event_model": -13.1384,
-      "pairs_model": 22.2054,
-      "put_premium": 35.3729,
-      "weekly_put": -47.9071
+      "event_model": -16.423,
+      "pairs_model": 21.7412,
+      "put_premium": 35.378
     }
   },
   "by_asset_class": {
-    "commodity": 967.7638,
-    "event": 320.0634,
-    "option": 446.2608
+    "commodity": 967.2996,
+    "event": 316.7788,
+    "option": 304.4818
   },
-  "cash_usd": 7700.2149,
+  "cash_usd": 7867.9417,
   "cash_yield": {
     "buffer_usd": 500.0,
     "earned_usd": 18.51,
@@ -2758,6 +2757,10 @@
     {
       "nav_usd": 9434.3028,
       "ts": "2026-12-23T00:01:18.852974+00:00"
+    },
+    {
+      "nav_usd": 9456.5018,
+      "ts": "2026-12-23T02:01:20.507505+00:00"
     }
   ],
   "cycle": {
@@ -2803,7 +2806,7 @@
       }
     ],
     "traded": false,
-    "window": "05:31 IST is outside the trading hours"
+    "window": "07:31 IST is outside the trading hours"
   },
   "earn_keep": {
     "blend_model": {
@@ -2844,7 +2847,7 @@
     }
   ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-23T00:01:18.852974+00:00",
+  "generated_at": "2026-12-23T02:01:20.507505+00:00",
   "guard": {
     "board": 37,
     "checked": 37,
@@ -3059,11 +3062,11 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9434.3028,
+  "nav_usd": 9456.5018,
   "net_exposure_by_underlying": {
     "aluminium": -244.6398,
     "copper": 228.2072,
-    "india_equity": 458.795,
+    "india_equity": 269.1037,
     "kalshi:KXUSAEXPANDTERRITORY-29JAN21": 292.3297,
     "kalshi:KXZELENSKYPUTIN-29-VPUT": 34.5299,
     "lead": 236.3556,
@@ -3090,15 +3093,20 @@
         "NIFTY": "GO"
       },
       "weekly": {
-        "holding": [
-          "nse_fo:NIFTY:put_spread:2026-12-22:25550/25200"
-        ],
+        "holding": [],
         "mode": "GO",
         "risk_per_structure": 0.02
       }
     },
     "risk_per_structure": 0.05,
-    "settled": []
+    "settled": [
+      {
+        "instrument": "nse_fo:NIFTY:put_spread:2026-12-22:25550/25200",
+        "label": "Nifty 50 put credit spread 25,200/25,550, 22 Dec 2026",
+        "level": 25465.2,
+        "value": 265.2000000000007
+      }
+    ]
   },
   "owner_actions": [],
   "paper": true,
@@ -3115,16 +3123,16 @@
       "instrument_id": "mcx:ALUMINI",
       "kind": "linear",
       "label": "Aluminium (MCX ALUMINI)",
-      "mark": 293.4,
+      "mark": 293.8,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": 7.7895,
+      "pnl_usd": 7.4649,
       "quantity": 0.07506416717345492,
       "side": "SHORT",
       "underlying": "aluminium",
-      "value_usd": 252.4293,
+      "value_usd": 252.1047,
       "venue": "mcx"
     },
     {
@@ -3139,16 +3147,16 @@
       "instrument_id": "mcx:COPPER",
       "kind": "linear",
       "label": "Copper (MCX COPPER)",
-      "mark": 1148.0,
+      "mark": 1146.9,
       "marked": true,
       "multiplier": 2500.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": -2.5289,
+      "pnl_usd": -2.7462,
       "quantity": 0.0073110578867048815,
       "side": "LONG",
       "underlying": "copper",
-      "value_usd": 225.6783,
+      "value_usd": 225.461,
       "venue": "mcx"
     },
     {
@@ -3163,16 +3171,16 @@
       "instrument_id": "mcx:LEADMINI",
       "kind": "linear",
       "label": "Lead (MCX LEADMINI)",
-      "mark": 198.7,
+      "mark": 198.5,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 5.3165,
+      "pnl_usd": 5.072,
       "quantity": 0.1130653725523496,
       "side": "LONG",
       "underlying": "lead",
-      "value_usd": 241.6721,
+      "value_usd": 241.4277,
       "venue": "mcx"
     },
     {
@@ -3187,16 +3195,16 @@
       "instrument_id": "mcx:ZINCMINI",
       "kind": "linear",
       "label": "Zinc (MCX ZINCMINI)",
-      "mark": 350.65,
+      "mark": 350.15,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 11.6284,
+      "pnl_usd": 11.9506,
       "quantity": 0.05959928168036112,
       "side": "SHORT",
       "underlying": "zinc",
-      "value_usd": 247.9841,
+      "value_usd": 248.3062,
       "venue": "mcx"
     },
     {
@@ -3211,16 +3219,16 @@
       "instrument_id": "kalshi:KXUSAEXPANDTERRITORY-29JAN21",
       "kind": "binary",
       "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
-      "mark": 0.85,
+      "mark": 0.84,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-09T20:01:19.050785+00:00",
       "pair_key": null,
-      "pnl_usd": -13.1384,
+      "pnl_usd": -16.423,
       "quantity": 328.4603464036354,
       "side": "NO",
       "underlying": "kalshi:KXUSAEXPANDTERRITORY-29JAN21",
-      "value_usd": 279.1913,
+      "value_usd": 275.9067,
       "venue": "kalshi"
     },
     {
@@ -3259,40 +3267,16 @@
       "instrument_id": "nse_fo:BANKNIFTY:put_spread:2026-12-29:59300/57000",
       "kind": "option",
       "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-      "mark": 2291.938,
+      "mark": 2291.977,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": null,
-      "pnl_usd": 35.3729,
+      "pnl_usd": 35.378,
       "quantity": 12.289880162631071,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 304.4766,
-      "venue": "nse_fo"
-    },
-    {
-      "asset_class": "option",
-      "attribution": {
-        "weekly_put": 1.0
-      },
-      "awaiting_result": false,
-      "collateral_usd": 189.69123,
-      "currency": "INR",
-      "entry_price": 298.807,
-      "instrument_id": "nse_fo:NIFTY:put_spread:2026-12-22:25550/25200",
-      "kind": "option",
-      "label": "Nifty 50 put credit spread 25,200/25,550, 22 Dec 2026",
-      "mark": 224.181,
-      "marked": true,
-      "multiplier": 1.0,
-      "opened_at": "2026-12-16T04:01:02.990604+00:00",
-      "pair_key": null,
-      "pnl_usd": -47.9071,
-      "quantity": 58.50938951809387,
-      "side": "BULL",
-      "underlying": "india_equity",
-      "value_usd": 141.7842,
+      "value_usd": 304.4818,
       "venue": "nse_fo"
     }
   ],
@@ -3322,7 +3306,7 @@
       "snapshots": 80988
     }
   },
-  "realized_pnl_usd": -587.079,
+  "realized_pnl_usd": -609.0434,
   "retired": [
     {
       "analyst": "event_model",
@@ -3350,7 +3334,7 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -5.657,
+  "return_pct": -5.435,
   "risk": {
     "alerts": [],
     "limits": {
@@ -3375,9 +3359,9 @@
         "entry_worst_case_usd": 269.1,
         "kind": "option",
         "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-        "pnl_usd": 35.37,
+        "pnl_usd": 35.38,
         "side": "BULL",
-        "worst_case_share": 0.0323,
+        "worst_case_share": 0.0322,
         "worst_case_usd": 304.48
       },
       {
@@ -3385,20 +3369,10 @@
         "entry_worst_case_usd": 292.33,
         "kind": "binary",
         "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
-        "pnl_usd": -13.14,
+        "pnl_usd": -16.42,
         "side": "NO",
-        "worst_case_share": 0.0296,
-        "worst_case_usd": 279.19
-      },
-      {
-        "alerts": [],
-        "entry_worst_case_usd": 189.69,
-        "kind": "option",
-        "label": "Nifty 50 put credit spread 25,200/25,550, 22 Dec 2026",
-        "pnl_usd": -47.91,
-        "side": "BULL",
-        "worst_case_share": 0.015,
-        "worst_case_usd": 141.78
+        "worst_case_share": 0.0292,
+        "worst_case_usd": 275.91
       },
       {
         "alerts": [],
@@ -3415,44 +3389,44 @@
         "entry_worst_case_usd": 36.7,
         "kind": "linear",
         "label": "Aluminium (MCX ALUMINI)",
-        "pnl_usd": 7.79,
+        "pnl_usd": 7.46,
         "side": "SHORT",
         "worst_case_share": 0.004,
-        "worst_case_usd": 37.86
+        "worst_case_usd": 37.82
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Zinc (MCX ZINCMINI)",
-        "pnl_usd": 11.63,
+        "pnl_usd": 11.95,
         "side": "SHORT",
         "worst_case_share": 0.0039,
-        "worst_case_usd": 37.2
+        "worst_case_usd": 37.25
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Lead (MCX LEADMINI)",
-        "pnl_usd": 5.32,
+        "pnl_usd": 5.07,
         "side": "LONG",
         "worst_case_share": 0.0038,
-        "worst_case_usd": 36.25
+        "worst_case_usd": 36.21
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 34.23,
         "kind": "linear",
         "label": "Copper (MCX COPPER)",
-        "pnl_usd": -2.53,
+        "pnl_usd": -2.75,
         "side": "LONG",
         "worst_case_share": 0.0036,
-        "worst_case_usd": 33.85
+        "worst_case_usd": 33.82
       }
     ],
-    "worst_case_total_share": 0.0966,
-    "worst_case_total_usd": 911.48
+    "worst_case_total_share": 0.081,
+    "worst_case_total_usd": 766.36
   },
   "scorecard": {
     "retired_records": [
@@ -3532,20 +3506,20 @@
         "kind": "option",
         "label": "Weekly put premium (Nifty weekly put spreads)",
         "live": {
-          "high": null,
-          "low": null,
-          "mean": 0.14685,
-          "positions": 1,
-          "realized_usd": 27.75
+          "high": 0.19753,
+          "low": -0.16647,
+          "mean": 0.01553,
+          "positions": 2,
+          "realized_usd": 5.79
         },
         "market": "Index options",
         "scale": 1.0,
         "score": {
-          "counted": 1.0,
-          "high": null,
-          "low": null,
-          "mean": 0.14685,
-          "sd": 0.0
+          "counted": 2.0,
+          "high": 0.19753,
+          "low": -0.16647,
+          "mean": 0.01553,
+          "sd": 0.13132
         },
         "size": "2.0% of the fund at risk per spread",
         "starting_size": "2.0% of the fund at risk per spread",
@@ -3553,7 +3527,7 @@
         "tests": [],
         "together": null,
         "trust": 0.25,
-        "why": "1 of the 20 positions it needs before its record can decide. While on trial the owner set 2.0% of the fund at risk per spread (half the starting size is 1.0% of the fund at risk per spread)."
+        "why": "2 of the 20 positions it needs before its record can decide. While on trial the owner set 2.0% of the fund at risk per spread (half the starting size is 1.0% of the fund at risk per spread)."
       },
       {
         "analyst": "pairs_model",
@@ -3755,6 +3729,31 @@
   "shadow": {},
   "starting_value": 10000.0,
   "trades": [
+    {
+      "action": "expire",
+      "attribution": {
+        "weekly_put": 1.0
+      },
+      "cycle_id": "expiry-2026-12-22",
+      "evidence": [
+        {
+          "figure": "Nifty 50: 25,465.20",
+          "source": "Upstox daily close"
+        }
+      ],
+      "instrument_id": "nse_fo:NIFTY:put_spread:2026-12-22:25550/25200",
+      "label": "Nifty 50 put credit spread 25,200/25,550, 22 Dec 2026",
+      "note": "Expired: Nifty 50 put credit spread 25,200/25,550, 22 Dec 2026. Nifty 50 closed at 25,465.20 on 2026-12-22, so the structure paid \u20b9265.20 per unit.",
+      "note_source": "facts",
+      "notional_usd": 167.7268109856411,
+      "pair_key": null,
+      "price": 265.2000000000007,
+      "purpose": "expiry",
+      "quantity": 58.50938951809387,
+      "realized_pnl_usd": -21.964419014358896,
+      "side": "BULL",
+      "ts": "2026-12-23T02:01:20.507505+00:00"
+    },
     {
       "action": "open",
       "attribution": {
@@ -5232,55 +5231,6 @@
       "quantity": 0.007253569226399168,
       "realized_pnl_usd": 0.0,
       "side": "LONG",
-      "ts": "2026-11-16T08:01:17.337704+00:00"
-    },
-    {
-      "action": "open",
-      "attribution": {
-        "pairs_model": 1.0
-      },
-      "cycle_id": "fund-20261116T0801",
-      "evidence": [
-        {
-          "figure": "pair: Copper / Aluminium (MCX)",
-          "source": "fund universe"
-        },
-        {
-          "figure": "spread z-score: -2.86",
-          "source": "pairs tracker, data through 2026-11-13"
-        },
-        {
-          "figure": "entry rule: |z| >= 2.0",
-          "source": "pairs tracker"
-        },
-        {
-          "figure": "expected return per signal after costs: 0.3%",
-          "source": "US backtest 2011-2026 counted as 20 signals, plus 1 MCX signal"
-        },
-        {
-          "figure": "US backtest win rate: 62.9%",
-          "source": "pairs backtest"
-        },
-        {
-          "figure": "hedge ratio: 0.24",
-          "source": "pairs tracker"
-        },
-        {
-          "figure": "size: 2.5% of the fund",
-          "source": "orchestrator"
-        }
-      ],
-      "instrument_id": "mcx:ALUMINI",
-      "label": "Aluminium (MCX ALUMINI)",
-      "note": "This trade involves buying a short position in Aluminium futures as part of a strategy that pairs it with Copper to profit from their price relationship. The decision is based on a statistical signal indicating the prices are currently diverging significantly, with historical tests suggesting a high probability of success.",
-      "note_source": "model",
-      "notional_usd": 252.11218,
-      "pair_key": "copper-aluminium",
-      "price": 328.6,
-      "purpose": "view",
-      "quantity": 0.0722045798525614,
-      "realized_pnl_usd": 0.0,
-      "side": "SHORT",
       "ts": "2026-11-16T08:01:17.337704+00:00"
     }
   ],
