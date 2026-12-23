@@ -2810,19 +2810,17 @@
     {
       "nav_usd": 9466.5029,
       "ts": "2026-12-23T20:01:20.332210+00:00"
+    },
+    {
+      "nav_usd": 9466.5029,
+      "ts": "2026-12-23T22:01:08.274670+00:00"
     }
   ],
   "cycle": {
     "orders": 0,
-    "passed": [
-      {
-        "instrument": "copper-aluminium",
-        "label": "copper-aluminium",
-        "reason": "owner hold hold-copper-aluminium-2026-11-23: kept open although this trade needs the price ratio to move further from its 10-year normal (z +1.61): relative value says Copper is the dear leg, the one this trade holds"
-      }
-    ],
+    "passed": [],
     "seeded": null,
-    "signals": 0,
+    "signals": 6,
     "skipped": [
       {
         "instrument": "polymarket:will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
@@ -2848,30 +2846,10 @@
         "instrument": "kalshi:KXNFLRETIRE-MSTAFFORD9-2728",
         "label": "Will Matthew Stafford announce his retirement before the 2027-28 NFL season?",
         "reason": "trivia question (sports, entertainment or novelty): not traded"
-      },
-      {
-        "instrument": "mcx:COPPER",
-        "label": "Copper (MCX COPPER)",
-        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
-      },
-      {
-        "instrument": "mcx:ALUMINI",
-        "label": "Aluminium (MCX ALUMINI)",
-        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
-      },
-      {
-        "instrument": "mcx:ZINCMINI",
-        "label": "Zinc (MCX ZINCMINI)",
-        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
-      },
-      {
-        "instrument": "mcx:LEADMINI",
-        "label": "Lead (MCX LEADMINI)",
-        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
       }
     ],
-    "traded": true,
-    "window": "in window"
+    "traded": false,
+    "window": "03:31 IST is outside the trading hours"
   },
   "earn_keep": {
     "blend_model": {
@@ -2912,7 +2890,7 @@
     }
   ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-23T20:01:20.332210+00:00",
+  "generated_at": "2026-12-23T22:01:08.274670+00:00",
   "guard": {
     "board": 38,
     "checked": 38,
@@ -3027,7 +3005,7 @@
         ]
       },
       "crude-natgas": {
-        "agrees": null,
+        "agrees": false,
         "change": 0.0409,
         "cite": "US EIA, Dec 2026",
         "claims": [
@@ -3043,7 +3021,7 @@
         ],
         "source": "eia-2026-12-steo",
         "text": "US EIA, Dec 2026 forecasts imply crude oil/natural gas moving from 28.13 (2026) to 29.28 (2027), +4.1%",
-        "traded": false,
+        "traded": true,
         "years": [
           2026,
           2027
