@@ -16,18 +16,18 @@
     },
     "unrealized": {
       "blend_model": 6.3422,
-      "event_model": -13.1384,
-      "pairs_model": 22.2448,
-      "put_premium": 33.418,
-      "weekly_put": 6.2474
+      "event_model": -16.423,
+      "pairs_model": 22.149,
+      "put_premium": 32.295,
+      "weekly_put": 8.5644
     }
   },
   "by_asset_class": {
-    "commodity": 967.8031,
-    "event": 320.0634,
-    "option": 970.8516
+    "commodity": 1440.8658,
+    "event": 316.7788,
+    "option": 972.0456
   },
-  "cash_usd": 7206.6382,
+  "cash_usd": 6733.4797,
   "cash_yield": {
     "buffer_usd": 500.0,
     "earned_usd": 19.29,
@@ -2830,11 +2830,33 @@
     {
       "nav_usd": 9465.3563,
       "ts": "2026-12-24T02:51:30.145573+00:00"
+    },
+    {
+      "nav_usd": 9463.1699,
+      "ts": "2026-12-24T04:01:35.927304+00:00"
     }
   ],
   "cycle": {
-    "orders": 0,
-    "passed": [],
+    "orders": 2,
+    "passed": [
+      {
+        "instrument": "copper-aluminium",
+        "label": "copper-aluminium",
+        "reason": "owner hold hold-copper-aluminium-2026-11-23: kept open although this trade needs the price ratio to move further from its 10-year normal (z +1.74): relative value says Copper is the dear leg, the one this trade holds"
+      },
+      {
+        "instrument": "mcx:COPPER",
+        "label": "Copper (MCX COPPER)",
+        "pair_key": "copper-aluminium",
+        "reason": "the fund holds this pair the other way round"
+      },
+      {
+        "instrument": "mcx:ALUMINI",
+        "label": "Aluminium (MCX ALUMINI)",
+        "pair_key": "copper-aluminium",
+        "reason": "the fund holds this pair the other way round"
+      }
+    ],
     "seeded": null,
     "signals": 6,
     "skipped": [
@@ -2864,8 +2886,8 @@
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       }
     ],
-    "traded": false,
-    "window": "08:21 IST is outside the trading hours"
+    "traded": true,
+    "window": "in window"
   },
   "earn_keep": {
     "blend_model": {
@@ -2906,7 +2928,7 @@
     }
   ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-24T02:51:30.145573+00:00",
+  "generated_at": "2026-12-24T04:01:35.927304+00:00",
   "guard": {
     "board": 38,
     "checked": 38,
@@ -2936,16 +2958,16 @@
     "holiday_list": true,
     "venues": {
       "bse_fo": {
-        "open": false,
-        "why": "BSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
+        "open": true,
+        "why": ""
       },
       "mcx": {
-        "open": false,
-        "why": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+        "open": true,
+        "why": ""
       },
       "nse_fo": {
-        "open": false,
-        "why": "NSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
+        "open": true,
+        "why": ""
       }
     }
   },
@@ -3121,14 +3143,16 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9465.3563,
+  "nav_usd": 9463.1699,
   "net_exposure_by_underlying": {
     "aluminium": -244.6398,
     "copper": 228.2072,
+    "crude": -236.5792,
     "india_equity": 931.1862,
     "kalshi:KXUSAEXPANDTERRITORY-29JAN21": 292.3297,
     "kalshi:KXZELENSKYPUTIN-29-VPUT": 34.5299,
     "lead": 236.3556,
+    "natgas": 236.5792,
     "zinc": -236.3556
   },
   "options": {
@@ -3178,16 +3202,16 @@
       "instrument_id": "mcx:ALUMINI",
       "kind": "linear",
       "label": "Aluminium (MCX ALUMINI)",
-      "mark": 289.7,
+      "mark": 289.6,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": 10.7512,
+      "pnl_usd": 10.832,
       "quantity": 0.07506416717345492,
       "side": "SHORT",
       "underlying": "aluminium",
-      "value_usd": 255.3909,
+      "value_usd": 255.4718,
       "venue": "mcx"
     },
     {
@@ -3202,16 +3226,40 @@
       "instrument_id": "mcx:COPPER",
       "kind": "linear",
       "label": "Copper (MCX COPPER)",
-      "mark": 1149.6,
+      "mark": 1155.55,
       "marked": true,
       "multiplier": 2500.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": -2.2045,
+      "pnl_usd": -1.0334,
       "quantity": 0.0073110578867048815,
       "side": "LONG",
       "underlying": "copper",
-      "value_usd": 226.0028,
+      "value_usd": 227.1739,
+      "venue": "mcx"
+    },
+    {
+      "asset_class": "commodity",
+      "attribution": {
+        "pairs_model": 1.0
+      },
+      "awaiting_result": false,
+      "collateral_usd": 236.5792475,
+      "currency": "INR",
+      "entry_price": 7516.0,
+      "instrument_id": "mcx:CRUDEOILM",
+      "kind": "linear",
+      "label": "Crude (MCX CRUDEOILM)",
+      "mark": 7516.0,
+      "marked": true,
+      "multiplier": 10.0,
+      "opened_at": "2026-12-24T04:01:35.927304+00:00",
+      "pair_key": "crude-natgas",
+      "pnl_usd": -0.0,
+      "quantity": 0.29229345691497305,
+      "side": "SHORT",
+      "underlying": "crude",
+      "value_usd": 236.5792,
       "venue": "mcx"
     },
     {
@@ -3244,22 +3292,46 @@
         "pairs_model": 1.0
       },
       "awaiting_result": false,
+      "collateral_usd": 236.57924750000006,
+      "currency": "INR",
+      "entry_price": 294.6,
+      "instrument_id": "mcx:NATGASMINI",
+      "kind": "linear",
+      "label": "Natgas (MCX NATGASMINI)",
+      "mark": 294.6,
+      "marked": true,
+      "multiplier": 250.0,
+      "opened_at": "2026-12-24T04:01:35.927304+00:00",
+      "pair_key": "crude-natgas",
+      "pnl_usd": 0.0,
+      "quantity": 0.2982861673011456,
+      "side": "LONG",
+      "underlying": "natgas",
+      "value_usd": 236.5792,
+      "venue": "mcx"
+    },
+    {
+      "asset_class": "commodity",
+      "attribution": {
+        "pairs_model": 1.0
+      },
+      "awaiting_result": false,
       "collateral_usd": 236.3556375,
       "currency": "INR",
       "entry_price": 368.7,
       "instrument_id": "mcx:ZINCMINI",
       "kind": "linear",
       "label": "Zinc (MCX ZINCMINI)",
-      "mark": 352.1,
+      "mark": 354.2,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 10.6542,
+      "pnl_usd": 9.3064,
       "quantity": 0.05959928168036112,
       "side": "SHORT",
       "underlying": "zinc",
-      "value_usd": 247.0098,
+      "value_usd": 245.662,
       "venue": "mcx"
     },
     {
@@ -3274,16 +3346,16 @@
       "instrument_id": "kalshi:KXUSAEXPANDTERRITORY-29JAN21",
       "kind": "binary",
       "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
-      "mark": 0.85,
+      "mark": 0.84,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-09T20:01:19.050785+00:00",
       "pair_key": null,
-      "pnl_usd": -13.1384,
+      "pnl_usd": -16.423,
       "quantity": 328.4603464036354,
       "side": "NO",
       "underlying": "kalshi:KXUSAEXPANDTERRITORY-29JAN21",
-      "value_usd": 279.1913,
+      "value_usd": 275.9067,
       "venue": "kalshi"
     },
     {
@@ -3322,16 +3394,16 @@
       "instrument_id": "nse_fo:BANKNIFTY:put_spread:2026-12-29:59300/57000",
       "kind": "option",
       "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-      "mark": 2295.0789999999997,
+      "mark": 2296.823,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": null,
-      "pnl_usd": 34.6461,
+      "pnl_usd": 34.8769,
       "quantity": 12.289880162631071,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 303.7498,
+      "value_usd": 303.9807,
       "venue": "nse_fo"
     },
     {
@@ -3346,16 +3418,16 @@
       "instrument_id": "nse_fo:NIFTY:put_spread:2026-12-29:25200/24950",
       "kind": "option",
       "label": "Nifty 50 put credit spread 24,950/25,200, 29 Dec 2026",
-      "mark": 223.835,
+      "mark": 226.489,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-12-23T04:01:33.263375+00:00",
       "pair_key": null,
-      "pnl_usd": 6.2474,
+      "pnl_usd": 8.5644,
       "quantity": 81.06929778664788,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 195.4138,
+      "value_usd": 197.7308,
       "venue": "nse_fo"
     },
     {
@@ -3370,16 +3442,16 @@
       "instrument_id": "nse_fo:NIFTY:put_spread:2027-01-25:24800/24100",
       "kind": "option",
       "label": "Nifty 50 put credit spread 24,100/24,800, 25 Jan 2027",
-      "mark": 623.322,
+      "mark": 621.533,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-12-23T04:01:33.263375+00:00",
       "pair_key": null,
-      "pnl_usd": -1.2281,
+      "pnl_usd": -2.5819,
       "quantity": 70.27025793451867,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 471.688,
+      "value_usd": 470.3342,
       "venue": "nse_fo"
     }
   ],
@@ -3437,7 +3509,7 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -5.346,
+  "return_pct": -5.368,
   "risk": {
     "alerts": [],
     "limits": {
@@ -3462,40 +3534,40 @@
         "entry_worst_case_usd": 472.92,
         "kind": "option",
         "label": "Nifty 50 put credit spread 24,100/24,800, 25 Jan 2027",
-        "pnl_usd": -1.23,
+        "pnl_usd": -2.58,
         "side": "BULL",
-        "worst_case_share": 0.0498,
-        "worst_case_usd": 471.69
+        "worst_case_share": 0.0497,
+        "worst_case_usd": 470.33
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 269.1,
         "kind": "option",
         "label": "Nifty Bank put credit spread 57,000/59,300, 29 Dec 2026",
-        "pnl_usd": 34.65,
+        "pnl_usd": 34.88,
         "side": "BULL",
         "worst_case_share": 0.0321,
-        "worst_case_usd": 303.75
+        "worst_case_usd": 303.98
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 292.33,
         "kind": "binary",
         "label": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 21, 2029?",
-        "pnl_usd": -13.14,
+        "pnl_usd": -16.42,
         "side": "NO",
-        "worst_case_share": 0.0295,
-        "worst_case_usd": 279.19
+        "worst_case_share": 0.0292,
+        "worst_case_usd": 275.91
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 189.17,
         "kind": "option",
         "label": "Nifty 50 put credit spread 24,950/25,200, 29 Dec 2026",
-        "pnl_usd": 6.25,
+        "pnl_usd": 8.56,
         "side": "BULL",
-        "worst_case_share": 0.0206,
-        "worst_case_usd": 195.41
+        "worst_case_share": 0.0209,
+        "worst_case_usd": 197.73
       },
       {
         "alerts": [],
@@ -3512,20 +3584,20 @@
         "entry_worst_case_usd": 36.7,
         "kind": "linear",
         "label": "Aluminium (MCX ALUMINI)",
-        "pnl_usd": 10.75,
+        "pnl_usd": 10.83,
         "side": "SHORT",
         "worst_case_share": 0.004,
-        "worst_case_usd": 38.31
+        "worst_case_usd": 38.32
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 35.45,
         "kind": "linear",
         "label": "Zinc (MCX ZINCMINI)",
-        "pnl_usd": 10.65,
+        "pnl_usd": 9.31,
         "side": "SHORT",
         "worst_case_share": 0.0039,
-        "worst_case_usd": 37.05
+        "worst_case_usd": 36.85
       },
       {
         "alerts": [],
@@ -3539,17 +3611,37 @@
       },
       {
         "alerts": [],
+        "entry_worst_case_usd": 35.49,
+        "kind": "linear",
+        "label": "Crude (MCX CRUDEOILM)",
+        "pnl_usd": 0.0,
+        "side": "SHORT",
+        "worst_case_share": 0.0037,
+        "worst_case_usd": 35.49
+      },
+      {
+        "alerts": [],
+        "entry_worst_case_usd": 35.49,
+        "kind": "linear",
+        "label": "Natgas (MCX NATGASMINI)",
+        "pnl_usd": 0.0,
+        "side": "LONG",
+        "worst_case_share": 0.0037,
+        "worst_case_usd": 35.49
+      },
+      {
+        "alerts": [],
         "entry_worst_case_usd": 34.23,
         "kind": "linear",
         "label": "Copper (MCX COPPER)",
-        "pnl_usd": -2.2,
+        "pnl_usd": -1.03,
         "side": "LONG",
         "worst_case_share": 0.0036,
-        "worst_case_usd": 33.9
+        "worst_case_usd": 34.08
       }
     ],
-    "worst_case_total_share": 0.1517,
-    "worst_case_total_usd": 1436.08
+    "worst_case_total_share": 0.159,
+    "worst_case_total_usd": 1504.96
   },
   "scorecard": {
     "retired_records": [
@@ -3852,6 +3944,128 @@
   "shadow": {},
   "starting_value": 10000.0,
   "trades": [
+    {
+      "action": "open",
+      "attribution": {
+        "pairs_model": 1.0
+      },
+      "cycle_id": "fund-20261224T0401",
+      "evidence": [
+        {
+          "figure": "pair: Crude / Natural gas (MCX)",
+          "source": "fund universe"
+        },
+        {
+          "figure": "relative value: WTI dear against Natural gas: price ratio 32.0044 against a 10-year normal of 21.4349 (z +1.16, 86th percentile)",
+          "source": "pairs tracker long view, data through 2026-12-22"
+        },
+        {
+          "figure": "entry rule: |z| >= 1.5 against the 10-year normal, betting toward it; out back inside |z| < 0.5 or after 24 months",
+          "source": "pairs tracker (commodity_pairs.RV_*)"
+        },
+        {
+          "figure": "expected return per trade after costs: 13.1%",
+          "source": "unseen-years average counted as 20 trades, plus 19 backtest and 1 live trades of this pair"
+        },
+        {
+          "figure": "relative-value backtest: on 2005-2026, unseen when the settings were picked: 72 trades, won 64%, +5.8% a trade on average",
+          "source": "World Bank Pink Sheet monthly prices, 1975-2026, nine pairs (scripts/pair_rv_backtest.py)"
+        },
+        {
+          "figure": "this pair's backtest: 19 trades, won 90%, +21.0% a trade",
+          "source": "scripts/pair_rv_backtest.py"
+        },
+        {
+          "figure": "60-session stretch: z +0.28 (shown, not traded)",
+          "source": "pairs tracker, data through 2026-12-22"
+        },
+        {
+          "figure": "knowledge base view: US EIA, Dec 2026 forecasts imply crude oil/natural gas moving from 28.13 (2026) to 29.28 (2027), +4.1%: against buying natural gas",
+          "source": "US EIA, Dec 2026"
+        },
+        {
+          "figure": "size: 2.5% of the fund",
+          "source": "orchestrator"
+        },
+        {
+          "figure": "worst case: $35 (0.4% of the fund), on a 15% move",
+          "source": "risk limits"
+        }
+      ],
+      "instrument_id": "mcx:CRUDEOILM",
+      "label": "Crude (MCX CRUDEOILM)",
+      "note": "Buy SHORT Crude (MCX CRUDEOILM). pair: Crude / Natural gas (MCX) (fund universe); relative value: WTI dear against Natural gas: price ratio 32.0044 against a 10-year normal of 21.4349 (z +1.16, 86th percentile) (pairs tracker long view, data through 2026-12-22); entry rule: |z| >= 1.5 against the 10-year normal, betting toward it; out back inside |z| < 0.5 or after 24 months (pairs tracker (commodity_pairs.RV_*)); expected return per trade after costs: 13.1% (unseen-years average counted as 20 trades, plus 19 backtest and 1 live trades of this pair); relative-value backtest: on 2005-2026, unseen when the settings were picked: 72 trades, won 64%, +5.8% a trade on average (World Bank Pink Sheet monthly prices, 1975-2026, nine pairs (scripts/pair_rv_backtest.py)); this pair's backtest: 19 trades, won 90%, +21.0% a trade (scripts/pair_rv_backtest.py); 60-session stretch: z +0.28 (shown, not traded) (pairs tracker, data through 2026-12-22); knowledge base view: US EIA, Dec 2026 forecasts imply crude oil/natural gas moving from 28.13 (2026) to 29.28 (2027), +4.1%: against buying natural gas (US EIA, Dec 2026); size: 2.5% of the fund (orchestrator); worst case: $35 (0.4% of the fund), on a 15% move (risk limits). Reason: WTI dear against Natural gas: the price ratio is 1.2 standard deviations above its 10-year normal.",
+      "note_source": "facts",
+      "notional_usd": 236.5792475,
+      "pair_key": "crude-natgas",
+      "price": 7516.0,
+      "purpose": "view",
+      "quantity": 0.29229345691497305,
+      "realized_pnl_usd": 0.0,
+      "side": "SHORT",
+      "ts": "2026-12-24T04:01:35.927304+00:00"
+    },
+    {
+      "action": "open",
+      "attribution": {
+        "pairs_model": 1.0
+      },
+      "cycle_id": "fund-20261224T0401",
+      "evidence": [
+        {
+          "figure": "pair: Crude / Natural gas (MCX)",
+          "source": "fund universe"
+        },
+        {
+          "figure": "relative value: WTI dear against Natural gas: price ratio 32.0044 against a 10-year normal of 21.4349 (z +1.16, 86th percentile)",
+          "source": "pairs tracker long view, data through 2026-12-22"
+        },
+        {
+          "figure": "entry rule: |z| >= 1.5 against the 10-year normal, betting toward it; out back inside |z| < 0.5 or after 24 months",
+          "source": "pairs tracker (commodity_pairs.RV_*)"
+        },
+        {
+          "figure": "expected return per trade after costs: 13.1%",
+          "source": "unseen-years average counted as 20 trades, plus 19 backtest and 1 live trades of this pair"
+        },
+        {
+          "figure": "relative-value backtest: on 2005-2026, unseen when the settings were picked: 72 trades, won 64%, +5.8% a trade on average",
+          "source": "World Bank Pink Sheet monthly prices, 1975-2026, nine pairs (scripts/pair_rv_backtest.py)"
+        },
+        {
+          "figure": "this pair's backtest: 19 trades, won 90%, +21.0% a trade",
+          "source": "scripts/pair_rv_backtest.py"
+        },
+        {
+          "figure": "60-session stretch: z +0.28 (shown, not traded)",
+          "source": "pairs tracker, data through 2026-12-22"
+        },
+        {
+          "figure": "knowledge base view: US EIA, Dec 2026 forecasts imply crude oil/natural gas moving from 28.13 (2026) to 29.28 (2027), +4.1%: against buying natural gas",
+          "source": "US EIA, Dec 2026"
+        },
+        {
+          "figure": "size: 2.5% of the fund",
+          "source": "orchestrator"
+        },
+        {
+          "figure": "worst case: $35 (0.4% of the fund), on a 15% move",
+          "source": "risk limits"
+        }
+      ],
+      "instrument_id": "mcx:NATGASMINI",
+      "label": "Natgas (MCX NATGASMINI)",
+      "note": "Buy LONG Natgas (MCX NATGASMINI). pair: Crude / Natural gas (MCX) (fund universe); relative value: WTI dear against Natural gas: price ratio 32.0044 against a 10-year normal of 21.4349 (z +1.16, 86th percentile) (pairs tracker long view, data through 2026-12-22); entry rule: |z| >= 1.5 against the 10-year normal, betting toward it; out back inside |z| < 0.5 or after 24 months (pairs tracker (commodity_pairs.RV_*)); expected return per trade after costs: 13.1% (unseen-years average counted as 20 trades, plus 19 backtest and 1 live trades of this pair); relative-value backtest: on 2005-2026, unseen when the settings were picked: 72 trades, won 64%, +5.8% a trade on average (World Bank Pink Sheet monthly prices, 1975-2026, nine pairs (scripts/pair_rv_backtest.py)); this pair's backtest: 19 trades, won 90%, +21.0% a trade (scripts/pair_rv_backtest.py); 60-session stretch: z +0.28 (shown, not traded) (pairs tracker, data through 2026-12-22); knowledge base view: US EIA, Dec 2026 forecasts imply crude oil/natural gas moving from 28.13 (2026) to 29.28 (2027), +4.1%: against buying natural gas (US EIA, Dec 2026); size: 2.5% of the fund (orchestrator); worst case: $35 (0.4% of the fund), on a 15% move (risk limits). Reason: WTI dear against Natural gas: the price ratio is 1.2 standard deviations above its 10-year normal.",
+      "note_source": "facts",
+      "notional_usd": 236.57924750000006,
+      "pair_key": "crude-natgas",
+      "price": 294.6,
+      "purpose": "view",
+      "quantity": 0.2982861673011456,
+      "realized_pnl_usd": 0.0,
+      "side": "LONG",
+      "ts": "2026-12-24T04:01:35.927304+00:00"
+    },
     {
       "action": "open",
       "attribution": {
@@ -5321,72 +5535,6 @@
       "realized_pnl_usd": 8.838062369401086,
       "side": "BULL",
       "ts": "2026-11-25T04:01:11.678988+00:00"
-    },
-    {
-      "action": "settle",
-      "attribution": {
-        "agent_transfer": 1.0
-      },
-      "cycle_id": "settle-20261124",
-      "evidence": [
-        {
-          "figure": "result: yes",
-          "source": "Kalshi"
-        }
-      ],
-      "instrument_id": "kalshi:KXAIMILLENNIUM-28-26DEC01",
-      "label": "Will any AI lab solve a Millennium Prize Problem before Dec 1, 2026?",
-      "note": "Settled: Will any AI lab solve a Millennium Prize Problem before Dec 1, 2026? resolved Yes, so NO paid $0.00 a contract.",
-      "note_source": "facts",
-      "notional_usd": 0.0,
-      "pair_key": null,
-      "price": 0.0,
-      "purpose": "settlement",
-      "quantity": 622.81,
-      "realized_pnl_usd": -585.4414,
-      "side": "NO",
-      "ts": "2026-11-24T16:01:17.720149+00:00"
-    },
-    {
-      "action": "open",
-      "attribution": {
-        "blend_model": 1.0
-      },
-      "cycle_id": "fund-20261121T0800",
-      "evidence": [
-        {
-          "figure": "question: Will Bitcoin dip to $45,000 by December 31, 2026?",
-          "source": "venue"
-        },
-        {
-          "figure": "model probability of YES: 22.2%",
-          "source": "the blend analyst forecast 2026-11-20 17:28 UTC"
-        },
-        {
-          "figure": "price to buy YES: 15.2\u00a2",
-          "source": "Polymarket order book"
-        },
-        {
-          "figure": "expected profit per dollar after costs: 43.8%",
-          "source": "orchestrator"
-        },
-        {
-          "figure": "size: 0.3% of the fund",
-          "source": "orchestrator"
-        }
-      ],
-      "instrument_id": "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
-      "label": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-      "note": "The trader is buying a bet that Bitcoin will fall below $45,000 by December 31, 2026, based on a 22.2% chance of this happening according to an analyst forecast. This trade costs 15.2 cents per dollar and is expected to yield a 43.8% profit per dollar after costs, but it only represents 0.3% of the total fund.",
-      "note_source": "model",
-      "notional_usd": 25.081195887382073,
-      "pair_key": null,
-      "price": 0.152,
-      "purpose": "view",
-      "quantity": 165.0078676801452,
-      "realized_pnl_usd": 0.0,
-      "side": "YES",
-      "ts": "2026-11-21T08:00:47.529834+00:00"
     }
   ],
   "universe": {
