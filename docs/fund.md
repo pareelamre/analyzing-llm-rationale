@@ -2017,6 +2017,42 @@ sold on the same days, 195 decisions, 2010-2026), simple monthly path:
 | 15% | +17.7% | -54.6% | -30.6% |
 
 The Indian data start in 2010, so no 2008-type crash is in it. The owner chose "Keep 5% each". Nothing changes.
+Superseded on 2026-12-25: the owner chose 10% each (next section).
+
+## Put spreads at 10% (owner, 2026-12-25)
+
+The owner said the fund was making no profit and asked for more risk, to grow faster than holding Nifty. On that day the
+fund was worth $9,421, 5.8% under its $10,000 start: positions taken over from the old agent had lost about $570, the four
+running strategies together about $28, and 71% of the fund was cash. Shown the table below, the owner chose "10% each".
+
+The published backtest trades replayed as one path (monthly Nifty and Bank Nifty spreads plus the weekly Nifty one at 2%,
+March 2010 to December 2026, stakes set from the fund's value at entry). The weekly edge is cut by 3 points a trade,
+because the market paid 87% of the modelled credit in the one live check (7 December). Interest on cash is left out.
+
+| Risk per monthly spread | Per year | Largest fall | Per year if the monthly edge is also 3 points lower | Largest fall then |
+|---|---|---|---|---|
+| 5% (before) | +7.5% | -30% | +3.8% | -35% |
+| 7.5% | +10.3% | -38% | +4.7% | -44% |
+| **10%** | **+12.8%** | **-46%** | **+5.1%** | **-53%** |
+| 15% | +16.0% | -62% | +4.4% | -69% |
+
+Nifty itself, without dividends: +10.0% a year, largest fall -38%. So 10% beats Nifty only if the backtest's edge holds,
+and the spreads lose when Nifty falls sharply: they are not a hedge for it. Falls are measured at expiries, so the ones
+between them can be deeper, and the data hold no 2008-type crash. The live record is one closed monthly spread and two
+closed weekly ones.
+
+- Each new monthly spread risks 10% of the fund (`fund_scorecard.OWNER_SIZE`, `fund_risk.MAX_LOSS_BY_ANALYST`). The
+  scorecard still shows the record's own 4.1%, and its 2.5x limit (`MAX_SCALE`) now bounds only sizes from a record or a trial.
+- The options cap, which counts current value, rises from 14% to 26% (`orch.OPTION_CLASS_CAP`): two spreads at 10%, the
+  weekly one at 2%, and room for gains.
+- Unchanged: the weekly spread at 2%, 3% for every other position, 40% for everything held, the 20% cash floor.
+- If the record stops being proven, the owner's size ends with it: on trial each spread goes back to 1%.
+- A spread held now is not topped up. Bank Nifty's next spread (after 29 December) is the first at 10%, Nifty's follows
+  after 25 January 2027.
+- As before, a spread worth over 1.1 times its limit is trimmed back to it. A full win on the 25 January Nifty spread
+  is worth 12.4% more than its stake, so a winner can be trimmed slightly before it expires; the backtest does not do this.
+- The fund has no hedge leg for Indian indices (`fund_cycle` hedges on Kalshi's commodity perpetuals only), so the 15%
+  per-underlying hedge rule does not act on these spreads.
 
 ## Taking profit early on the put spreads (pre-registered 2026-12-08, before any result)
 
