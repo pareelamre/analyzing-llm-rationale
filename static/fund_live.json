@@ -2950,6 +2950,10 @@
     {
       "nav_usd": 9428.1653,
       "ts": "2026-12-26T00:00:54.163023+00:00"
+    },
+    {
+      "nav_usd": 9428.1653,
+      "ts": "2026-12-26T01:55:11.449679+00:00"
     }
   ],
   "cycle": {
@@ -3000,7 +3004,7 @@
       }
     ],
     "traded": false,
-    "window": "05:30 IST is outside the trading hours"
+    "window": "07:25 IST is outside the trading hours"
   },
   "earn_keep": {
     "blend_model": {
@@ -3041,7 +3045,7 @@
     }
   ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-26T00:00:54.163023+00:00",
+  "generated_at": "2026-12-26T01:55:11.449679+00:00",
   "guard": {
     "board": 13,
     "checked": 13,
@@ -3256,7 +3260,7 @@
     "zinc": -236.3556
   },
   "options": {
-    "class_cap": 0.14,
+    "class_cap": 0.26,
     "indices": [
       "Nifty 50",
       "Nifty Bank",
@@ -3284,7 +3288,7 @@
         "risk_per_structure": 0.02
       }
     },
-    "risk_per_structure": 0.05,
+    "risk_per_structure": 0.1,
     "settled": []
   },
   "owner_actions": [],
@@ -3617,7 +3621,7 @@
       "alert_loss": 0.02,
       "alert_stake_lost": 0.5,
       "max_loss_by_analyst": {
-        "put_premium": 0.05
+        "put_premium": 0.1
       },
       "max_loss_per_position": 0.03,
       "max_loss_total": 0.4,
@@ -3781,7 +3785,7 @@
           "realized_usd": 31.47
         },
         "market": "Index options",
-        "scale": 2.5,
+        "scale": 5.0,
         "score": {
           "counted": 239.5,
           "high": 0.13661,
@@ -3789,7 +3793,7 @@
           "mean": 0.08877,
           "sd": 0.37775
         },
-        "size": "5.0% of the fund at risk per spread",
+        "size": "10.0% of the fund at risk per spread",
         "starting_size": "2.0% of the fund at risk per spread",
         "status": "proven",
         "tests": [
@@ -3811,8 +3815,8 @@
           }
         ],
         "together": 0.7071,
-        "trust": 0.625,
-        "why": "The low end of its range is above zero. A quarter-Kelly bet at that low end is 7.2% of the fund at risk. Its two spreads move together (correlation 0.71), so each gets that divided by 1.71: 4.2%. The owner set 5.0% of the fund at risk per spread (its record alone gives 4.2% of the fund at risk per spread)."
+        "trust": 1.25,
+        "why": "The low end of its range is above zero. A quarter-Kelly bet at that low end is 7.2% of the fund at risk. Its two spreads move together (correlation 0.71), so each gets that divided by 1.71: 4.2%. The owner set 10.0% of the fund at risk per spread (its record alone gives 4.2% of the fund at risk per spread)."
       },
       {
         "analyst": "weekly_put",
