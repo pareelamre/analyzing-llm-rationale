@@ -1,10 +1,10 @@
 # Local Datastore emulator
 
 T04's durable-store checks use the Google Cloud Datastore emulator. Start it
-from a PowerShell with Java 21 available:
+from a PowerShell with Java 25 or later available:
 
 ```powershell
-$env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot'
+$env:JAVA_HOME = (Get-Item 'C:\Program Files\Eclipse Adoptium\jdk-25*' | Select-Object -Last 1).FullName
 $env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
 gcloud beta emulators datastore start --host-port=127.0.0.1:8765 --consistency=1.0 --no-store-on-disk
 ```
