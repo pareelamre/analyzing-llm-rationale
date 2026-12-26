@@ -36,9 +36,10 @@ MAX_SCALE = 2.5
 STARTING_SIZE = {"option": orch.OPTION_RISK, "pair": 2 * orch.PAIR_RISK, "event": 0.02}
 
 #: Sizes the owner chose for a proven strategy, as a share of the fund at risk per position. They replace the
-#: record's own size and never go past MAX_SCALE. "Raise to 5% each" (owner, 2026-12-06): the record sizes each put
-#: spread at 4.1% (a quarter-Kelly bet at the low end of its range, shared by the two spreads).
-OWNER_SIZE: dict[str, float] = {"put_premium": 0.05}
+#: record's own size and may go past MAX_SCALE, which bounds what a record can earn; fund_risk.MAX_LOSS_BY_ANALYST and
+#: orch.POSITION_CAP still bind. "10% each" (owner, 2026-12-25; 5% from 2026-12-06): the record sizes each put spread at
+#: 4.1% (a quarter-Kelly bet at the low end of its range, shared by the two spreads).
+OWNER_SIZE: dict[str, float] = {"put_premium": 0.10}
 #: Sizes the owner chose for a strategy on trial, in place of half the starting size. "Yes, add them" at 2% at risk
 #: (owner, 2026-12-07), once the weekly spreads' check of the market's prices passed.
 OWNER_TRIAL_SIZE: dict[str, float] = {"weekly_put": 0.02}
@@ -306,7 +307,7 @@ def scorecard(conn: Optional[sqlite3.Connection], fund_id: str, root: Path,
         why = _why(status, score, kelly, scale, rho)
         if status == "proven" and analyst in OWNER_SIZE:
             record = _size_text(spec["kind"], scale)
-            scale = round(min(MAX_SCALE, OWNER_SIZE[analyst] / STARTING_SIZE[spec["kind"]]), 4)
+            scale = round(OWNER_SIZE[analyst] / STARTING_SIZE[spec["kind"]], 4)
             why += f" The owner set {_size_text(spec['kind'], scale)} (its record alone gives {record})."
         elif status == "trial" and analyst in OWNER_TRIAL_SIZE:
             record = _size_text(spec["kind"], scale)

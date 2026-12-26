@@ -9,8 +9,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from analyzing_llm_rationale import fund_orchestrator as orch  # noqa: E402
 from analyzing_llm_rationale import fund_risk as risk  # noqa: E402
+from analyzing_llm_rationale import fund_scorecard as sc  # noqa: E402
 
 NAV = 10_000.0
+_ROOT = Path(__file__).resolve().parents[1]
 
 
 def _snap(positions=(), cash=10_000.0):
@@ -115,7 +117,7 @@ class RiskTrimTests(unittest.TestCase):
 
 
 class AnalystLimitTests(unittest.TestCase):
-    """Put premium may risk 5% per spread (owner, 2026-12-06; 4.1% from 2026-11-29); everything else keeps 3%."""
+    """Put premium may risk 10% per spread (owner, 2026-12-25; 5% from 2026-12-06); everything else keeps 3%."""
 
     SPREAD = {"id": "nse_fo:NIFTY:put_spread:2026-12-29:24350/23600", "label": "Nifty put spread", "venue": "nse_fo",
               "asset_class": "option", "underlying": "india_equity", "currency": "USD", "multiplier": 1.0}
@@ -125,8 +127,8 @@ class AnalystLimitTests(unittest.TestCase):
 
     def test_a_put_premium_spread_is_sized_to_its_own_limit(self):
         [order] = orch.plan(_snap(), [orch.Signal(analyst="put_premium", instrument=self.SPREAD, side="BULL", price=100.0,
-                                                 edge=0.1, trust=0.625)], {}, {})["orders"]
-        self.assertAlmostEqual(order.quantity * order.price, 0.05 * NAV, places=2)
+                                                 edge=0.1, trust=1.25)], {}, {})["orders"]
+        self.assertAlmostEqual(order.quantity * order.price, 0.10 * NAV, places=2)
 
     def test_another_analysts_spread_keeps_three_percent(self):
         [order] = orch.plan(_snap(), [self._signal("options_model")], {}, {})["orders"]
@@ -138,11 +140,11 @@ class AnalystLimitTests(unittest.TestCase):
                     "quantity": 100.0, "mark": value / 100.0, "attribution": {analyst: 1.0}}
         out = orch.plan(_snap([held("put_premium", 400.0), held("options_model", 400.0)]), [], {}, {}, risk_trims=True)
         self.assertEqual([o.instrument["id"] for o in out["orders"]], ["kalshi:options_model"])
-        # A spread 10% past its own limit is trimmed back to 5%.
-        out = orch.plan(_snap([held("put_premium", 560.0)]), [], {}, {}, risk_trims=True)
+        # A spread 10% past its own limit is trimmed back to 10%.
+        out = orch.plan(_snap([held("put_premium", 1_120.0)]), [], {}, {}, risk_trims=True)
         [order] = out["orders"]
-        self.assertAlmostEqual(order.quantity, 100.0 * (1 - 0.05 * NAV / 560.0), places=2)
-        self.assertIn("5%", order.reason)
+        self.assertAlmostEqual(order.quantity, 100.0 * (1 - 0.10 * NAV / 1_120.0), places=2)
+        self.assertIn("10%", order.reason)
 
     def test_the_board_lists_only_positions_over_their_own_limit(self):
         spread = {**_binary(400.0, label="Put spread"), "kind": "option", "asset_class": "option",
@@ -150,7 +152,32 @@ class AnalystLimitTests(unittest.TestCase):
         bet = {**_binary(400.0, iid="kalshi:B", label="Bet"), "attribution": {"blend_model": 1.0}}
         out = risk.review(_snap([spread, bet]))
         self.assertEqual([r["label"] for r in out["over_limit"]], ["Bet"])
-        self.assertEqual(out["limits"]["max_loss_by_analyst"], {"put_premium": 0.05})
+        self.assertEqual(out["limits"]["max_loss_by_analyst"], {"put_premium": 0.10})
+
+    def test_an_owner_size_never_exceeds_the_limits_that_would_clip_or_trim_it(self):
+        for analyst, size in sc.OWNER_SIZE.items():
+            self.assertLessEqual(size, risk.position_limit(analyst), analyst)
+            self.assertLessEqual(size, orch.POSITION_CAP, analyst)
+
+    def _sleeves(self):
+        """The three put spreads the fund sells, at the trust the scorecard gives each."""
+        card = {r["analyst"]: r for r in sc.scorecard(None, "fund", _ROOT)["strategies"]}
+        books = (("put_premium", "NIFTY:put_spread:2027-01-25"), ("put_premium", "BANKNIFTY:put_spread:2027-01-25"),
+                 ("weekly_put", "NIFTY:put_spread:2027-01-05"))
+        return [orch.Signal(analyst=a, instrument={**self.SPREAD, "id": f"nse_fo:{b}:2/1"}, side="BULL", price=100.0,
+                            edge=0.1, trust=card[a]["trust"]) for a, b in books]
+
+    def test_both_monthly_spreads_and_the_weekly_one_fit_at_the_owners_sizes(self):
+        orders = orch.plan(_snap(), self._sleeves(), {}, {})["orders"]
+        self.assertEqual([round(o.quantity * o.price / NAV, 4) for o in orders], [0.10, 0.10, 0.02])
+
+    def test_gains_on_the_monthly_spreads_leave_room_for_the_weekly_one(self):
+        monthly_a, monthly_b, weekly = self._sleeves()
+        held = [{**_binary(1_100.0, iid=s.instrument["id"], side="BULL"), "kind": "option", "asset_class": "option",
+                 "quantity": 10.0, "mark": 110.0, "attribution": {"put_premium": 1.0}} for s in (monthly_a, monthly_b)]
+        snap = {**_snap(held, cash=7_800.0), "by_asset_class": {"option": 2_200.0}}
+        [order] = orch.plan(snap, [weekly], {}, {}, risk_trims=True)["orders"]
+        self.assertAlmostEqual(order.quantity * order.price, 0.02 * NAV, places=2)
 
 
 if __name__ == "__main__":
