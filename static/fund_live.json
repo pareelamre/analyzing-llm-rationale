@@ -3066,13 +3066,43 @@
     {
       "nav_usd": 9408.3948,
       "ts": "2026-12-27T18:01:22.666759+00:00"
+    },
+    {
+      "nav_usd": 9408.3948,
+      "ts": "2026-12-27T20:01:34.954575+00:00"
     }
   ],
   "cycle": {
     "orders": 0,
-    "passed": [],
+    "passed": [
+      {
+        "instrument": "mcx:ALUMINI",
+        "label": "Aluminium (MCX ALUMINI)",
+        "reason": "waiting to roll: no price from this session yet on ALUMINI FUT 29 JAN 27"
+      },
+      {
+        "instrument": "mcx:COPPER",
+        "label": "Copper (MCX COPPER)",
+        "reason": "waiting to roll: no price from this session yet on ALUMINI FUT 29 JAN 27"
+      },
+      {
+        "instrument": "mcx:LEADMINI",
+        "label": "Lead (MCX LEADMINI)",
+        "reason": "waiting to roll: no price from this session yet on LEADMINI FUT 29 JAN 27"
+      },
+      {
+        "instrument": "mcx:ZINCMINI",
+        "label": "Zinc (MCX ZINCMINI)",
+        "reason": "waiting to roll: no price from this session yet on LEADMINI FUT 29 JAN 27"
+      },
+      {
+        "instrument": "copper-aluminium",
+        "label": "copper-aluminium",
+        "reason": "owner hold hold-copper-aluminium-2026-11-23: kept open although this trade needs the price ratio to move further from its 10-year normal (z +2.01): relative value says Copper is the dear leg, the one this trade holds"
+      }
+    ],
     "seeded": null,
-    "signals": 6,
+    "signals": 0,
     "skipped": [
       {
         "instrument": "polymarket:will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
@@ -3115,11 +3145,6 @@
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
-        "instrument": "kalshi:KXMEDIARELEASEPRISONBREAK-30JAN01-27JUL01",
-        "label": "Will A New Season of Prison Break be released Worldwide before Jul 1, 2027?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
-      },
-      {
         "instrument": "kalshi:KXNFLRETIRE-MSTAFFORD9-2728",
         "label": "Will Matthew Stafford announce his retirement before the 2027-28 NFL season?",
         "reason": "trivia question (sports, entertainment or novelty): not traded"
@@ -3135,8 +3160,8 @@
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
-        "instrument": "kalshi:KXFACTORP-35-27JAN01",
-        "label": "Will a polynomial-time classical factoring algorithm be found before Jan 1, 2027?",
+        "instrument": "kalshi:KXMEDIARELEASEPRISONBREAK-30JAN01-27JUL01",
+        "label": "Will A New Season of Prison Break be released Worldwide before Jul 1, 2027?",
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
@@ -3168,10 +3193,45 @@
         "instrument": "kalshi:KXNCAAFCOACHLEAVE-26DSWI-010127",
         "label": "Dabo Swinney out before Jan 1, 2027",
         "reason": "no live two-sided price"
+      },
+      {
+        "instrument": "kalshi:KXFACTORP-35-27JAN01",
+        "label": "Will a polynomial-time classical factoring algorithm be found before Jan 1, 2027?",
+        "reason": "no live two-sided price"
+      },
+      {
+        "instrument": "mcx:CRUDEOILM",
+        "label": "Crude (MCX CRUDEOILM)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+      },
+      {
+        "instrument": "mcx:NATGASMINI",
+        "label": "Natgas (MCX NATGASMINI)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+      },
+      {
+        "instrument": "mcx:COPPER",
+        "label": "Copper (MCX COPPER)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+      },
+      {
+        "instrument": "mcx:ALUMINI",
+        "label": "Aluminium (MCX ALUMINI)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+      },
+      {
+        "instrument": "mcx:ZINCMINI",
+        "label": "Zinc (MCX ZINCMINI)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
+      },
+      {
+        "instrument": "mcx:LEADMINI",
+        "label": "Lead (MCX LEADMINI)",
+        "reason": "MCX is closed now (it trades 09:00 to 23:30 IST on weekdays, 23:55 in the US winter)"
       }
     ],
-    "traded": false,
-    "window": "23:31 IST is outside the trading hours"
+    "traded": true,
+    "window": "in window"
   },
   "earn_keep": {
     "blend_model": {
@@ -3212,10 +3272,10 @@
     }
   ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-27T18:01:22.666759+00:00",
+  "generated_at": "2026-12-27T20:01:34.954575+00:00",
   "guard": {
-    "board": 36,
-    "checked": 36,
+    "board": 35,
+    "checked": 35,
     "checker": "Open-Jev 2B (Qwen3.5-2B base)",
     "days_recorded": 47,
     "dropped": [
@@ -3241,7 +3301,7 @@
       }
     ],
     "kind": "checker",
-    "markets": 76,
+    "markets": 74,
     "mode": "live",
     "unchecked": 0
   },
