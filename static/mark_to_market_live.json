@@ -4,24 +4,24 @@
     "by_status": {
       "extreme_forecast": 2,
       "genuine_candidate": 1,
-      "thin_market": 9
+      "stale_forecast": 1,
+      "thin_market": 7
     },
     "huge_gap_threshold": 0.2,
     "market_keys": [
       "Polymarket:will-mojtaba-khamenei-be-head-of-state-in-iran-end-of-2026",
       "Polymarket:will-nicols-maduro-be-the-leader-of-venezuela-end-of-2026",
-      "Polymarket:will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506",
       "Kalshi:KXMEDIARELEASEPRISONBREAK-30JAN01-28JAN01",
+      "Polymarket:will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506",
       "Kalshi:KXNFLRETIRE-MSTAFFORD9-2829",
       "Kalshi:KXMARRIAGESTYLESKRAVITZ-HSZK-28JAN01",
       "Kalshi:KXAGICO-COMP-27Q4",
       "Kalshi:KXNFLRETIRE-DADAMS17-2829",
       "Kalshi:KXMARRIAGESTYLESKRAVITZ-HSZK-27JUL01",
       "Kalshi:KXNFLRETIRE-MEVANS5-2829",
-      "Kalshi:KXZELENSKYPUTIN-29-VPUT",
-      "Kalshi:KXMEDIARELEASEPRISONBREAK-30JAN01-27JUL01"
+      "Kalshi:KXZELENSKYPUTIN-29-VPUT"
     ],
-    "n_huge_gaps": 12
+    "n_huge_gaps": 11
   },
   "edge_board": [
     {
@@ -38,7 +38,7 @@
       "evidence_count": 5,
       "executable_edge": 0.972,
       "executable_entry_price": 0.008,
-      "forecast_age_hours": 25.4,
+      "forecast_age_hours": 25.6,
       "forecast_market_probability": 0.993,
       "forecasted_at": "2026-12-26T17:32:51.475963+00:00",
       "horizon": "3-7d",
@@ -107,7 +107,7 @@
       "evidence_count": 5,
       "executable_edge": 0.912,
       "executable_entry_price": 0.008,
-      "forecast_age_hours": 25.4,
+      "forecast_age_hours": 25.6,
       "forecast_market_probability": 0.993,
       "forecasted_at": "2026-12-26T17:31:03.581931+00:00",
       "horizon": "3-7d",
@@ -161,6 +161,77 @@
       "venue_news_count": 0
     },
     {
+      "abs_edge": 0.84,
+      "categories": [
+        "Entertainment"
+      ],
+      "context_complete": true,
+      "crowd_move_since_forecast": 0.195,
+      "description": "A New Season of Prison Break - Worldwide",
+      "discrepancy_status": "stale_forecast",
+      "domain": "entertainment",
+      "edge": -0.84,
+      "edge_bucket": "20pp+",
+      "entry_price": 0.14,
+      "evidence_count": 5,
+      "executable_edge": 0.84,
+      "executable_entry_price": 0.14,
+      "forecast_age_hours": 25.6,
+      "forecast_market_probability": 0.665,
+      "forecasted_at": "2026-12-26T17:33:45.906867+00:00",
+      "horizon": "30d+",
+      "ident": "KXMEDIARELEASEPRISONBREAK-30JAN01-28JAN01",
+      "lead_bucket": "30d+",
+      "lead_days": 369.4,
+      "lead_track_record": {
+        "accuracy": 0.7084,
+        "horizon": "30d+",
+        "n": 3011,
+        "n_markets": 39,
+        "skill_ci_comparisons": 6,
+        "skill_ci_high": 0.0121,
+        "skill_ci_low": -0.0487,
+        "skill_ci_mean": -0.0183,
+        "skill_ci_method": "market_means_normal_bonferroni_v1",
+        "skill_significant": false,
+        "skill_vs_market": -0.0156
+      },
+      "market_ask": null,
+      "market_bid": null,
+      "market_liquidity": null,
+      "market_probability": 0.86,
+      "market_url": "https://kalshi.com/markets/kxmediareleaseprisonbreak",
+      "market_volume": 0.0,
+      "model_probability": 0.02,
+      "needs_discrepancy_review": true,
+      "payout_odds": 6.1,
+      "platform": "Kalshi",
+      "question": "Will A New Season of Prison Break be released Worldwide before Jan 1, 2028?",
+      "resolution_criteria": "If A New Season of Prison Break has been publicly released Worldwide through official channels before Jan 1, 2028, then the market resolves to Yes. The media must be made available to the general public through at least one official distribution channel, including theatrical release, streaming availability, physical media (DVD, Blu-ray), or authorized digital purchase/download. The release must be accessible without special invitations or industry credentials in at least one major metropolitan area if the geography refers to a country. Private screenings, film festivals, leaked content, and torrent availability do not qualify. Trailers and soundtracks do not satisfy the criterion unless the full media is released. Different versions or formats of the same base content (theatrical, director's cut, extended edition) are considered the same media if the core content is substantially identical. Foreign language titles are considered the same media unless otherwise specified.",
+      "resolve_time": "2028-01-01T04:59:00Z",
+      "review_reasons": [
+        "crowd_moved_since_forecast",
+        "extreme_model_probability",
+        "thin_market"
+      ],
+      "rules_present": true,
+      "side": "NO",
+      "spread": null,
+      "stance": "model_below_market",
+      "track_record": {
+        "n": 100,
+        "n_markets": 24,
+        "skill_ci_comparisons": 4,
+        "skill_ci_high": -0.0647,
+        "skill_ci_low": -0.4801,
+        "skill_ci_mean": -0.2724,
+        "skill_ci_method": "market_means_normal_bonferroni_v1",
+        "skill_significant": false,
+        "skill_vs_market": -0.3513
+      },
+      "venue_news_count": 0
+    },
+    {
       "abs_edge": 0.755,
       "categories": [
         "Economics"
@@ -176,7 +247,7 @@
       "evidence_count": 5,
       "executable_edge": 0.755,
       "executable_entry_price": 0.095,
-      "forecast_age_hours": 25.4,
+      "forecast_age_hours": 25.7,
       "forecast_market_probability": 0.885,
       "forecasted_at": "2026-12-26T17:29:42.685108+00:00",
       "horizon": "30d+",
@@ -228,76 +299,6 @@
       "venue_news_count": 0
     },
     {
-      "abs_edge": 0.645,
-      "categories": [
-        "Entertainment"
-      ],
-      "context_complete": true,
-      "crowd_move_since_forecast": 0.0,
-      "description": "A New Season of Prison Break - Worldwide",
-      "discrepancy_status": "thin_market",
-      "domain": "entertainment",
-      "edge": -0.645,
-      "edge_bucket": "20pp+",
-      "entry_price": 0.335,
-      "evidence_count": 5,
-      "executable_edge": 0.6,
-      "executable_entry_price": 0.38,
-      "forecast_age_hours": 25.4,
-      "forecast_market_probability": 0.665,
-      "forecasted_at": "2026-12-26T17:33:45.906867+00:00",
-      "horizon": "30d+",
-      "ident": "KXMEDIARELEASEPRISONBREAK-30JAN01-28JAN01",
-      "lead_bucket": "30d+",
-      "lead_days": 369.4,
-      "lead_track_record": {
-        "accuracy": 0.7084,
-        "horizon": "30d+",
-        "n": 3011,
-        "n_markets": 39,
-        "skill_ci_comparisons": 6,
-        "skill_ci_high": 0.0121,
-        "skill_ci_low": -0.0487,
-        "skill_ci_mean": -0.0183,
-        "skill_ci_method": "market_means_normal_bonferroni_v1",
-        "skill_significant": false,
-        "skill_vs_market": -0.0156
-      },
-      "market_ask": 0.71,
-      "market_bid": 0.62,
-      "market_liquidity": null,
-      "market_probability": 0.665,
-      "market_url": "https://kalshi.com/markets/kxmediareleaseprisonbreak",
-      "market_volume": 0.0,
-      "model_probability": 0.02,
-      "needs_discrepancy_review": true,
-      "payout_odds": 2.0,
-      "platform": "Kalshi",
-      "question": "Will A New Season of Prison Break be released Worldwide before Jan 1, 2028?",
-      "resolution_criteria": "If A New Season of Prison Break has been publicly released Worldwide through official channels before Jan 1, 2028, then the market resolves to Yes. The media must be made available to the general public through at least one official distribution channel, including theatrical release, streaming availability, physical media (DVD, Blu-ray), or authorized digital purchase/download. The release must be accessible without special invitations or industry credentials in at least one major metropolitan area if the geography refers to a country. Private screenings, film festivals, leaked content, and torrent availability do not qualify. Trailers and soundtracks do not satisfy the criterion unless the full media is released. Different versions or formats of the same base content (theatrical, director's cut, extended edition) are considered the same media if the core content is substantially identical. Foreign language titles are considered the same media unless otherwise specified.",
-      "resolve_time": "2028-01-01T04:59:00Z",
-      "review_reasons": [
-        "extreme_model_probability",
-        "thin_market"
-      ],
-      "rules_present": true,
-      "side": "NO",
-      "spread": 0.09,
-      "stance": "model_below_market",
-      "track_record": {
-        "n": 100,
-        "n_markets": 24,
-        "skill_ci_comparisons": 4,
-        "skill_ci_high": -0.0647,
-        "skill_ci_low": -0.4801,
-        "skill_ci_mean": -0.2724,
-        "skill_ci_method": "market_means_normal_bonferroni_v1",
-        "skill_significant": false,
-        "skill_vs_market": -0.3513
-      },
-      "venue_news_count": 0
-    },
-    {
       "abs_edge": 0.455,
       "categories": [
         "Sports"
@@ -313,7 +314,7 @@
       "evidence_count": 5,
       "executable_edge": 0.39,
       "executable_entry_price": 0.46,
-      "forecast_age_hours": 25.1,
+      "forecast_age_hours": 25.4,
       "forecast_market_probability": 0.605,
       "forecasted_at": "2026-12-26T17:46:48.995633+00:00",
       "horizon": "30d+",
@@ -382,7 +383,7 @@
       "evidence_count": 5,
       "executable_edge": 0.37,
       "executable_entry_price": 0.55,
-      "forecast_age_hours": 25.3,
+      "forecast_age_hours": 25.6,
       "forecast_market_probability": 0.49,
       "forecasted_at": "2026-12-26T17:35:25.682159+00:00",
       "horizon": "30d+",
@@ -452,7 +453,7 @@
       "evidence_count": 5,
       "executable_edge": 0.43,
       "executable_entry_price": 0.49,
-      "forecast_age_hours": 25.4,
+      "forecast_age_hours": 25.6,
       "forecast_market_probability": 0.49,
       "forecasted_at": "2026-12-26T17:32:24.566063+00:00",
       "horizon": "30d+",
@@ -522,7 +523,7 @@
       "evidence_count": 3,
       "executable_edge": 0.37,
       "executable_entry_price": 0.58,
-      "forecast_age_hours": 25.5,
+      "forecast_age_hours": 25.7,
       "forecast_market_probability": 0.465,
       "forecasted_at": "2026-12-26T17:28:32.851757+00:00",
       "horizon": "30d+",
@@ -592,7 +593,7 @@
       "evidence_count": 5,
       "executable_edge": 0.27,
       "executable_entry_price": 0.65,
-      "forecast_age_hours": 25.4,
+      "forecast_age_hours": 25.6,
       "forecast_market_probability": 0.41,
       "forecasted_at": "2026-12-26T17:34:10.282103+00:00",
       "horizon": "30d+",
@@ -662,7 +663,7 @@
       "evidence_count": 4,
       "executable_edge": 0.3,
       "executable_entry_price": 0.55,
-      "forecast_age_hours": 25.4,
+      "forecast_age_hours": 25.6,
       "forecast_market_probability": 0.495,
       "forecasted_at": "2026-12-26T17:31:56.416995+00:00",
       "horizon": "30d+",
@@ -731,7 +732,7 @@
       "evidence_count": 5,
       "executable_edge": 0.24,
       "executable_entry_price": 0.61,
-      "forecast_age_hours": 25.2,
+      "forecast_age_hours": 25.5,
       "forecast_market_probability": 0.41,
       "forecasted_at": "2026-12-26T17:40:47.693795+00:00",
       "horizon": "30d+",
@@ -785,76 +786,6 @@
       "venue_news_count": 0
     },
     {
-      "abs_edge": 0.265,
-      "categories": [
-        "Entertainment"
-      ],
-      "context_complete": true,
-      "crowd_move_since_forecast": 0.005,
-      "description": "A New Season of Prison Break - Worldwide",
-      "discrepancy_status": "thin_market",
-      "domain": "entertainment",
-      "edge": -0.265,
-      "edge_bucket": "20pp+",
-      "entry_price": 0.655,
-      "evidence_count": 5,
-      "executable_edge": 0.22,
-      "executable_entry_price": 0.7,
-      "forecast_age_hours": 25.5,
-      "forecast_market_probability": 0.34,
-      "forecasted_at": "2026-12-26T17:27:04.075869+00:00",
-      "horizon": "30d+",
-      "ident": "KXMEDIARELEASEPRISONBREAK-30JAN01-27JUL01",
-      "lead_bucket": "30d+",
-      "lead_days": 185.4,
-      "lead_track_record": {
-        "accuracy": 0.7084,
-        "horizon": "30d+",
-        "n": 3011,
-        "n_markets": 39,
-        "skill_ci_comparisons": 6,
-        "skill_ci_high": 0.0121,
-        "skill_ci_low": -0.0487,
-        "skill_ci_mean": -0.0183,
-        "skill_ci_method": "market_means_normal_bonferroni_v1",
-        "skill_significant": false,
-        "skill_vs_market": -0.0156
-      },
-      "market_ask": 0.38,
-      "market_bid": 0.3,
-      "market_liquidity": null,
-      "market_probability": 0.345,
-      "market_url": "https://kalshi.com/markets/kxmediareleaseprisonbreak",
-      "market_volume": 0.0,
-      "model_probability": 0.08,
-      "needs_discrepancy_review": true,
-      "payout_odds": 0.5,
-      "platform": "Kalshi",
-      "question": "Will A New Season of Prison Break be released Worldwide before Jul 1, 2027?",
-      "resolution_criteria": "If A New Season of Prison Break has been publicly released Worldwide through official channels before Jul 1, 2027, then the market resolves to Yes. The media must be made available to the general public through at least one official distribution channel, including theatrical release, streaming availability, physical media (DVD, Blu-ray), or authorized digital purchase/download. The release must be accessible without special invitations or industry credentials in at least one major metropolitan area if the geography refers to a country. Private screenings, film festivals, leaked content, and torrent availability do not qualify. Trailers and soundtracks do not satisfy the criterion unless the full media is released. Different versions or formats of the same base content (theatrical, director's cut, extended edition) are considered the same media if the core content is substantially identical. Foreign language titles are considered the same media unless otherwise specified.",
-      "resolve_time": "2027-07-01T03:59:00Z",
-      "review_reasons": [
-        "extreme_model_probability",
-        "thin_market"
-      ],
-      "rules_present": true,
-      "side": "NO",
-      "spread": 0.08,
-      "stance": "model_below_market",
-      "track_record": {
-        "n": 100,
-        "n_markets": 24,
-        "skill_ci_comparisons": 4,
-        "skill_ci_high": -0.0647,
-        "skill_ci_low": -0.4801,
-        "skill_ci_mean": -0.2724,
-        "skill_ci_method": "market_means_normal_bonferroni_v1",
-        "skill_significant": false,
-        "skill_vs_market": -0.3513
-      },
-      "venue_news_count": 0
-    },
-    {
       "abs_edge": 0.195,
       "categories": [
         "Sports"
@@ -870,7 +801,7 @@
       "evidence_count": 5,
       "executable_edge": 0.15,
       "executable_entry_price": 0.7,
-      "forecast_age_hours": 25.3,
+      "forecast_age_hours": 25.6,
       "forecast_market_probability": 0.34,
       "forecasted_at": "2026-12-26T17:34:37.192306+00:00",
       "horizon": "30d+",
@@ -924,22 +855,22 @@
       "venue_news_count": 0
     },
     {
-      "abs_edge": 0.15,
+      "abs_edge": 0.155,
       "categories": [
         "Politics"
       ],
       "context_complete": true,
-      "crowd_move_since_forecast": 0.03,
+      "crowd_move_since_forecast": 0.035,
       "description": "By 2029",
       "discrepancy_status": "genuine_candidate",
       "domain": "geopolitics",
-      "edge": -0.15,
+      "edge": -0.155,
       "edge_bucket": "10-20pp",
-      "entry_price": 0.81,
+      "entry_price": 0.805,
       "evidence_count": 3,
-      "executable_edge": 0.15,
-      "executable_entry_price": 0.81,
-      "forecast_age_hours": 25.5,
+      "executable_edge": 0.155,
+      "executable_entry_price": 0.805,
+      "forecast_age_hours": 25.7,
       "forecast_market_probability": 0.16,
       "forecasted_at": "2026-12-26T17:26:39.817453+00:00",
       "horizon": "30d+",
@@ -962,7 +893,7 @@
       "market_ask": null,
       "market_bid": null,
       "market_liquidity": null,
-      "market_probability": 0.19,
+      "market_probability": 0.195,
       "market_url": "https://kalshi.com/markets/kxusaexpandterritory",
       "market_volume": 3567.75,
       "model_probability": 0.04,
@@ -1006,7 +937,7 @@
       "evidence_count": 5,
       "executable_edge": 0.1,
       "executable_entry_price": 0.82,
-      "forecast_age_hours": 25.5,
+      "forecast_age_hours": 25.7,
       "forecast_market_probability": 0.225,
       "forecasted_at": "2026-12-26T17:27:49.948627+00:00",
       "horizon": "30d+",
@@ -1075,7 +1006,7 @@
       "evidence_count": 5,
       "executable_edge": 0.11,
       "executable_entry_price": 0.81,
-      "forecast_age_hours": 25.5,
+      "forecast_age_hours": 25.7,
       "forecast_market_probability": 0.225,
       "forecasted_at": "2026-12-26T17:27:27.890000+00:00",
       "horizon": "30d+",
@@ -1144,7 +1075,7 @@
       "evidence_count": 5,
       "executable_edge": 0.146,
       "executable_entry_price": 0.704,
-      "forecast_age_hours": 25.4,
+      "forecast_age_hours": 25.6,
       "forecast_market_probability": 0.296,
       "forecasted_at": "2026-12-26T17:30:34.799356+00:00",
       "horizon": "30d+",
@@ -1211,7 +1142,7 @@
       "evidence_count": 5,
       "executable_edge": 0.06,
       "executable_entry_price": 0.79,
-      "forecast_age_hours": 25.3,
+      "forecast_age_hours": 25.5,
       "forecast_market_probability": 0.255,
       "forecasted_at": "2026-12-26T17:36:17.680947+00:00",
       "horizon": "30d+",
@@ -1265,6 +1196,75 @@
       "venue_news_count": 0
     },
     {
+      "abs_edge": 0.1,
+      "categories": [
+        "Entertainment"
+      ],
+      "context_complete": true,
+      "crowd_move_since_forecast": -0.16,
+      "description": "A New Season of Prison Break - Worldwide",
+      "discrepancy_status": "thin_market",
+      "domain": "entertainment",
+      "edge": -0.1,
+      "edge_bucket": "10-20pp",
+      "entry_price": 0.82,
+      "evidence_count": 5,
+      "executable_edge": 0.1,
+      "executable_entry_price": 0.82,
+      "forecast_age_hours": 25.7,
+      "forecast_market_probability": 0.34,
+      "forecasted_at": "2026-12-26T17:27:04.075869+00:00",
+      "horizon": "30d+",
+      "ident": "KXMEDIARELEASEPRISONBREAK-30JAN01-27JUL01",
+      "lead_bucket": "30d+",
+      "lead_days": 185.4,
+      "lead_track_record": {
+        "accuracy": 0.7084,
+        "horizon": "30d+",
+        "n": 3011,
+        "n_markets": 39,
+        "skill_ci_comparisons": 6,
+        "skill_ci_high": 0.0121,
+        "skill_ci_low": -0.0487,
+        "skill_ci_mean": -0.0183,
+        "skill_ci_method": "market_means_normal_bonferroni_v1",
+        "skill_significant": false,
+        "skill_vs_market": -0.0156
+      },
+      "market_ask": null,
+      "market_bid": null,
+      "market_liquidity": null,
+      "market_probability": 0.18,
+      "market_url": "https://kalshi.com/markets/kxmediareleaseprisonbreak",
+      "market_volume": 0.0,
+      "model_probability": 0.08,
+      "needs_discrepancy_review": false,
+      "payout_odds": 0.2,
+      "platform": "Kalshi",
+      "question": "Will A New Season of Prison Break be released Worldwide before Jul 1, 2027?",
+      "resolution_criteria": "If A New Season of Prison Break has been publicly released Worldwide through official channels before Jul 1, 2027, then the market resolves to Yes. The media must be made available to the general public through at least one official distribution channel, including theatrical release, streaming availability, physical media (DVD, Blu-ray), or authorized digital purchase/download. The release must be accessible without special invitations or industry credentials in at least one major metropolitan area if the geography refers to a country. Private screenings, film festivals, leaked content, and torrent availability do not qualify. Trailers and soundtracks do not satisfy the criterion unless the full media is released. Different versions or formats of the same base content (theatrical, director's cut, extended edition) are considered the same media if the core content is substantially identical. Foreign language titles are considered the same media unless otherwise specified.",
+      "resolve_time": "2027-07-01T03:59:00Z",
+      "review_reasons": [
+        "thin_market"
+      ],
+      "rules_present": true,
+      "side": "NO",
+      "spread": null,
+      "stance": "model_below_market",
+      "track_record": {
+        "n": 45,
+        "n_markets": 18,
+        "skill_ci_comparisons": 4,
+        "skill_ci_high": 0.0726,
+        "skill_ci_low": -0.0655,
+        "skill_ci_mean": 0.0036,
+        "skill_ci_method": "market_means_normal_bonferroni_v1",
+        "skill_significant": false,
+        "skill_vs_market": 0.016
+      },
+      "venue_news_count": 0
+    },
+    {
       "abs_edge": 0.065,
       "categories": [
         "Politics"
@@ -1280,7 +1280,7 @@
       "evidence_count": 3,
       "executable_edge": 0.065,
       "executable_entry_price": 0.085,
-      "forecast_age_hours": 25.4,
+      "forecast_age_hours": 25.6,
       "forecast_market_probability": 0.105,
       "forecasted_at": "2026-12-26T17:31:30.313737+00:00",
       "horizon": "30d+",
@@ -1347,7 +1347,7 @@
       "evidence_count": 5,
       "executable_edge": 0.0,
       "executable_entry_price": 0.99,
-      "forecast_age_hours": 25.1,
+      "forecast_age_hours": 25.3,
       "forecast_market_probability": 0.03,
       "forecasted_at": "2026-12-26T17:48:22.161327+00:00",
       "horizon": "7-14d",
@@ -1414,7 +1414,7 @@
       "evidence_count": 5,
       "executable_edge": 0.03,
       "executable_entry_price": 0.85,
-      "forecast_age_hours": 25.3,
+      "forecast_age_hours": 25.6,
       "forecast_market_probability": 0.16,
       "forecasted_at": "2026-12-26T17:35:01.623823+00:00",
       "horizon": "30d+",
@@ -1481,7 +1481,7 @@
       "evidence_count": 5,
       "executable_edge": 0.035,
       "executable_entry_price": 0.845,
-      "forecast_age_hours": 25.3,
+      "forecast_age_hours": 25.5,
       "forecast_market_probability": 0.175,
       "forecasted_at": "2026-12-26T17:40:07.148737+00:00",
       "horizon": "30d+",
@@ -1533,156 +1533,22 @@
       "venue_news_count": 0
     },
     {
-      "abs_edge": 0.03,
-      "categories": [
-        "Science and Technology"
-      ],
-      "context_complete": true,
-      "crowd_move_since_forecast": 0.0,
-      "description": "Before 2035",
-      "discrepancy_status": "normal",
-      "domain": "technology",
-      "edge": -0.03,
-      "edge_bucket": "0-5pp",
-      "entry_price": 0.96,
-      "evidence_count": 3,
-      "executable_edge": 0.01,
-      "executable_entry_price": 0.98,
-      "forecast_age_hours": 25.3,
-      "forecast_market_probability": 0.04,
-      "forecasted_at": "2026-12-26T17:39:42.073964+00:00",
-      "horizon": "7-14d",
-      "ident": "KXCOLLATZ-35-27JAN01",
-      "lead_bucket": "7-14d",
-      "lead_days": 10.8,
-      "lead_track_record": {
-        "accuracy": 0.8102,
-        "horizon": "7-14d",
-        "n": 1844,
-        "n_markets": 122,
-        "skill_ci_comparisons": 6,
-        "skill_ci_high": 0.0133,
-        "skill_ci_low": -0.0171,
-        "skill_ci_mean": -0.0019,
-        "skill_ci_method": "market_means_normal_bonferroni_v1",
-        "skill_significant": false,
-        "skill_vs_market": 0.0044
-      },
-      "market_ask": 0.06,
-      "market_bid": 0.02,
-      "market_liquidity": null,
-      "market_probability": 0.04,
-      "market_url": "https://kalshi.com/markets/kxcollatz",
-      "market_volume": 10.36,
-      "model_probability": 0.01,
-      "needs_discrepancy_review": false,
-      "payout_odds": 0.0,
-      "platform": "Kalshi",
-      "question": "Will the Collatz conjecture be resolved before 2027?",
-      "resolution_criteria": "If the Collatz conjecture is resolved in or before Dec 31, 2026 and that resolution has not been retracted, withdrawn, repudiated, or rescinded prior to the Expiration time, then the market resolves to Yes. For purposes of this Contract, the Collatz conjecture is the statement that every positive integer eventually reaches 1 when even integers are halved and each odd integer n is replaced by 3n + 1, as given in Section 1 of Jeffrey C. Lagarias's The 3x + 1 Problem: An Overview (American Mathematical Society, 2010). It is considered resolved if at least one of the following occurs and has not been retracted, withdrawn, repudiated, or rescinded prior to the Expiration time:\n\nA peer-reviewed article presenting a complete proof, a complete disproof, or a counterexample establishing the falsity of the conjecture, in the conjecture's original form as specified by the Exchange at Issuance, has been published in one or more Source Agency peer-reviewed journals, including Annals of Mathematics.\n\nA recognized authoritative body for the academic field of the conjecture, including but not limited to the Clay Mathematics Institute, the American Mathematical Society, the International Mathematical Union, a national academy of sciences, the Nobel Foundation, or an equivalent governing or recognition body for the relevant academic field, has officially recognized in a written communication that the conjecture, in its original form as specified by the Exchange at Issuance, has been resolved by reference to a specific written work.\n\nAt least two Source Agencies have published reporting describing the conjecture, in its original form as specified by the Exchange at Issuance, as having been proven, disproven, or otherwise resolved by reference to a specific publicly available written work, and no Source Agency has, prior to the Expiration time, published reporting that such written work has been formally retracted by its author(s) or by any publishing journal, has been formally withdrawn or repudiated by its author(s), or contains an identified error that has not been publicly corrected or addressed by the author(s) in a subsequent publication or amendment.",
-      "resolve_time": "2027-01-07T15:00:00Z",
-      "review_reasons": [],
-      "rules_present": true,
-      "side": "NO",
-      "spread": 0.04,
-      "stance": "model_below_market",
-      "track_record": {
-        "n": 90,
-        "n_markets": 26,
-        "skill_ci_comparisons": 4,
-        "skill_ci_high": 0.0093,
-        "skill_ci_low": -0.0075,
-        "skill_ci_mean": 0.0009,
-        "skill_ci_method": "market_means_normal_bonferroni_v1",
-        "skill_significant": false,
-        "skill_vs_market": -0.0045
-      },
-      "venue_news_count": 0
-    },
-    {
-      "abs_edge": 0.03,
-      "categories": [
-        "Science and Technology"
-      ],
-      "context_complete": true,
-      "crowd_move_since_forecast": 0.025,
-      "description": "Before 2035",
-      "discrepancy_status": "normal",
-      "domain": "entertainment",
-      "edge": -0.03,
-      "edge_bucket": "0-5pp",
-      "entry_price": 0.96,
-      "evidence_count": 4,
-      "executable_edge": 0.03,
-      "executable_entry_price": 0.96,
-      "forecast_age_hours": 25.5,
-      "forecast_market_probability": 0.015,
-      "forecasted_at": "2026-12-26T17:28:11.423231+00:00",
-      "horizon": "3-7d",
-      "ident": "KXFACTORP-35-27JAN01",
-      "lead_bucket": "3-7d",
-      "lead_days": 4.4,
-      "lead_track_record": {
-        "accuracy": 0.9293,
-        "horizon": "3-7d",
-        "n": 1019,
-        "n_markets": 83,
-        "skill_ci_comparisons": 6,
-        "skill_ci_high": 0.0179,
-        "skill_ci_low": -0.0308,
-        "skill_ci_mean": -0.0065,
-        "skill_ci_method": "market_means_normal_bonferroni_v1",
-        "skill_significant": false,
-        "skill_vs_market": -0.0027
-      },
-      "market_ask": null,
-      "market_bid": null,
-      "market_liquidity": null,
-      "market_probability": 0.04,
-      "market_url": "https://kalshi.com/markets/kxfactorp",
-      "market_volume": 0.0,
-      "model_probability": 0.01,
-      "needs_discrepancy_review": false,
-      "payout_odds": 0.0,
-      "platform": "Kalshi",
-      "question": "Will a polynomial-time classical factoring algorithm be found before Jan 1, 2027?",
-      "resolution_criteria": "If a polynomial-time classical factoring algorithm is found after Issuance and before Jan 1, 2027, then the market resolves to Yes. A polynomial-time classical factoring algorithm is a non-quantum algorithm that factors every integer greater than 1 into primes in time polynomial in the integer's bit length. A randomized algorithm counts if its expected running time is polynomial on every input.\n\nThis must be confirmed, verified, or established as factual by at least one Source Agency after Issuance and before the market's deadline.\n\nNews confirmation is defined as a published article, broadcast segment, or official news report by a Source Agency that A) explicitly states that such an algorithm has been found, B) is based on journalistic investigation, sources, or evidence, and C) presents the finding as factual reporting rather than speculation, rumor, or unverified allegation.",
-      "resolve_time": "2027-01-01T04:59:00Z",
-      "review_reasons": [],
-      "rules_present": true,
-      "side": "NO",
-      "spread": null,
-      "stance": "model_below_market",
-      "track_record": {
-        "n": 90,
-        "n_markets": 26,
-        "skill_ci_comparisons": 4,
-        "skill_ci_high": 0.0093,
-        "skill_ci_low": -0.0075,
-        "skill_ci_mean": 0.0009,
-        "skill_ci_method": "market_means_normal_bonferroni_v1",
-        "skill_significant": false,
-        "skill_vs_market": -0.0045
-      },
-      "venue_news_count": 0
-    },
-    {
-      "abs_edge": 0.023,
+      "abs_edge": 0.024,
       "categories": [
         "Crypto"
       ],
       "context_complete": true,
-      "crowd_move_since_forecast": -0.014,
+      "crowd_move_since_forecast": -0.015,
       "description": "What price will Bitcoin hit before 2027?",
       "discrepancy_status": "normal",
       "domain": "crypto",
-      "edge": 0.023,
+      "edge": 0.024,
       "edge_bucket": "0-5pp",
-      "entry_price": 0.017,
+      "entry_price": 0.016,
       "evidence_count": 5,
-      "executable_edge": 0.023,
-      "executable_entry_price": 0.017,
-      "forecast_age_hours": 25.3,
+      "executable_edge": 0.024,
+      "executable_entry_price": 0.016,
+      "forecast_age_hours": 25.5,
       "forecast_market_probability": 0.031,
       "forecasted_at": "2026-12-26T17:36:43.385099+00:00",
       "horizon": "3-7d",
@@ -1705,12 +1571,12 @@
       "market_ask": null,
       "market_bid": null,
       "market_liquidity": 120503.667029082,
-      "market_probability": 0.017,
+      "market_probability": 0.016,
       "market_url": "https://polymarket.com/market/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959",
       "market_volume": 71462.802334,
       "model_probability": 0.04,
       "needs_discrepancy_review": false,
-      "payout_odds": 57.8,
+      "payout_odds": 61.5,
       "platform": "Polymarket",
       "question": "Will Bitcoin dip to $40,000 by December 31, 2026?",
       "resolution_criteria": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for Bitcoin (BTC/USDT) between November 24, 2025, 14:00 and December 31, 2026, 23:59 in the ET timezone has a final \"Low\" price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Low\" prices available at https://www.binance.com/en/trade/BTC_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance BTC/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.\n\nWhat price will Bitcoin hit before 2027?",
@@ -1720,6 +1586,73 @@
       "side": "YES",
       "spread": null,
       "stance": "model_above_market",
+      "track_record": {
+        "n": 90,
+        "n_markets": 26,
+        "skill_ci_comparisons": 4,
+        "skill_ci_high": 0.0093,
+        "skill_ci_low": -0.0075,
+        "skill_ci_mean": 0.0009,
+        "skill_ci_method": "market_means_normal_bonferroni_v1",
+        "skill_significant": false,
+        "skill_vs_market": -0.0045
+      },
+      "venue_news_count": 0
+    },
+    {
+      "abs_edge": 0.02,
+      "categories": [
+        "Science and Technology"
+      ],
+      "context_complete": true,
+      "crowd_move_since_forecast": -0.01,
+      "description": "Before 2035",
+      "discrepancy_status": "normal",
+      "domain": "technology",
+      "edge": -0.02,
+      "edge_bucket": "0-5pp",
+      "entry_price": 0.97,
+      "evidence_count": 3,
+      "executable_edge": 0.01,
+      "executable_entry_price": 0.98,
+      "forecast_age_hours": 25.5,
+      "forecast_market_probability": 0.04,
+      "forecasted_at": "2026-12-26T17:39:42.073964+00:00",
+      "horizon": "7-14d",
+      "ident": "KXCOLLATZ-35-27JAN01",
+      "lead_bucket": "7-14d",
+      "lead_days": 10.8,
+      "lead_track_record": {
+        "accuracy": 0.8102,
+        "horizon": "7-14d",
+        "n": 1844,
+        "n_markets": 122,
+        "skill_ci_comparisons": 6,
+        "skill_ci_high": 0.0133,
+        "skill_ci_low": -0.0171,
+        "skill_ci_mean": -0.0019,
+        "skill_ci_method": "market_means_normal_bonferroni_v1",
+        "skill_significant": false,
+        "skill_vs_market": 0.0044
+      },
+      "market_ask": 0.06,
+      "market_bid": 0.02,
+      "market_liquidity": null,
+      "market_probability": 0.03,
+      "market_url": "https://kalshi.com/markets/kxcollatz",
+      "market_volume": 10.36,
+      "model_probability": 0.01,
+      "needs_discrepancy_review": false,
+      "payout_odds": 0.0,
+      "platform": "Kalshi",
+      "question": "Will the Collatz conjecture be resolved before 2027?",
+      "resolution_criteria": "If the Collatz conjecture is resolved in or before Dec 31, 2026 and that resolution has not been retracted, withdrawn, repudiated, or rescinded prior to the Expiration time, then the market resolves to Yes. For purposes of this Contract, the Collatz conjecture is the statement that every positive integer eventually reaches 1 when even integers are halved and each odd integer n is replaced by 3n + 1, as given in Section 1 of Jeffrey C. Lagarias's The 3x + 1 Problem: An Overview (American Mathematical Society, 2010). It is considered resolved if at least one of the following occurs and has not been retracted, withdrawn, repudiated, or rescinded prior to the Expiration time:\n\nA peer-reviewed article presenting a complete proof, a complete disproof, or a counterexample establishing the falsity of the conjecture, in the conjecture's original form as specified by the Exchange at Issuance, has been published in one or more Source Agency peer-reviewed journals, including Annals of Mathematics.\n\nA recognized authoritative body for the academic field of the conjecture, including but not limited to the Clay Mathematics Institute, the American Mathematical Society, the International Mathematical Union, a national academy of sciences, the Nobel Foundation, or an equivalent governing or recognition body for the relevant academic field, has officially recognized in a written communication that the conjecture, in its original form as specified by the Exchange at Issuance, has been resolved by reference to a specific written work.\n\nAt least two Source Agencies have published reporting describing the conjecture, in its original form as specified by the Exchange at Issuance, as having been proven, disproven, or otherwise resolved by reference to a specific publicly available written work, and no Source Agency has, prior to the Expiration time, published reporting that such written work has been formally retracted by its author(s) or by any publishing journal, has been formally withdrawn or repudiated by its author(s), or contains an identified error that has not been publicly corrected or addressed by the author(s) in a subsequent publication or amendment.",
+      "resolve_time": "2027-01-07T15:00:00Z",
+      "review_reasons": [],
+      "rules_present": true,
+      "side": "NO",
+      "spread": 0.04,
+      "stance": "model_below_market",
       "track_record": {
         "n": 90,
         "n_markets": 26,
@@ -1749,7 +1682,7 @@
       "evidence_count": 5,
       "executable_edge": 0.016,
       "executable_entry_price": 0.004,
-      "forecast_age_hours": 25.3,
+      "forecast_age_hours": 25.5,
       "forecast_market_probability": 0.004,
       "forecasted_at": "2026-12-26T17:37:35.303976+00:00",
       "horizon": "7-14d",
@@ -1816,7 +1749,7 @@
       "evidence_count": 5,
       "executable_edge": 0.015,
       "executable_entry_price": 0.005,
-      "forecast_age_hours": 25.2,
+      "forecast_age_hours": 25.5,
       "forecast_market_probability": 0.004,
       "forecasted_at": "2026-12-26T17:41:37.445553+00:00",
       "horizon": "3-7d",
@@ -1868,22 +1801,22 @@
       "venue_news_count": 0
     },
     {
-      "abs_edge": 0.014,
+      "abs_edge": 0.015,
       "categories": [
         "Crypto"
       ],
       "context_complete": true,
-      "crowd_move_since_forecast": -0.001,
+      "crowd_move_since_forecast": -0.002,
       "description": "What price will Bitcoin hit before 2027?",
       "discrepancy_status": "normal",
       "domain": "crypto",
-      "edge": 0.014,
+      "edge": 0.015,
       "edge_bucket": "0-5pp",
-      "entry_price": 0.006,
+      "entry_price": 0.005,
       "evidence_count": 5,
       "executable_edge": 0.012,
       "executable_entry_price": 0.008,
-      "forecast_age_hours": 25.1,
+      "forecast_age_hours": 25.4,
       "forecast_market_probability": 0.007,
       "forecasted_at": "2026-12-26T17:47:37.004210+00:00",
       "horizon": "3-7d",
@@ -1906,12 +1839,12 @@
       "market_ask": 0.008,
       "market_bid": 0.006,
       "market_liquidity": 303319.936248016,
-      "market_probability": 0.006,
+      "market_probability": 0.005,
       "market_url": "https://polymarket.com/market/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643",
       "market_volume": 77675.630143,
       "model_probability": 0.02,
       "needs_discrepancy_review": false,
-      "payout_odds": 165.7,
+      "payout_odds": 180.8,
       "platform": "Polymarket",
       "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
       "resolution_criteria": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for Bitcoin (BTC/USDT) between November 24, 2025, 14:00 and December 31, 2026, 23:59 in the ET timezone has a final \"Low\" price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Low\" prices available at https://www.binance.com/en/trade/BTC_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance BTC/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.\n\nWhat price will Bitcoin hit before 2027?",
@@ -1950,7 +1883,7 @@
       "evidence_count": 5,
       "executable_edge": 0.009,
       "executable_entry_price": 0.011,
-      "forecast_age_hours": 25.2,
+      "forecast_age_hours": 25.4,
       "forecast_market_probability": 0.01,
       "forecasted_at": "2026-12-26T17:46:05.923889+00:00",
       "horizon": "3-7d",
@@ -2017,7 +1950,7 @@
       "evidence_count": 5,
       "executable_edge": 0.011,
       "executable_entry_price": 0.009,
-      "forecast_age_hours": 25.3,
+      "forecast_age_hours": 25.5,
       "forecast_market_probability": 0.008,
       "forecasted_at": "2026-12-26T17:37:08.621248+00:00",
       "horizon": "3-7d",
@@ -2084,7 +2017,7 @@
       "evidence_count": 5,
       "executable_edge": 0.009,
       "executable_entry_price": 0.001,
-      "forecast_age_hours": 25.2,
+      "forecast_age_hours": 25.4,
       "forecast_market_probability": 0.001,
       "forecasted_at": "2026-12-26T17:44:31.014603+00:00",
       "horizon": "3-7d",
@@ -2151,7 +2084,7 @@
       "evidence_count": 5,
       "executable_edge": 0.01,
       "executable_entry_price": 0.03,
-      "forecast_age_hours": 25.4,
+      "forecast_age_hours": 25.6,
       "forecast_market_probability": 0.06,
       "forecasted_at": "2026-12-26T17:30:04.399513+00:00",
       "horizon": "3-7d",
@@ -2218,7 +2151,7 @@
       "evidence_count": 5,
       "executable_edge": 0.008,
       "executable_entry_price": 0.002,
-      "forecast_age_hours": 25.1,
+      "forecast_age_hours": 25.3,
       "forecast_market_probability": 0.002,
       "forecasted_at": "2026-12-26T17:49:04.072288+00:00",
       "horizon": "3-7d",
@@ -2285,7 +2218,7 @@
       "evidence_count": 5,
       "executable_edge": 0.008,
       "executable_entry_price": 0.002,
-      "forecast_age_hours": 25.2,
+      "forecast_age_hours": 25.4,
       "forecast_market_probability": 0.002,
       "forecasted_at": "2026-12-26T17:42:18.207400+00:00",
       "horizon": "3-7d",
@@ -2352,7 +2285,7 @@
       "evidence_count": 5,
       "executable_edge": 0.003,
       "executable_entry_price": 0.007,
-      "forecast_age_hours": 25.3,
+      "forecast_age_hours": 25.5,
       "forecast_market_probability": 0.006,
       "forecasted_at": "2026-12-26T17:38:01.443536+00:00",
       "horizon": "30d+",
@@ -2419,7 +2352,7 @@
       "evidence_count": 5,
       "executable_edge": 0.0,
       "executable_entry_price": 0.96,
-      "forecast_age_hours": 25.2,
+      "forecast_age_hours": 25.4,
       "forecast_market_probability": 0.045,
       "forecasted_at": "2026-12-26T17:45:15.064112+00:00",
       "horizon": "30d+",
@@ -2486,7 +2419,7 @@
       "evidence_count": 5,
       "executable_edge": -0.03,
       "executable_entry_price": 0.07,
-      "forecast_age_hours": 25.3,
+      "forecast_age_hours": 25.5,
       "forecast_market_probability": 0.035,
       "forecasted_at": "2026-12-26T17:39:18.097875+00:00",
       "horizon": "3-7d",
@@ -2553,7 +2486,7 @@
       "evidence_count": 5,
       "executable_edge": -0.02,
       "executable_entry_price": 0.06,
-      "forecast_age_hours": 25.3,
+      "forecast_age_hours": 25.6,
       "forecast_market_probability": 0.035,
       "forecasted_at": "2026-12-26T17:35:51.350413+00:00",
       "horizon": "3-7d",
@@ -2620,7 +2553,7 @@
       "evidence_count": 5,
       "executable_edge": 0.005,
       "executable_entry_price": 0.915,
-      "forecast_age_hours": 25.4,
+      "forecast_age_hours": 25.7,
       "forecast_market_probability": 0.105,
       "forecasted_at": "2026-12-26T17:29:20.257845+00:00",
       "horizon": "30d+",
@@ -2670,9 +2603,76 @@
         "skill_vs_market": -0.0045
       },
       "venue_news_count": 0
+    },
+    {
+      "abs_edge": 0.0,
+      "categories": [
+        "Science and Technology"
+      ],
+      "context_complete": true,
+      "crowd_move_since_forecast": -0.005,
+      "description": "Before 2035",
+      "discrepancy_status": "normal",
+      "domain": "entertainment",
+      "edge": 0.0,
+      "edge_bucket": "0-5pp",
+      "entry_price": 0.01,
+      "evidence_count": 4,
+      "executable_edge": -0.01,
+      "executable_entry_price": 0.02,
+      "forecast_age_hours": 25.7,
+      "forecast_market_probability": 0.015,
+      "forecasted_at": "2026-12-26T17:28:11.423231+00:00",
+      "horizon": "3-7d",
+      "ident": "KXFACTORP-35-27JAN01",
+      "lead_bucket": "3-7d",
+      "lead_days": 4.4,
+      "lead_track_record": {
+        "accuracy": 0.9293,
+        "horizon": "3-7d",
+        "n": 1019,
+        "n_markets": 83,
+        "skill_ci_comparisons": 6,
+        "skill_ci_high": 0.0179,
+        "skill_ci_low": -0.0308,
+        "skill_ci_mean": -0.0065,
+        "skill_ci_method": "market_means_normal_bonferroni_v1",
+        "skill_significant": false,
+        "skill_vs_market": -0.0027
+      },
+      "market_ask": 0.02,
+      "market_bid": 0.01,
+      "market_liquidity": null,
+      "market_probability": 0.01,
+      "market_url": "https://kalshi.com/markets/kxfactorp",
+      "market_volume": 0.0,
+      "model_probability": 0.01,
+      "needs_discrepancy_review": false,
+      "payout_odds": 99.0,
+      "platform": "Kalshi",
+      "question": "Will a polynomial-time classical factoring algorithm be found before Jan 1, 2027?",
+      "resolution_criteria": "If a polynomial-time classical factoring algorithm is found after Issuance and before Jan 1, 2027, then the market resolves to Yes. A polynomial-time classical factoring algorithm is a non-quantum algorithm that factors every integer greater than 1 into primes in time polynomial in the integer's bit length. A randomized algorithm counts if its expected running time is polynomial on every input.\n\nThis must be confirmed, verified, or established as factual by at least one Source Agency after Issuance and before the market's deadline.\n\nNews confirmation is defined as a published article, broadcast segment, or official news report by a Source Agency that A) explicitly states that such an algorithm has been found, B) is based on journalistic investigation, sources, or evidence, and C) presents the finding as factual reporting rather than speculation, rumor, or unverified allegation.",
+      "resolve_time": "2027-01-01T04:59:00Z",
+      "review_reasons": [],
+      "rules_present": true,
+      "side": "YES",
+      "spread": 0.01,
+      "stance": "model_above_market",
+      "track_record": {
+        "n": 90,
+        "n_markets": 26,
+        "skill_ci_comparisons": 4,
+        "skill_ci_high": 0.0093,
+        "skill_ci_low": -0.0075,
+        "skill_ci_mean": 0.0009,
+        "skill_ci_method": "market_means_normal_bonferroni_v1",
+        "skill_significant": false,
+        "skill_vs_market": -0.0045
+      },
+      "venue_news_count": 0
     }
   ],
-  "generated_at": "2026-12-27T19:02:31.417794+00:00",
+  "generated_at": "2026-12-27T19:14:26.968392+00:00",
   "growth_1pct_by_model": [
     {
       "account": {
@@ -2695,7 +2695,7 @@
         ],
         "realized_pnl": 18985.182117,
         "return": 1.843947,
-        "ts": "2026-12-27T19:02:16.415757+00:00",
+        "ts": "2026-12-27T19:14:15.273186+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -3132,7 +3132,7 @@
           {
             "account_value": 28439.465904,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:02:16.415757+00:00"
+            "ts": "2026-12-27T19:14:15.273186+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -3167,7 +3167,7 @@
         ],
         "realized_pnl": 4536.425173,
         "return": 0.451627,
-        "ts": "2026-12-27T19:01:53.399697+00:00",
+        "ts": "2026-12-27T19:13:57.523487+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -3590,7 +3590,7 @@
           {
             "account_value": 14516.267939,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:01:53.399697+00:00"
+            "ts": "2026-12-27T19:13:57.523487+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -3625,7 +3625,7 @@
         ],
         "realized_pnl": 2101.420353,
         "return": 0.202234,
-        "ts": "2026-12-27T18:59:51.260918+00:00",
+        "ts": "2026-12-27T19:12:18.185502+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -4042,7 +4042,7 @@
           {
             "account_value": 12022.342888,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:59:51.260918+00:00"
+            "ts": "2026-12-27T19:12:18.185502+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -4077,7 +4077,7 @@
         ],
         "realized_pnl": 1718.960029,
         "return": 0.16817,
-        "ts": "2026-12-27T19:00:43.252663+00:00",
+        "ts": "2026-12-27T19:12:58.846632+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -4506,7 +4506,7 @@
           {
             "account_value": 11681.695805,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:00:43.252663+00:00"
+            "ts": "2026-12-27T19:12:58.846632+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -4541,7 +4541,7 @@
         ],
         "realized_pnl": 1882.562304,
         "return": 0.122616,
-        "ts": "2026-12-27T19:02:31.359272+00:00",
+        "ts": "2026-12-27T19:14:26.918098+00:00",
         "unrealized_pnl": -584.317026,
         "value_curve": [
           {
@@ -4960,7 +4960,7 @@
           {
             "account_value": 11226.161274,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:02:31.359272+00:00"
+            "ts": "2026-12-27T19:14:26.918098+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -4995,7 +4995,7 @@
         ],
         "realized_pnl": 1000.394822,
         "return": 0.088407,
-        "ts": "2026-12-27T19:00:23.494727+00:00",
+        "ts": "2026-12-27T19:12:43.265692+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -5428,7 +5428,7 @@
           {
             "account_value": 10884.067749,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:00:23.494727+00:00"
+            "ts": "2026-12-27T19:12:43.265692+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -5463,7 +5463,7 @@
         ],
         "realized_pnl": -162.463454,
         "return": -0.019439,
-        "ts": "2026-12-27T19:00:30.713367+00:00",
+        "ts": "2026-12-27T19:12:48.906787+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -5894,7 +5894,7 @@
           {
             "account_value": 9805.610956,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:00:30.713367+00:00"
+            "ts": "2026-12-27T19:12:48.906787+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -5929,7 +5929,7 @@
         ],
         "realized_pnl": -633.538538,
         "return": -0.072419,
-        "ts": "2026-12-27T19:00:05.758858+00:00",
+        "ts": "2026-12-27T19:12:29.296579+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -6348,7 +6348,7 @@
           {
             "account_value": 9275.80814,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:00:05.758858+00:00"
+            "ts": "2026-12-27T19:12:29.296579+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -6364,9 +6364,9 @@
     },
     {
       "account": {
-        "account_value": 7447.382745,
-        "cash": 5869.019283,
-        "liquidation_value": 1578.363462,
+        "account_value": 7258.552264,
+        "cash": 5908.750152,
+        "liquidation_value": 1349.802112,
         "n_illiquid_positions": 0,
         "n_open_positions": 5,
         "n_settlements": 40,
@@ -6382,9 +6382,9 @@
           "Kalshi-style exits are represented as buying the opposite contract and netting YES/NO pairs at $1.00."
         ],
         "realized_pnl": -2126.762061,
-        "return": -0.255262,
-        "ts": "2026-12-27T19:02:31.414172+00:00",
-        "unrealized_pnl": -335.383658,
+        "return": -0.274145,
+        "ts": "2026-12-27T19:14:26.964716+00:00",
+        "unrealized_pnl": -525.367368,
         "value_curve": [
           {
             "account_value": 9946.428571,
@@ -6664,55 +6664,55 @@
             "ts": "2026-12-21T01:32:31.348960+00:00"
           },
           {
-            "account_value": 7735.34462,
+            "account_value": 7539.212785,
             "event_type": "trade",
             "sized_fraction": 0.05,
             "trade_status": "open",
             "ts": "2026-12-25T17:52:14.840833+00:00"
           },
           {
-            "account_value": 7647.035992,
+            "account_value": 7453.143247,
             "event_type": "trade",
             "sized_fraction": 0.05,
             "trade_status": "open",
             "ts": "2026-12-25T17:57:25.672943+00:00"
           },
           {
-            "account_value": 7558.521551,
+            "account_value": 7366.873114,
             "event_type": "trade",
             "sized_fraction": 0.05,
             "trade_status": "open",
             "ts": "2026-12-25T18:12:54.168972+00:00"
           },
           {
-            "account_value": 7488.766822,
+            "account_value": 7298.887036,
             "event_type": "trade",
             "sized_fraction": 0.05,
             "trade_status": "open",
             "ts": "2026-12-26T17:28:32.851757+00:00"
           },
           {
-            "account_value": 7447.382745,
+            "account_value": 7258.552264,
             "event_type": "trade",
             "sized_fraction": 0.05,
             "trade_status": "open",
             "ts": "2026-12-26T17:32:24.566063+00:00"
           },
           {
-            "account_value": 7447.382745,
+            "account_value": 7258.552264,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:02:31.414172+00:00"
+            "ts": "2026-12-27T19:14:26.964716+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 7447.382745,
-      "max_drawdown": 0.251251,
+      "account_value": 7258.552264,
+      "max_drawdown": 0.270235,
       "model": "qwen3.5-9b-selfhosted",
       "n_settlements": 40,
       "n_trades": 16,
-      "return": -0.255262,
-      "sharpe": -0.2882,
+      "return": -0.274145,
+      "sharpe": -0.3043,
       "status": "active"
     },
     {
@@ -6736,7 +6736,7 @@
         ],
         "realized_pnl": -3061.439536,
         "return": -0.310331,
-        "ts": "2026-12-27T19:01:21.266345+00:00",
+        "ts": "2026-12-27T19:13:31.721558+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -7147,7 +7147,7 @@
           {
             "account_value": 6896.685441,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:01:21.266345+00:00"
+            "ts": "2026-12-27T19:13:31.721558+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -7184,7 +7184,7 @@
         ],
         "realized_pnl": 50112.472715,
         "return": 4.907764,
-        "ts": "2026-12-27T19:02:16.434785+00:00",
+        "ts": "2026-12-27T19:14:15.286915+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -7617,7 +7617,7 @@
           {
             "account_value": 59077.63635,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:02:16.434785+00:00"
+            "ts": "2026-12-27T19:14:15.286915+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -7652,7 +7652,7 @@
         ],
         "realized_pnl": 3283.178223,
         "return": 0.315157,
-        "ts": "2026-12-27T18:59:51.279756+00:00",
+        "ts": "2026-12-27T19:12:18.198878+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -8075,7 +8075,7 @@
           {
             "account_value": 13151.572028,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:59:51.279756+00:00"
+            "ts": "2026-12-27T19:12:18.198878+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -8110,7 +8110,7 @@
         ],
         "realized_pnl": 2313.939942,
         "return": 0.122409,
-        "ts": "2026-12-27T19:02:31.373146+00:00",
+        "ts": "2026-12-27T19:14:26.929240+00:00",
         "unrealized_pnl": -973.213412,
         "value_curve": [
           {
@@ -8529,7 +8529,7 @@
           {
             "account_value": 11224.094562,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:02:31.373146+00:00"
+            "ts": "2026-12-27T19:14:26.929240+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -8564,7 +8564,7 @@
         ],
         "realized_pnl": 849.752958,
         "return": 0.064769,
-        "ts": "2026-12-27T19:00:23.511516+00:00",
+        "ts": "2026-12-27T19:12:43.277534+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -8987,7 +8987,7 @@
           {
             "account_value": 10647.687497,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:00:23.511516+00:00"
+            "ts": "2026-12-27T19:12:43.277534+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -9022,7 +9022,7 @@
         ],
         "realized_pnl": 134.82619,
         "return": 0.013483,
-        "ts": "2026-12-27T19:01:53.414819+00:00",
+        "ts": "2026-12-27T19:13:57.535202+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -9429,7 +9429,7 @@
           {
             "account_value": 10134.82619,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:01:53.414819+00:00"
+            "ts": "2026-12-27T19:13:57.535202+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -9464,7 +9464,7 @@
         ],
         "realized_pnl": -450.311243,
         "return": -0.050166,
-        "ts": "2026-12-27T19:00:30.725582+00:00",
+        "ts": "2026-12-27T19:12:48.915493+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -9893,7 +9893,7 @@
           {
             "account_value": 9498.344308,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:00:30.725582+00:00"
+            "ts": "2026-12-27T19:12:48.915493+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -9928,7 +9928,7 @@
         ],
         "realized_pnl": -659.603275,
         "return": -0.071546,
-        "ts": "2026-12-27T19:00:43.264998+00:00",
+        "ts": "2026-12-27T19:12:58.855554+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -10351,7 +10351,7 @@
           {
             "account_value": 9284.539883,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:00:43.264998+00:00"
+            "ts": "2026-12-27T19:12:58.855554+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -10386,7 +10386,7 @@
         ],
         "realized_pnl": -2965.090661,
         "return": -0.308524,
-        "ts": "2026-12-27T19:00:05.769464+00:00",
+        "ts": "2026-12-27T19:12:29.304287+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -10803,7 +10803,7 @@
           {
             "account_value": 6914.763801,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:00:05.769464+00:00"
+            "ts": "2026-12-27T19:12:29.304287+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -10838,7 +10838,7 @@
         ],
         "realized_pnl": -3214.168865,
         "return": -0.321417,
-        "ts": "2026-12-27T19:02:31.416707+00:00",
+        "ts": "2026-12-27T19:14:26.967148+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -11086,7 +11086,7 @@
           {
             "account_value": 6785.831135,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:02:31.416707+00:00"
+            "ts": "2026-12-27T19:14:26.967148+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -11121,7 +11121,7 @@
         ],
         "realized_pnl": -3332.200604,
         "return": -0.33322,
-        "ts": "2026-12-27T19:01:21.285034+00:00",
+        "ts": "2026-12-27T19:13:31.735380+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -11532,7 +11532,7 @@
           {
             "account_value": 6667.799396,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T19:01:21.285034+00:00"
+            "ts": "2026-12-27T19:13:31.735380+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -11548,9 +11548,9 @@
     }
   ],
   "mark_to_market_account": {
-    "account_value": 9957.522332,
+    "account_value": 9957.523332,
     "cash": 9952.514332,
-    "liquidation_value": 5.008,
+    "liquidation_value": 5.009,
     "n_illiquid_positions": 0,
     "n_open_positions": 12,
     "n_settlements": 501,
@@ -11563,8 +11563,8 @@
     ],
     "realized_pnl": -42.124391,
     "return": -0.004248,
-    "ts": "2026-12-27T18:55:38.820584+00:00",
-    "unrealized_pnl": 0.547,
+    "ts": "2026-12-27T19:08:54.175638+00:00",
+    "unrealized_pnl": 0.548,
     "value_curve": [
       {
         "account_value": 9999.885,
@@ -12008,33 +12008,33 @@
         "ts": "2026-10-14T04:50:44.485127+00:00"
       },
       {
-        "account_value": 9955.605359,
+        "account_value": 9955.607359,
         "event_type": "trade",
         "trade_status": "realized",
         "ts": "2026-10-15T02:24:56.999253+00:00"
       },
       {
-        "account_value": 9953.965961,
+        "account_value": 9953.966961,
         "event_type": "trade",
         "trade_status": "realized",
         "ts": "2026-10-15T19:26:42.535182+00:00"
       },
       {
-        "account_value": 9957.248961,
+        "account_value": 9957.249961,
         "event_type": "trade",
         "trade_status": "realized",
         "ts": "2026-10-16T15:26:36.403476+00:00"
       },
       {
-        "account_value": 9956.721332,
+        "account_value": 9956.722332,
         "event_type": "trade",
         "trade_status": "realized",
         "ts": "2026-10-17T07:27:01.696325+00:00"
       },
       {
-        "account_value": 9957.522332,
+        "account_value": 9957.523332,
         "event_type": "mark_to_market",
-        "ts": "2026-12-27T18:55:38.820584+00:00"
+        "ts": "2026-12-27T19:08:54.175638+00:00"
       }
     ],
     "value_method": "mark_to_market_bid_liquidation"
@@ -12042,9 +12042,9 @@
   "mark_to_market_by_model": [
     {
       "account": {
-        "account_value": 9999.575462,
+        "account_value": 9999.573462,
         "cash": 9996.604462,
-        "liquidation_value": 2.971,
+        "liquidation_value": 2.969,
         "n_illiquid_positions": 0,
         "n_open_positions": 7,
         "n_settlements": 28,
@@ -12056,9 +12056,9 @@
           "Kalshi-style exits are represented as buying the opposite contract and netting YES/NO pairs at $1.00."
         ],
         "realized_pnl": -0.396,
-        "return": -4.2e-05,
-        "ts": "2026-12-27T18:55:41.946221+00:00",
-        "unrealized_pnl": 0.006,
+        "return": -4.3e-05,
+        "ts": "2026-12-27T19:08:56.694211+00:00",
+        "unrealized_pnl": 0.004,
         "value_curve": [
           {
             "account_value": 9999.088628,
@@ -12139,324 +12139,324 @@
             "ts": "2026-08-18T01:18:12.936469+00:00"
           },
           {
-            "account_value": 9999.248366,
+            "account_value": 9999.249366,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T01:18:39.512832+00:00"
           },
           {
-            "account_value": 9998.728366,
+            "account_value": 9998.729366,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T02:07:33.581938+00:00"
           },
           {
-            "account_value": 9998.692366,
+            "account_value": 9998.693366,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T02:08:12.542139+00:00"
           },
           {
-            "account_value": 9998.670994,
+            "account_value": 9998.671994,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T02:09:04.567528+00:00"
           },
           {
-            "account_value": 9998.603994,
+            "account_value": 9998.604994,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T02:10:02.152259+00:00"
           },
           {
-            "account_value": 9999.382994,
+            "account_value": 9999.383994,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T02:10:59.385096+00:00"
           },
           {
-            "account_value": 9999.145994,
+            "account_value": 9999.146994,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-18T03:01:48.678798+00:00"
           },
           {
-            "account_value": 9997.955994,
+            "account_value": 9997.956994,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-18T03:03:50.852430+00:00"
           },
           {
-            "account_value": 9999.125994,
+            "account_value": 9999.126994,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-18T04:01:53.451319+00:00"
           },
           {
-            "account_value": 9998.949994,
+            "account_value": 9998.950994,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T05:01:27.856970+00:00"
           },
           {
-            "account_value": 9998.870994,
+            "account_value": 9998.871994,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T05:01:57.745140+00:00"
           },
           {
-            "account_value": 9998.853994,
+            "account_value": 9998.854994,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T05:02:31.348475+00:00"
           },
           {
-            "account_value": 9999.104994,
+            "account_value": 9999.102994,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T05:03:31.625240+00:00"
           },
           {
-            "account_value": 9999.035994,
+            "account_value": 9999.033994,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T05:03:57.441680+00:00"
           },
           {
-            "account_value": 9999.189994,
+            "account_value": 9999.187994,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T05:05:55.017664+00:00"
           },
           {
-            "account_value": 9999.019994,
+            "account_value": 9999.017994,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T05:06:46.776797+00:00"
           },
           {
-            "account_value": 9998.324762,
+            "account_value": 9998.322762,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T05:08:52.772165+00:00"
           },
           {
-            "account_value": 9998.655762,
+            "account_value": 9998.653762,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-18T06:12:48.895139+00:00"
           },
           {
-            "account_value": 9998.675762,
+            "account_value": 9998.673762,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-18T08:20:12.704319+00:00"
           },
           {
-            "account_value": 9998.872762,
+            "account_value": 9998.870762,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-18T08:24:23.960306+00:00"
           },
           {
-            "account_value": 9998.852762,
+            "account_value": 9998.850762,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T08:26:20.898785+00:00"
           },
           {
-            "account_value": 9998.826462,
+            "account_value": 9998.824462,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T08:27:12.883058+00:00"
           },
           {
-            "account_value": 9999.725462,
+            "account_value": 9999.723462,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T09:40:04.357493+00:00"
           },
           {
-            "account_value": 9999.418462,
+            "account_value": 9999.416462,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T09:45:50.152172+00:00"
           },
           {
-            "account_value": 9999.474462,
+            "account_value": 9999.472462,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-18T11:50:04.279724+00:00"
           },
           {
-            "account_value": 9999.035462,
+            "account_value": 9999.033462,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-18T12:01:15.756406+00:00"
           },
           {
-            "account_value": 9998.825462,
+            "account_value": 9998.823462,
             "event_type": "settlement",
             "ts": "2026-08-18T14:48:14.589763+00:00"
           },
           {
-            "account_value": 9998.354462,
+            "account_value": 9998.352462,
             "event_type": "settlement",
             "ts": "2026-08-18T18:53:54.364353+00:00"
           },
           {
-            "account_value": 9998.353462,
+            "account_value": 9998.351462,
             "event_type": "settlement",
             "ts": "2026-08-18T18:53:54.581019+00:00"
           },
           {
-            "account_value": 9998.354462,
+            "account_value": 9998.352462,
             "event_type": "settlement",
             "ts": "2026-08-19T22:36:51.819128+00:00"
           },
           {
-            "account_value": 9998.359462,
+            "account_value": 9998.357462,
             "event_type": "settlement",
             "ts": "2026-08-21T08:55:02.939234+00:00"
           },
           {
-            "account_value": 9998.361462,
+            "account_value": 9998.359462,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:02.275761+00:00"
           },
           {
-            "account_value": 9998.360462,
+            "account_value": 9998.358462,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:02.323750+00:00"
           },
           {
-            "account_value": 9998.357462,
+            "account_value": 9998.355462,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:02.368624+00:00"
           },
           {
-            "account_value": 9998.357462,
+            "account_value": 9998.355462,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:02.373328+00:00"
           },
           {
-            "account_value": 9998.356462,
+            "account_value": 9998.354462,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:02.581084+00:00"
           },
           {
-            "account_value": 9998.356462,
+            "account_value": 9998.354462,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:02.585778+00:00"
           },
           {
-            "account_value": 9998.276462,
+            "account_value": 9998.274462,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:02.964225+00:00"
           },
           {
-            "account_value": 9998.273462,
+            "account_value": 9998.271462,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:03.090560+00:00"
           },
           {
-            "account_value": 9998.274462,
+            "account_value": 9998.272462,
             "event_type": "settlement",
             "ts": "2026-09-09T16:34:02.090414+00:00"
           },
           {
-            "account_value": 9998.274462,
+            "account_value": 9998.272462,
             "event_type": "settlement",
             "ts": "2026-09-10T01:02:13.747052+00:00"
           },
           {
-            "account_value": 9999.204462,
+            "account_value": 9999.202462,
             "event_type": "settlement",
             "ts": "2026-09-10T01:02:13.754761+00:00"
           },
           {
-            "account_value": 9999.284462,
+            "account_value": 9999.282462,
             "event_type": "settlement",
             "ts": "2026-09-10T01:02:13.880151+00:00"
           },
           {
-            "account_value": 9999.284462,
+            "account_value": 9999.282462,
             "event_type": "settlement",
             "ts": "2026-09-10T01:02:14.007765+00:00"
           },
           {
-            "account_value": 9999.324462,
+            "account_value": 9999.322462,
             "event_type": "settlement",
             "ts": "2026-09-10T01:02:14.015430+00:00"
           },
           {
-            "account_value": 9999.324462,
+            "account_value": 9999.322462,
             "event_type": "settlement",
             "ts": "2026-09-10T01:02:14.432530+00:00"
           },
           {
-            "account_value": 9999.454462,
+            "account_value": 9999.452462,
             "event_type": "settlement",
             "ts": "2026-09-16T22:05:59.746507+00:00"
           },
           {
-            "account_value": 9999.574462,
+            "account_value": 9999.572462,
             "event_type": "settlement",
             "ts": "2026-09-16T22:05:59.754870+00:00"
           },
           {
-            "account_value": 9999.574462,
+            "account_value": 9999.572462,
             "event_type": "settlement",
             "ts": "2026-09-16T22:05:59.873297+00:00"
           },
           {
-            "account_value": 9999.574462,
+            "account_value": 9999.572462,
             "event_type": "settlement",
             "ts": "2026-10-01T18:50:39.134864+00:00"
           },
           {
-            "account_value": 9999.575462,
+            "account_value": 9999.573462,
             "event_type": "settlement",
             "ts": "2026-10-06T17:17:17.235367+00:00"
           },
           {
-            "account_value": 9999.574462,
+            "account_value": 9999.572462,
             "event_type": "settlement",
             "ts": "2026-10-27T05:01:57.490735+00:00"
           },
           {
-            "account_value": 9999.574462,
+            "account_value": 9999.572462,
             "event_type": "settlement",
             "ts": "2026-11-19T02:14:35.306902+00:00"
           },
           {
-            "account_value": 9999.575462,
+            "account_value": 9999.573462,
             "event_type": "settlement",
             "ts": "2026-12-05T00:56:26.386972+00:00"
           },
           {
-            "account_value": 9999.575462,
+            "account_value": 9999.573462,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:41.946221+00:00"
+            "ts": "2026-12-27T19:08:56.694211+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 9999.575462,
+      "account_value": 9999.573462,
       "max_drawdown": 0.000224,
       "model": "kimi-k3",
       "n_illiquid_positions": 0,
       "n_open_positions": 7,
       "n_settlements": 28,
       "n_trades": 39,
-      "return": -4.2e-05,
-      "sharpe": 0.0207
+      "return": -4.3e-05,
+      "sharpe": 0.0206
     },
     {
       "account": {
-        "account_value": 9997.022296,
+        "account_value": 9997.044296,
         "cash": 9980.990296,
-        "liquidation_value": 16.032,
+        "liquidation_value": 16.054,
         "n_illiquid_positions": 1,
         "n_open_positions": 46,
         "n_settlements": 55,
@@ -12468,9 +12468,9 @@
           "Kalshi-style exits are represented as buying the opposite contract and netting YES/NO pairs at $1.00."
         ],
         "realized_pnl": -1.060277,
-        "return": -0.000298,
-        "ts": "2026-12-27T18:55:43.517461+00:00",
-        "unrealized_pnl": -1.616,
+        "return": -0.000296,
+        "ts": "2026-12-27T19:08:57.944657+00:00",
+        "unrealized_pnl": -1.594,
         "value_curve": [
           {
             "account_value": 9999.97,
@@ -12801,142 +12801,142 @@
             "ts": "2026-12-24T17:42:24.793808+00:00"
           },
           {
-            "account_value": 9998.601792,
+            "account_value": 9998.771792,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-24T17:52:50.242597+00:00"
           },
           {
-            "account_value": 9998.460767,
+            "account_value": 9998.660767,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-24T18:03:19.008031+00:00"
           },
           {
-            "account_value": 9998.350715,
+            "account_value": 9998.550715,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-25T17:36:26.119652+00:00"
           },
           {
-            "account_value": 9998.244223,
+            "account_value": 9998.254223,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-25T17:52:14.840833+00:00"
           },
           {
-            "account_value": 9998.049667,
+            "account_value": 9998.059667,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-25T18:07:40.886975+00:00"
           },
           {
-            "account_value": 9997.922342,
+            "account_value": 9997.934342,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-26T17:29:20.257845+00:00"
           },
           {
-            "account_value": 9997.889017,
+            "account_value": 9997.901017,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-26T17:30:04.399513+00:00"
           },
           {
-            "account_value": 9997.887017,
+            "account_value": 9997.899017,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-26T17:31:03.581931+00:00"
           },
           {
-            "account_value": 9997.749692,
+            "account_value": 9997.761692,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-26T17:31:56.416995+00:00"
           },
           {
-            "account_value": 9997.58752,
+            "account_value": 9997.59952,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-26T17:34:37.192306+00:00"
           },
           {
-            "account_value": 9997.431959,
+            "account_value": 9997.443959,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-26T17:36:17.680947+00:00"
           },
           {
-            "account_value": 9997.410959,
+            "account_value": 9997.421959,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-26T17:37:35.303976+00:00"
           },
           {
-            "account_value": 9997.405959,
+            "account_value": 9997.416959,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-26T17:38:27.040910+00:00"
           },
           {
-            "account_value": 9997.330402,
+            "account_value": 9997.342402,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-26T17:39:18.097875+00:00"
           },
           {
-            "account_value": 9997.29903,
+            "account_value": 9997.32103,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-26T17:40:07.148737+00:00"
           },
           {
-            "account_value": 9997.241377,
+            "account_value": 9997.263377,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-26T17:41:37.445553+00:00"
           },
           {
-            "account_value": 9997.240377,
+            "account_value": 9997.262377,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-26T17:42:57.295859+00:00"
           },
           {
-            "account_value": 9997.229377,
+            "account_value": 9997.251377,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-26T17:45:15.064112+00:00"
           },
           {
-            "account_value": 9997.076989,
+            "account_value": 9997.098989,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-26T17:46:48.995633+00:00"
           },
           {
-            "account_value": 9997.023296,
+            "account_value": 9997.045296,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-12-26T17:48:22.161327+00:00"
           },
           {
-            "account_value": 9997.022296,
+            "account_value": 9997.044296,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:43.517461+00:00"
+            "ts": "2026-12-27T19:08:57.944657+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 9997.022296,
-      "max_drawdown": 0.000381,
+      "account_value": 9997.044296,
+      "max_drawdown": 0.000379,
       "model": "qwen3.5-9b-selfhosted",
       "n_illiquid_positions": 1,
       "n_open_positions": 46,
       "n_settlements": 55,
       "n_trades": 116,
-      "return": -0.000298,
-      "sharpe": -0.0492
+      "return": -0.000296,
+      "sharpe": -0.0487
     },
     {
       "account": {
@@ -12955,7 +12955,7 @@
         ],
         "realized_pnl": -3.987915,
         "return": -0.000435,
-        "ts": "2026-12-27T18:55:36.753148+00:00",
+        "ts": "2026-12-27T19:08:52.606585+00:00",
         "unrealized_pnl": -0.221,
         "value_curve": [
           {
@@ -13402,7 +13402,7 @@
           {
             "account_value": 9995.64662,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:36.753148+00:00"
+            "ts": "2026-12-27T19:08:52.606585+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -13419,9 +13419,9 @@
     },
     {
       "account": {
-        "account_value": 9994.516591,
+        "account_value": 9994.517591,
         "cash": 9991.508591,
-        "liquidation_value": 3.008,
+        "liquidation_value": 3.009,
         "n_illiquid_positions": 0,
         "n_open_positions": 8,
         "n_settlements": 139,
@@ -13434,8 +13434,8 @@
         ],
         "realized_pnl": -5.247375,
         "return": -0.000548,
-        "ts": "2026-12-27T18:55:40.127394+00:00",
-        "unrealized_pnl": 0.05,
+        "ts": "2026-12-27T19:08:55.246182+00:00",
+        "unrealized_pnl": 0.051,
         "value_curve": [
           {
             "account_value": 9999.881,
@@ -13749,160 +13749,160 @@
             "ts": "2026-08-19T02:33:32.947981+00:00"
           },
           {
-            "account_value": 9994.387328,
+            "account_value": 9994.388328,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-19T06:20:38.090915+00:00"
           },
           {
-            "account_value": 9995.559622,
+            "account_value": 9995.560622,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-19T14:19:59.634348+00:00"
           },
           {
-            "account_value": 9995.226622,
+            "account_value": 9995.227622,
             "event_type": "settlement",
             "ts": "2026-08-19T15:42:16.870589+00:00"
           },
           {
-            "account_value": 9995.632246,
+            "account_value": 9995.633246,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-19T21:16:34.432905+00:00"
           },
           {
-            "account_value": 9995.93987,
+            "account_value": 9995.94087,
             "event_type": "settlement",
             "ts": "2026-08-19T22:36:53.049884+00:00"
           },
           {
-            "account_value": 9994.66887,
+            "account_value": 9994.66987,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-20T06:09:03.265301+00:00"
           },
           {
-            "account_value": 9993.966126,
+            "account_value": 9993.967126,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-20T12:00:06.870284+00:00"
           },
           {
-            "account_value": 9996.843382,
+            "account_value": 9996.844382,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-20T15:00:34.439575+00:00"
           },
           {
-            "account_value": 9996.177382,
+            "account_value": 9996.180382,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-20T19:25:34.030392+00:00"
           },
           {
-            "account_value": 9994.470249,
+            "account_value": 9994.473249,
             "event_type": "settlement",
             "ts": "2026-08-20T20:41:33.628893+00:00"
           },
           {
-            "account_value": 9995.821649,
+            "account_value": 9995.824649,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-20T20:47:09.446760+00:00"
           },
           {
-            "account_value": 9993.440649,
+            "account_value": 9993.443649,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-20T23:22:11.872413+00:00"
           },
           {
-            "account_value": 9991.111649,
+            "account_value": 9991.114649,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-21T02:23:57.534359+00:00"
           },
           {
-            "account_value": 9990.383649,
+            "account_value": 9990.386649,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-21T06:14:50.485052+00:00"
           },
           {
-            "account_value": 9991.598895,
+            "account_value": 9991.599895,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-21T10:30:02.394467+00:00"
           },
           {
-            "account_value": 9993.203895,
+            "account_value": 9993.204895,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-21T15:29:04.347949+00:00"
           },
           {
-            "account_value": 9990.862895,
+            "account_value": 9990.863895,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-09-01T11:51:52.135317+00:00"
           },
           {
-            "account_value": 9992.484895,
+            "account_value": 9992.485895,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-09-01T22:49:47.795296+00:00"
           },
           {
-            "account_value": 9992.540591,
+            "account_value": 9992.541591,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-09-02T15:08:33.923167+00:00"
           },
           {
-            "account_value": 9992.371591,
+            "account_value": 9992.372591,
             "event_type": "settlement",
             "ts": "2026-09-06T00:12:56.938093+00:00"
           },
           {
-            "account_value": 9992.285591,
+            "account_value": 9992.286591,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:03.482552+00:00"
           },
           {
-            "account_value": 9991.973591,
+            "account_value": 9991.974591,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:11.356971+00:00"
           },
           {
-            "account_value": 9992.181591,
+            "account_value": 9992.182591,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:15.245676+00:00"
           },
           {
-            "account_value": 9993.289591,
+            "account_value": 9993.290591,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:20.471625+00:00"
           },
           {
-            "account_value": 9993.269591,
+            "account_value": 9993.270591,
             "event_type": "settlement",
             "ts": "2026-09-10T01:01:25.431745+00:00"
           },
           {
-            "account_value": 9994.517591,
+            "account_value": 9994.518591,
             "event_type": "settlement",
             "ts": "2026-09-16T22:05:46.756725+00:00"
           },
           {
-            "account_value": 9994.516591,
+            "account_value": 9994.517591,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:40.127394+00:00"
+            "ts": "2026-12-27T19:08:55.246182+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 9994.516591,
+      "account_value": 9994.517591,
       "max_drawdown": 0.001063,
       "model": "scads-alias-code",
       "n_illiquid_positions": 0,
@@ -13929,7 +13929,7 @@
         ],
         "realized_pnl": -5.440113,
         "return": -0.000577,
-        "ts": "2026-12-27T18:55:40.302458+00:00",
+        "ts": "2026-12-27T19:08:55.377759+00:00",
         "unrealized_pnl": -0.166,
         "value_curve": [
           {
@@ -14392,7 +14392,7 @@
           {
             "account_value": 9994.232278,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:40.302458+00:00"
+            "ts": "2026-12-27T19:08:55.377759+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -14409,9 +14409,9 @@
     },
     {
       "account": {
-        "account_value": 9993.659358,
+        "account_value": 9993.656358,
         "cash": 9991.685358,
-        "liquidation_value": 1.974,
+        "liquidation_value": 1.971,
         "n_illiquid_positions": 0,
         "n_open_positions": 4,
         "n_settlements": 50,
@@ -14424,8 +14424,8 @@
         ],
         "realized_pnl": -6.514623,
         "return": -0.000634,
-        "ts": "2026-12-27T18:55:40.358168+00:00",
-        "unrealized_pnl": 0.242,
+        "ts": "2026-12-27T19:08:55.422642+00:00",
+        "unrealized_pnl": 0.239,
         "value_curve": [
           {
             "account_value": 10000.109,
@@ -14811,84 +14811,84 @@
             "ts": "2026-08-04T23:15:35.685955+00:00"
           },
           {
-            "account_value": 9994.926744,
+            "account_value": 9994.923744,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-09T14:02:37.041469+00:00"
           },
           {
-            "account_value": 9994.874744,
+            "account_value": 9994.871744,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-09T14:04:00.713317+00:00"
           },
           {
-            "account_value": 9994.935744,
+            "account_value": 9994.932744,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-09T15:48:20.264807+00:00"
           },
           {
-            "account_value": 9994.111744,
+            "account_value": 9994.108744,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-09T16:37:31.452746+00:00"
           },
           {
-            "account_value": 9994.249358,
+            "account_value": 9994.246358,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-09T17:41:01.545044+00:00"
           },
           {
-            "account_value": 9993.353358,
+            "account_value": 9993.350358,
             "event_type": "settlement",
             "ts": "2026-08-12T19:17:59.008924+00:00"
           },
           {
-            "account_value": 9993.349358,
+            "account_value": 9993.346358,
             "event_type": "settlement",
             "ts": "2026-08-13T13:40:13.392668+00:00"
           },
           {
-            "account_value": 9993.348358,
+            "account_value": 9993.345358,
             "event_type": "settlement",
             "ts": "2026-08-21T08:54:57.905477+00:00"
           },
           {
-            "account_value": 9993.419358,
+            "account_value": 9993.416358,
             "event_type": "settlement",
             "ts": "2026-09-10T01:01:25.180006+00:00"
           },
           {
-            "account_value": 9993.459358,
+            "account_value": 9993.456358,
             "event_type": "settlement",
             "ts": "2026-09-10T01:01:25.626873+00:00"
           },
           {
-            "account_value": 9993.539358,
+            "account_value": 9993.536358,
             "event_type": "settlement",
             "ts": "2026-09-10T01:01:30.785120+00:00"
           },
           {
-            "account_value": 9993.659358,
+            "account_value": 9993.656358,
             "event_type": "settlement",
             "ts": "2026-09-16T22:05:37.903170+00:00"
           },
           {
-            "account_value": 9993.659358,
+            "account_value": 9993.656358,
             "event_type": "settlement",
             "ts": "2026-10-27T05:01:53.398388+00:00"
           },
           {
-            "account_value": 9993.659358,
+            "account_value": 9993.656358,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:40.358168+00:00"
+            "ts": "2026-12-27T19:08:55.422642+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 9993.659358,
+      "account_value": 9993.656358,
       "max_drawdown": 0.000716,
       "model": "kimi-k2.7-code",
       "n_illiquid_positions": 0,
@@ -14915,7 +14915,7 @@
         ],
         "realized_pnl": -7.961093,
         "return": -0.000831,
-        "ts": "2026-12-27T18:55:37.909644+00:00",
+        "ts": "2026-12-27T19:08:53.479301+00:00",
         "unrealized_pnl": -0.235,
         "value_curve": [
           {
@@ -15369,7 +15369,7 @@
           {
             "account_value": 9991.688574,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:37.909644+00:00"
+            "ts": "2026-12-27T19:08:53.479301+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -15386,9 +15386,9 @@
     },
     {
       "account": {
-        "account_value": 9991.26744,
+        "account_value": 9991.26844,
         "cash": 9988.24344,
-        "liquidation_value": 3.024,
+        "liquidation_value": 3.025,
         "n_illiquid_positions": 0,
         "n_open_positions": 12,
         "n_settlements": 281,
@@ -15401,8 +15401,8 @@
         ],
         "realized_pnl": -8.16354,
         "return": -0.000873,
-        "ts": "2026-12-27T18:55:41.907614+00:00",
-        "unrealized_pnl": 0.067,
+        "ts": "2026-12-27T19:08:56.658092+00:00",
+        "unrealized_pnl": 0.068,
         "value_curve": [
           {
             "account_value": 9999.892,
@@ -15840,36 +15840,36 @@
             "ts": "2026-10-14T21:36:51.446786+00:00"
           },
           {
-            "account_value": 9991.635509,
+            "account_value": 9991.636509,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-10-15T15:46:22.417735+00:00"
           },
           {
-            "account_value": 9990.707184,
+            "account_value": 9990.708184,
             "event_type": "settlement",
             "ts": "2026-10-16T07:09:40.091854+00:00"
           },
           {
-            "account_value": 9989.57344,
+            "account_value": 9989.57444,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-10-17T04:42:07.596795+00:00"
           },
           {
-            "account_value": 9991.49544,
+            "account_value": 9991.49644,
             "event_type": "settlement",
             "ts": "2026-10-29T00:56:08.924897+00:00"
           },
           {
-            "account_value": 9991.26744,
+            "account_value": 9991.26844,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:41.907614+00:00"
+            "ts": "2026-12-27T19:08:56.658092+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 9991.26744,
+      "account_value": 9991.26844,
       "max_drawdown": 0.002094,
       "model": "gemma-4-26b-a4b-it",
       "n_illiquid_positions": 0,
@@ -15896,7 +15896,7 @@
         ],
         "realized_pnl": -10.820215,
         "return": -0.001127,
-        "ts": "2026-12-27T18:55:41.167708+00:00",
+        "ts": "2026-12-27T19:08:56.049600+00:00",
         "unrealized_pnl": -0.169,
         "value_curve": [
           {
@@ -16354,7 +16354,7 @@
           {
             "account_value": 9988.726655,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:41.167708+00:00"
+            "ts": "2026-12-27T19:08:56.049600+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -16386,7 +16386,7 @@
         ],
         "realized_pnl": -11.119077,
         "return": -0.00113,
-        "ts": "2026-12-27T18:55:40.479092+00:00",
+        "ts": "2026-12-27T19:08:55.516724+00:00",
         "unrealized_pnl": 0.162,
         "value_curve": [
           {
@@ -16844,7 +16844,7 @@
           {
             "account_value": 9988.695863,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:40.479092+00:00"
+            "ts": "2026-12-27T19:08:55.516724+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -16861,9 +16861,9 @@
     },
     {
       "account": {
-        "account_value": 9987.43518,
+        "account_value": 9987.43618,
         "cash": 9985.41518,
-        "liquidation_value": 2.02,
+        "liquidation_value": 2.021,
         "n_illiquid_positions": 0,
         "n_open_positions": 7,
         "n_settlements": 96,
@@ -16876,8 +16876,8 @@
         ],
         "realized_pnl": -12.174019,
         "return": -0.001256,
-        "ts": "2026-12-27T18:55:39.070753+00:00",
-        "unrealized_pnl": -0.275,
+        "ts": "2026-12-27T19:08:54.381314+00:00",
+        "unrealized_pnl": -0.274,
         "value_curve": [
           {
             "account_value": 9999.881,
@@ -17227,126 +17227,126 @@
             "ts": "2026-08-16T00:37:51.192739+00:00"
           },
           {
-            "account_value": 9988.57412,
+            "account_value": 9988.57112,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-16T01:23:06.501278+00:00"
           },
           {
-            "account_value": 9988.83212,
+            "account_value": 9988.82812,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-16T05:47:48.336574+00:00"
           },
           {
-            "account_value": 9989.38212,
+            "account_value": 9989.37812,
             "event_type": "settlement",
             "ts": "2026-08-16T06:55:52.775238+00:00"
           },
           {
-            "account_value": 9988.66012,
+            "account_value": 9988.65612,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-16T14:11:14.661020+00:00"
           },
           {
-            "account_value": 9989.57112,
+            "account_value": 9989.56712,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-16T19:20:09.021911+00:00"
           },
           {
-            "account_value": 9991.87812,
+            "account_value": 9991.87412,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-16T23:00:18.135042+00:00"
           },
           {
-            "account_value": 9989.881712,
+            "account_value": 9989.877712,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-17T03:25:47.826832+00:00"
           },
           {
-            "account_value": 9988.679712,
+            "account_value": 9988.675712,
             "event_type": "settlement",
             "ts": "2026-08-17T07:13:16.039172+00:00"
           },
           {
-            "account_value": 9989.229712,
+            "account_value": 9989.225712,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-17T10:47:17.184184+00:00"
           },
           {
-            "account_value": 9989.774712,
+            "account_value": 9989.770712,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-17T14:25:46.231551+00:00"
           },
           {
-            "account_value": 9987.896712,
+            "account_value": 9987.892712,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-17T20:52:17.252558+00:00"
           },
           {
-            "account_value": 9989.474712,
+            "account_value": 9989.470712,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-18T00:20:42.036883+00:00"
           },
           {
-            "account_value": 9989.569712,
+            "account_value": 9989.565712,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-18T05:06:58.888308+00:00"
           },
           {
-            "account_value": 9988.49348,
+            "account_value": 9988.48948,
             "event_type": "settlement",
             "ts": "2026-08-18T05:40:21.789623+00:00"
           },
           {
-            "account_value": 9987.45048,
+            "account_value": 9987.45148,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-18T08:21:02.184170+00:00"
           },
           {
-            "account_value": 9986.75618,
+            "account_value": 9986.75718,
             "event_type": "settlement",
             "ts": "2026-08-18T18:53:53.674705+00:00"
           },
           {
-            "account_value": 9986.74718,
+            "account_value": 9986.74818,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:00.278830+00:00"
           },
           {
-            "account_value": 9986.66418,
+            "account_value": 9986.66518,
             "event_type": "settlement",
             "ts": "2026-09-09T16:33:53.902676+00:00"
           },
           {
-            "account_value": 9987.58418,
+            "account_value": 9987.58518,
             "event_type": "settlement",
             "ts": "2026-09-10T01:01:25.690065+00:00"
           },
           {
-            "account_value": 9987.43418,
+            "account_value": 9987.43518,
             "event_type": "settlement",
             "ts": "2026-10-01T18:50:32.911761+00:00"
           },
           {
-            "account_value": 9987.43518,
+            "account_value": 9987.43618,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:39.070753+00:00"
+            "ts": "2026-12-27T19:08:54.381314+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 9987.43518,
+      "account_value": 9987.43618,
       "max_drawdown": 0.001323,
       "model": "qwen3-coder-30b-a3b-instruct",
       "n_illiquid_positions": 0,
@@ -17358,9 +17358,9 @@
     },
     {
       "account": {
-        "account_value": 9985.949048,
+        "account_value": 9985.950048,
         "cash": 9982.941048,
-        "liquidation_value": 3.008,
+        "liquidation_value": 3.009,
         "n_illiquid_positions": 0,
         "n_open_positions": 8,
         "n_settlements": 126,
@@ -17373,8 +17373,8 @@
         ],
         "realized_pnl": -13.767271,
         "return": -0.001405,
-        "ts": "2026-12-27T18:55:41.364551+00:00",
-        "unrealized_pnl": 0.02,
+        "ts": "2026-12-27T19:08:56.202285+00:00",
+        "unrealized_pnl": 0.021,
         "value_curve": [
           {
             "account_value": 9999.881,
@@ -17694,156 +17694,156 @@
             "ts": "2026-08-18T20:03:59.073258+00:00"
           },
           {
-            "account_value": 9982.724993,
+            "account_value": 9982.722993,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-19T02:45:46.958478+00:00"
           },
           {
-            "account_value": 9983.040287,
+            "account_value": 9983.038287,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-19T11:29:13.213400+00:00"
           },
           {
-            "account_value": 9983.874287,
+            "account_value": 9983.872287,
             "event_type": "settlement",
             "ts": "2026-08-19T15:42:16.801351+00:00"
           },
           {
-            "account_value": 9987.832911,
+            "account_value": 9987.830911,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-19T20:17:33.538518+00:00"
           },
           {
-            "account_value": 9985.041911,
+            "account_value": 9985.039911,
             "event_type": "settlement",
             "ts": "2026-08-19T22:36:52.945158+00:00"
           },
           {
-            "account_value": 9987.348911,
+            "account_value": 9987.346911,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-19T23:56:16.083405+00:00"
           },
           {
-            "account_value": 9987.464525,
+            "account_value": 9987.462525,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-20T01:59:05.118218+00:00"
           },
           {
-            "account_value": 9987.055629,
+            "account_value": 9987.053629,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-20T09:22:13.917535+00:00"
           },
           {
-            "account_value": 9983.988629,
+            "account_value": 9983.986629,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-20T16:50:46.004176+00:00"
           },
           {
-            "account_value": 9986.079629,
+            "account_value": 9986.075629,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-20T20:59:20.029775+00:00"
           },
           {
-            "account_value": 9983.969752,
+            "account_value": 9983.970752,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-21T00:37:36.850148+00:00"
           },
           {
-            "account_value": 9984.231158,
+            "account_value": 9984.232158,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-21T04:36:22.507283+00:00"
           },
           {
-            "account_value": 9985.482158,
+            "account_value": 9985.483158,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-21T06:30:46.277260+00:00"
           },
           {
-            "account_value": 9986.447158,
+            "account_value": 9986.448158,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-21T09:08:04.964551+00:00"
           },
           {
-            "account_value": 9985.223158,
+            "account_value": 9985.219158,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-21T10:42:38.989886+00:00"
           },
           {
-            "account_value": 9983.747158,
+            "account_value": 9983.748158,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-21T15:46:23.834000+00:00"
           },
           {
-            "account_value": 9984.219772,
+            "account_value": 9984.220772,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-09-01T09:29:05.642507+00:00"
           },
           {
-            "account_value": 9983.117048,
+            "account_value": 9983.118048,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-09-02T05:29:21.443429+00:00"
           },
           {
-            "account_value": 9983.745048,
+            "account_value": 9983.746048,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-09-03T03:09:18.553203+00:00"
           },
           {
-            "account_value": 9984.030048,
+            "account_value": 9984.031048,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:03.600708+00:00"
           },
           {
-            "account_value": 9984.024048,
+            "account_value": 9984.025048,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:08.314118+00:00"
           },
           {
-            "account_value": 9984.150048,
+            "account_value": 9984.151048,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:14.257484+00:00"
           },
           {
-            "account_value": 9983.850048,
+            "account_value": 9983.851048,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:20.263133+00:00"
           },
           {
-            "account_value": 9984.392048,
+            "account_value": 9984.393048,
             "event_type": "settlement",
             "ts": "2026-09-10T01:01:25.108059+00:00"
           },
           {
-            "account_value": 9986.070048,
+            "account_value": 9986.071048,
             "event_type": "settlement",
             "ts": "2026-09-16T22:05:36.745668+00:00"
           },
           {
-            "account_value": 9985.949048,
+            "account_value": 9985.950048,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:41.364551+00:00"
+            "ts": "2026-12-27T19:08:56.202285+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 9985.949048,
+      "account_value": 9985.950048,
       "max_drawdown": 0.00189,
       "model": "scads-alias-reasoning",
       "n_illiquid_positions": 0,
@@ -17855,9 +17855,9 @@
     },
     {
       "account": {
-        "account_value": 9983.474258,
+        "account_value": 9983.475258,
         "cash": 9981.463258,
-        "liquidation_value": 2.011,
+        "liquidation_value": 2.012,
         "n_illiquid_positions": 0,
         "n_open_positions": 6,
         "n_settlements": 135,
@@ -17869,9 +17869,9 @@
           "Kalshi-style exits are represented as buying the opposite contract and netting YES/NO pairs at $1.00."
         ],
         "realized_pnl": -16.170695,
-        "return": -0.001653,
-        "ts": "2026-12-27T18:55:39.262861+00:00",
-        "unrealized_pnl": -0.182,
+        "return": -0.001652,
+        "ts": "2026-12-27T19:08:54.525458+00:00",
+        "unrealized_pnl": -0.181,
         "value_curve": [
           {
             "account_value": 9999.881,
@@ -18201,158 +18201,158 @@
             "ts": "2026-08-18T21:10:16.221917+00:00"
           },
           {
-            "account_value": 9982.889423,
+            "account_value": 9982.891423,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-19T03:35:04.607840+00:00"
           },
           {
-            "account_value": 9981.963679,
+            "account_value": 9981.964679,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-19T11:21:12.098159+00:00"
           },
           {
-            "account_value": 9980.493679,
+            "account_value": 9980.494679,
             "event_type": "settlement",
             "ts": "2026-08-19T15:42:16.749950+00:00"
           },
           {
-            "account_value": 9981.922679,
+            "account_value": 9981.923679,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-19T20:10:17.848180+00:00"
           },
           {
-            "account_value": 9980.076679,
+            "account_value": 9980.077679,
             "event_type": "settlement",
             "ts": "2026-08-19T22:36:53.057968+00:00"
           },
           {
-            "account_value": 9982.057679,
+            "account_value": 9982.058679,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-20T00:49:56.732415+00:00"
           },
           {
-            "account_value": 9979.319679,
+            "account_value": 9979.320679,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-20T03:54:22.769812+00:00"
           },
           {
-            "account_value": 9980.525885,
+            "account_value": 9980.526885,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-20T07:42:43.517529+00:00"
           },
           {
-            "account_value": 9981.567885,
+            "account_value": 9981.568885,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-20T13:40:09.063832+00:00"
           },
           {
-            "account_value": 9980.227141,
+            "account_value": 9980.228141,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-08-20T18:10:14.548139+00:00"
           },
           {
-            "account_value": 9981.557141,
+            "account_value": 9981.558141,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-20T20:54:16.902969+00:00"
           },
           {
-            "account_value": 9980.426141,
+            "account_value": 9980.427141,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-21T00:30:52.340303+00:00"
           },
           {
-            "account_value": 9978.303141,
+            "account_value": 9978.304141,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-21T03:30:32.806829+00:00"
           },
           {
-            "account_value": 9979.480141,
+            "account_value": 9979.481141,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-21T07:43:44.586220+00:00"
           },
           {
-            "account_value": 9979.181148,
+            "account_value": 9979.182148,
             "event_type": "settlement",
             "ts": "2026-08-21T08:55:04.096747+00:00"
           },
           {
-            "account_value": 9979.598772,
+            "account_value": 9979.599772,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-08-21T15:38:05.854262+00:00"
           },
           {
-            "account_value": 9981.866028,
+            "account_value": 9981.867028,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-09-01T16:47:41.531932+00:00"
           },
           {
-            "account_value": 9979.036258,
+            "account_value": 9979.037258,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-09-02T23:32:11.050510+00:00"
           },
           {
-            "account_value": 9981.691258,
+            "account_value": 9981.692258,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:03.148659+00:00"
           },
           {
-            "account_value": 9981.605258,
+            "account_value": 9981.606258,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:08.559027+00:00"
           },
           {
-            "account_value": 9981.979258,
+            "account_value": 9981.980258,
             "event_type": "settlement",
             "ts": "2026-09-06T00:13:16.746579+00:00"
           },
           {
-            "account_value": 9981.972258,
+            "account_value": 9981.973258,
             "event_type": "settlement",
             "ts": "2026-09-09T16:33:54.019729+00:00"
           },
           {
-            "account_value": 9983.340258,
+            "account_value": 9983.341258,
             "event_type": "settlement",
             "ts": "2026-09-16T22:05:36.726587+00:00"
           },
           {
-            "account_value": 9983.474258,
+            "account_value": 9983.475258,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:39.262861+00:00"
+            "ts": "2026-12-27T19:08:54.525458+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 9983.474258,
+      "account_value": 9983.475258,
       "max_drawdown": 0.002415,
       "model": "scads-alias-ha",
       "n_illiquid_positions": 0,
       "n_open_positions": 6,
       "n_settlements": 135,
       "n_trades": 519,
-      "return": -0.001653,
+      "return": -0.001652,
       "sharpe": -0.043
     },
     {
       "account": {
-        "account_value": 9980.409465,
+        "account_value": 9980.405465,
         "cash": 9969.474465,
-        "liquidation_value": 10.935,
+        "liquidation_value": 10.931,
         "n_illiquid_positions": 0,
         "n_open_positions": 12,
         "n_settlements": 501,
@@ -18366,8 +18366,8 @@
         ],
         "realized_pnl": -19.536803,
         "return": -0.001959,
-        "ts": "2026-12-27T18:55:44.006178+00:00",
-        "unrealized_pnl": 0.21,
+        "ts": "2026-12-27T19:08:58.320412+00:00",
+        "unrealized_pnl": 0.206,
         "value_curve": [
           {
             "account_value": 9999.115,
@@ -18788,35 +18788,35 @@
             "ts": "2026-10-14T04:50:44.598509+00:00"
           },
           {
-            "account_value": 9978.733166,
+            "account_value": 9978.729166,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-10-15T15:40:23.670516+00:00"
           },
           {
-            "account_value": 9980.241841,
+            "account_value": 9980.237841,
             "event_type": "settlement",
             "ts": "2026-10-16T07:09:40.035730+00:00"
           },
           {
-            "account_value": 9979.476465,
+            "account_value": 9979.472465,
             "event_type": "settlement",
             "ts": "2026-10-16T21:01:00.984200+00:00"
           },
           {
-            "account_value": 9979.074465,
+            "account_value": 9979.070465,
             "event_type": "settlement",
             "ts": "2026-11-01T15:06:23.480592+00:00"
           },
           {
-            "account_value": 9980.409465,
+            "account_value": 9980.405465,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:44.006178+00:00"
+            "ts": "2026-12-27T19:08:58.320412+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 9980.409465,
+      "account_value": 9980.405465,
       "baseline": true,
       "max_drawdown": 0.002688,
       "model": "market-follow",
@@ -18829,9 +18829,9 @@
     },
     {
       "account": {
-        "account_value": 9980.015602,
+        "account_value": 9980.018602,
         "cash": 9977.997602,
-        "liquidation_value": 2.018,
+        "liquidation_value": 2.021,
         "n_illiquid_positions": 0,
         "n_open_positions": 11,
         "n_settlements": 195,
@@ -18844,8 +18844,8 @@
         ],
         "realized_pnl": -18.647236,
         "return": -0.001998,
-        "ts": "2026-12-27T18:55:43.476012+00:00",
-        "unrealized_pnl": -0.902,
+        "ts": "2026-12-27T19:08:57.911222+00:00",
+        "unrealized_pnl": -0.899,
         "value_curve": [
           {
             "account_value": 9999.976,
@@ -19263,59 +19263,59 @@
             "ts": "2026-10-14T21:40:17.480281+00:00"
           },
           {
-            "account_value": 9975.464179,
+            "account_value": 9975.466179,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-15T14:57:52.502646+00:00"
           },
           {
-            "account_value": 9977.417231,
+            "account_value": 9977.418231,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-10-15T17:57:49.928554+00:00"
           },
           {
-            "account_value": 9982.191231,
+            "account_value": 9982.187231,
             "event_type": "settlement",
             "ts": "2026-10-16T07:09:40.127056+00:00"
           },
           {
-            "account_value": 9983.150231,
+            "account_value": 9983.146231,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-10-16T09:51:07.783895+00:00"
           },
           {
-            "account_value": 9981.403231,
+            "account_value": 9981.399231,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-16T18:53:42.721848+00:00"
           },
           {
-            "account_value": 9980.447602,
+            "account_value": 9980.450602,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-17T04:47:52.395671+00:00"
           },
           {
-            "account_value": 9979.842602,
+            "account_value": 9979.845602,
             "event_type": "settlement",
             "ts": "2026-10-17T17:09:40.243454+00:00"
           },
           {
-            "account_value": 9980.309602,
+            "account_value": 9980.312602,
             "event_type": "settlement",
             "ts": "2026-11-02T23:28:09.014697+00:00"
           },
           {
-            "account_value": 9980.015602,
+            "account_value": 9980.018602,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:43.476012+00:00"
+            "ts": "2026-12-27T19:08:57.911222+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 9980.015602,
+      "account_value": 9980.018602,
       "max_drawdown": 0.002622,
       "model": "glm-5-3",
       "n_illiquid_positions": 0,
@@ -19327,9 +19327,9 @@
     },
     {
       "account": {
-        "account_value": 9975.52777,
+        "account_value": 9975.53077,
         "cash": 9972.50377,
-        "liquidation_value": 3.024,
+        "liquidation_value": 3.027,
         "n_illiquid_positions": 0,
         "n_open_positions": 12,
         "n_settlements": 240,
@@ -19342,8 +19342,8 @@
         ],
         "realized_pnl": -23.815357,
         "return": -0.002447,
-        "ts": "2026-12-27T18:55:42.761677+00:00",
-        "unrealized_pnl": -0.0,
+        "ts": "2026-12-27T19:08:57.320459+00:00",
+        "unrealized_pnl": 0.003,
         "value_curve": [
           {
             "account_value": 9999.088628,
@@ -19762,55 +19762,55 @@
             "ts": "2026-10-14T15:32:47.499458+00:00"
           },
           {
-            "account_value": 9971.633447,
+            "account_value": 9971.635447,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-15T06:31:19.251700+00:00"
           },
           {
-            "account_value": 9971.919373,
+            "account_value": 9971.922373,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-10-15T15:41:29.062810+00:00"
           },
           {
-            "account_value": 9971.841425,
+            "account_value": 9971.844425,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-16T00:32:13.013623+00:00"
           },
           {
-            "account_value": 9972.298425,
+            "account_value": 9972.301425,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-10-16T09:36:50.528695+00:00"
           },
           {
-            "account_value": 9970.603724,
+            "account_value": 9970.606724,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-16T20:41:28.739055+00:00"
           },
           {
-            "account_value": 9972.81177,
+            "account_value": 9972.81477,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-10-17T04:39:04.359761+00:00"
           },
           {
-            "account_value": 9974.79377,
+            "account_value": 9974.79677,
             "event_type": "settlement",
             "ts": "2026-10-29T00:56:08.920259+00:00"
           },
           {
-            "account_value": 9975.52777,
+            "account_value": 9975.53077,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:42.761677+00:00"
+            "ts": "2026-12-27T19:08:57.320459+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 9975.52777,
+      "account_value": 9975.53077,
       "max_drawdown": 0.003166,
       "model": "deepseek-v4-flash",
       "n_illiquid_positions": 0,
@@ -19822,9 +19822,9 @@
     },
     {
       "account": {
-        "account_value": 9971.876913,
+        "account_value": 9971.874913,
         "cash": 9968.890913,
-        "liquidation_value": 2.986,
+        "liquidation_value": 2.984,
         "n_illiquid_positions": 0,
         "n_open_positions": 11,
         "n_settlements": 347,
@@ -19836,9 +19836,9 @@
           "Kalshi-style exits are represented as buying the opposite contract and netting YES/NO pairs at $1.00."
         ],
         "realized_pnl": -26.605989,
-        "return": -0.002812,
-        "ts": "2026-12-27T18:55:39.915721+00:00",
-        "unrealized_pnl": -0.859,
+        "return": -0.002813,
+        "ts": "2026-12-27T19:08:55.067290+00:00",
+        "unrealized_pnl": -0.861,
         "value_curve": [
           {
             "account_value": 9999.881,
@@ -20285,45 +20285,45 @@
             "ts": "2026-10-14T12:54:51.677094+00:00"
           },
           {
-            "account_value": 9970.191614,
+            "account_value": 9970.187614,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-10-15T16:05:19.194753+00:00"
           },
           {
-            "account_value": 9968.637913,
+            "account_value": 9968.633913,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-16T20:06:29.795202+00:00"
           },
           {
-            "account_value": 9972.173913,
+            "account_value": 9972.171913,
             "event_type": "settlement",
             "ts": "2026-10-26T06:08:49.226209+00:00"
           },
           {
-            "account_value": 9971.876913,
+            "account_value": 9971.874913,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:39.915721+00:00"
+            "ts": "2026-12-27T19:08:55.067290+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 9971.876913,
+      "account_value": 9971.874913,
       "max_drawdown": 0.003332,
       "model": "llama-3.3-70b-instruct",
       "n_illiquid_positions": 0,
       "n_open_positions": 11,
       "n_settlements": 347,
       "n_trades": 1347,
-      "return": -0.002812,
+      "return": -0.002813,
       "sharpe": -0.0324
     },
     {
       "account": {
-        "account_value": 9970.691758,
+        "account_value": 9970.694758,
         "cash": 9965.686758,
-        "liquidation_value": 5.005,
+        "liquidation_value": 5.008,
         "n_illiquid_positions": 0,
         "n_open_positions": 12,
         "n_settlements": 229,
@@ -20336,8 +20336,8 @@
         ],
         "realized_pnl": -28.850454,
         "return": -0.002931,
-        "ts": "2026-12-27T18:55:42.367947+00:00",
-        "unrealized_pnl": 0.443,
+        "ts": "2026-12-27T19:08:57.011955+00:00",
+        "unrealized_pnl": 0.446,
         "value_curve": [
           {
             "account_value": 9999.088628,
@@ -20763,49 +20763,49 @@
             "ts": "2026-10-15T01:04:49.550569+00:00"
           },
           {
-            "account_value": 9965.322985,
+            "account_value": 9965.324985,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-15T15:11:01.461983+00:00"
           },
           {
-            "account_value": 9967.335037,
+            "account_value": 9967.336037,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-15T22:00:27.431029+00:00"
           },
           {
-            "account_value": 9968.156037,
+            "account_value": 9968.157037,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-10-16T10:51:50.592679+00:00"
           },
           {
-            "account_value": 9968.419712,
+            "account_value": 9968.420712,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-16T20:10:56.077780+00:00"
           },
           {
-            "account_value": 9968.999758,
+            "account_value": 9969.002758,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-17T05:58:03.955635+00:00"
           },
           {
-            "account_value": 9970.996758,
+            "account_value": 9970.999758,
             "event_type": "settlement",
             "ts": "2026-10-27T05:01:58.320833+00:00"
           },
           {
-            "account_value": 9970.691758,
+            "account_value": 9970.694758,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:42.367947+00:00"
+            "ts": "2026-12-27T19:08:57.011955+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 9970.691758,
+      "account_value": 9970.694758,
       "max_drawdown": 0.003843,
       "model": "qwen3-8-27b",
       "n_illiquid_positions": 0,
@@ -20817,9 +20817,9 @@
     },
     {
       "account": {
-        "account_value": 9970.623006,
+        "account_value": 9970.626006,
         "cash": 9969.590006,
-        "liquidation_value": 1.033,
+        "liquidation_value": 1.036,
         "n_illiquid_positions": 0,
         "n_open_positions": 11,
         "n_settlements": 228,
@@ -20831,9 +20831,9 @@
           "Kalshi-style exits are represented as buying the opposite contract and netting YES/NO pairs at $1.00."
         ],
         "realized_pnl": -28.436521,
-        "return": -0.002938,
-        "ts": "2026-12-27T18:55:43.092215+00:00",
-        "unrealized_pnl": -0.138,
+        "return": -0.002937,
+        "ts": "2026-12-27T19:08:57.579459+00:00",
+        "unrealized_pnl": -0.135,
         "value_curve": [
           {
             "account_value": 9999.66,
@@ -21257,69 +21257,69 @@
             "ts": "2026-10-15T07:39:04.918115+00:00"
           },
           {
-            "account_value": 9971.378033,
+            "account_value": 9971.377033,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-10-15T15:58:29.903230+00:00"
           },
           {
-            "account_value": 9971.202011,
+            "account_value": 9971.203011,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-15T23:42:57.080523+00:00"
           },
           {
-            "account_value": 9972.323011,
+            "account_value": 9972.324011,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-16T07:47:39.284312+00:00"
           },
           {
-            "account_value": 9971.430011,
+            "account_value": 9971.426011,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-16T18:56:45.947135+00:00"
           },
           {
-            "account_value": 9970.872006,
+            "account_value": 9970.870006,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-16T21:56:56.292148+00:00"
           },
           {
-            "account_value": 9971.949006,
+            "account_value": 9971.952006,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-17T09:41:20.191478+00:00"
           },
           {
-            "account_value": 9970.918006,
+            "account_value": 9970.921006,
             "event_type": "settlement",
             "ts": "2026-11-02T23:28:06.989490+00:00"
           },
           {
-            "account_value": 9970.623006,
+            "account_value": 9970.626006,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:43.092215+00:00"
+            "ts": "2026-12-27T19:08:57.579459+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 9970.623006,
+      "account_value": 9970.626006,
       "max_drawdown": 0.003154,
       "model": "glm-5-3-flash",
       "n_illiquid_positions": 0,
       "n_open_positions": 11,
       "n_settlements": 228,
       "n_trades": 828,
-      "return": -0.002938,
+      "return": -0.002937,
       "sharpe": -0.0473
     },
     {
       "account": {
-        "account_value": 9957.522332,
+        "account_value": 9957.523332,
         "cash": 9952.514332,
-        "liquidation_value": 5.008,
+        "liquidation_value": 5.009,
         "n_illiquid_positions": 0,
         "n_open_positions": 12,
         "n_settlements": 501,
@@ -21332,8 +21332,8 @@
         ],
         "realized_pnl": -42.124391,
         "return": -0.004248,
-        "ts": "2026-12-27T18:55:38.820584+00:00",
-        "unrealized_pnl": 0.547,
+        "ts": "2026-12-27T19:08:54.175638+00:00",
+        "unrealized_pnl": 0.548,
         "value_curve": [
           {
             "account_value": 9999.885,
@@ -21777,38 +21777,38 @@
             "ts": "2026-10-14T04:50:44.485127+00:00"
           },
           {
-            "account_value": 9955.605359,
+            "account_value": 9955.607359,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-15T02:24:56.999253+00:00"
           },
           {
-            "account_value": 9953.965961,
+            "account_value": 9953.966961,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-15T19:26:42.535182+00:00"
           },
           {
-            "account_value": 9957.248961,
+            "account_value": 9957.249961,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-16T15:26:36.403476+00:00"
           },
           {
-            "account_value": 9956.721332,
+            "account_value": 9956.722332,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-17T07:27:01.696325+00:00"
           },
           {
-            "account_value": 9957.522332,
+            "account_value": 9957.523332,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:38.820584+00:00"
+            "ts": "2026-12-27T19:08:54.175638+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 9957.522332,
+      "account_value": 9957.523332,
       "max_drawdown": 0.004834,
       "model": "council",
       "n_illiquid_positions": 0,
@@ -21820,9 +21820,9 @@
     },
     {
       "account": {
-        "account_value": 9949.327902,
+        "account_value": 9949.330902,
         "cash": 9946.298902,
-        "liquidation_value": 3.029,
+        "liquidation_value": 3.032,
         "n_illiquid_positions": 0,
         "n_open_positions": 12,
         "n_settlements": 299,
@@ -21835,8 +21835,8 @@
         ],
         "realized_pnl": -48.616578,
         "return": -0.005067,
-        "ts": "2026-12-27T18:55:41.023635+00:00",
-        "unrealized_pnl": -1.045,
+        "ts": "2026-12-27T19:08:55.929425+00:00",
+        "unrealized_pnl": -1.042,
         "value_curve": [
           {
             "account_value": 10000.109,
@@ -22271,43 +22271,43 @@
             "ts": "2026-10-14T15:58:32.712795+00:00"
           },
           {
-            "account_value": 9952.732203,
+            "account_value": 9952.734203,
             "event_type": "settlement",
             "ts": "2026-10-15T14:57:42.772289+00:00"
           },
           {
-            "account_value": 9954.084181,
+            "account_value": 9954.085181,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-10-16T05:59:35.316659+00:00"
           },
           {
-            "account_value": 9950.601181,
+            "account_value": 9950.602181,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-16T16:00:14.385751+00:00"
           },
           {
-            "account_value": 9948.803902,
+            "account_value": 9948.801902,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-17T02:00:29.074510+00:00"
           },
           {
-            "account_value": 9948.576902,
+            "account_value": 9948.579902,
             "event_type": "settlement",
             "ts": "2026-10-22T04:47:29.260636+00:00"
           },
           {
-            "account_value": 9949.327902,
+            "account_value": 9949.330902,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:41.023635+00:00"
+            "ts": "2026-12-27T19:08:55.929425+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 9949.327902,
-      "max_drawdown": 0.005206,
+      "account_value": 9949.330902,
+      "max_drawdown": 0.005205,
       "model": "minimax-m3",
       "n_illiquid_positions": 0,
       "n_open_positions": 12,
@@ -22318,9 +22318,9 @@
     },
     {
       "account": {
-        "account_value": 9906.945416,
+        "account_value": 9906.948416,
         "cash": 9906.899416,
-        "liquidation_value": 0.046,
+        "liquidation_value": 0.049,
         "n_illiquid_positions": 0,
         "n_open_positions": 12,
         "n_settlements": 612,
@@ -22333,8 +22333,8 @@
         ],
         "realized_pnl": -89.235619,
         "return": -0.009305,
-        "ts": "2026-12-27T18:55:37.702754+00:00",
-        "unrealized_pnl": -1.689,
+        "ts": "2026-12-27T19:08:53.313093+00:00",
+        "unrealized_pnl": -1.686,
         "value_curve": [
           {
             "account_value": 9999.978628,
@@ -22775,38 +22775,38 @@
             "ts": "2026-10-13T14:57:07.745090+00:00"
           },
           {
-            "account_value": 9909.764795,
+            "account_value": 9909.766795,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-10-15T00:52:51.531143+00:00"
           },
           {
-            "account_value": 9910.423345,
+            "account_value": 9910.424345,
             "event_type": "trade",
             "trade_status": "open",
             "ts": "2026-10-15T18:02:44.317991+00:00"
           },
           {
-            "account_value": 9906.894277,
+            "account_value": 9906.895277,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-16T15:51:51.648293+00:00"
           },
           {
-            "account_value": 9904.13716,
+            "account_value": 9904.14016,
             "event_type": "trade",
             "trade_status": "realized",
             "ts": "2026-10-17T04:52:51.293261+00:00"
           },
           {
-            "account_value": 9906.945416,
+            "account_value": 9906.948416,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:55:37.702754+00:00"
+            "ts": "2026-12-27T19:08:53.313093+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
       },
-      "account_value": 9906.945416,
+      "account_value": 9906.948416,
       "max_drawdown": 0.009653,
       "model": "gpt-oss-120b",
       "n_illiquid_positions": 0,
@@ -22833,7 +22833,7 @@
         ],
         "realized_pnl": 0.0,
         "return": 0.0,
-        "ts": "2026-12-27T18:55:38.943115+00:00",
+        "ts": "2026-12-27T19:08:54.284798+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -23234,7 +23234,7 @@
           {
             "account_value": 10000.0,
             "event_type": "heartbeat",
-            "ts": "2026-12-27T18:55:38.943115+00:00"
+            "ts": "2026-12-27T19:08:54.284798+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -155138,7 +155138,7 @@
         ],
         "realized_pnl": 49947.451123,
         "return": 4.766072,
-        "ts": "2026-12-27T18:58:54.707754+00:00",
+        "ts": "2026-12-27T19:11:30.998932+00:00",
         "unrealized_pnl": -678.028323,
         "value_curve": [
           {
@@ -155607,7 +155607,7 @@
           {
             "account_value": 57660.718925,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:58:54.707754+00:00"
+            "ts": "2026-12-27T19:11:30.998932+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -155645,7 +155645,7 @@
         ],
         "realized_pnl": 19988.418041,
         "return": 1.778045,
-        "ts": "2026-12-27T18:56:58.840462+00:00",
+        "ts": "2026-12-27T19:09:57.200166+00:00",
         "unrealized_pnl": -1921.363276,
         "value_curve": [
           {
@@ -156146,7 +156146,7 @@
           {
             "account_value": 27780.450488,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:56:58.840462+00:00"
+            "ts": "2026-12-27T19:09:57.200166+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -156184,7 +156184,7 @@
         ],
         "realized_pnl": 16646.680023,
         "return": 1.459394,
-        "ts": "2026-12-27T18:57:19.029125+00:00",
+        "ts": "2026-12-27T19:10:12.712898+00:00",
         "unrealized_pnl": -1878.07689,
         "value_curve": [
           {
@@ -156685,7 +156685,7 @@
           {
             "account_value": 24593.941916,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:57:19.029125+00:00"
+            "ts": "2026-12-27T19:10:12.712898+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -156723,7 +156723,7 @@
         ],
         "realized_pnl": 8379.227907,
         "return": 0.809332,
-        "ts": "2026-12-27T18:59:10.292676+00:00",
+        "ts": "2026-12-27T19:11:43.477144+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -157212,7 +157212,7 @@
           {
             "account_value": 18093.315134,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:59:10.292676+00:00"
+            "ts": "2026-12-27T19:11:43.477144+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -157250,7 +157250,7 @@
         ],
         "realized_pnl": 2583.037891,
         "return": 0.239618,
-        "ts": "2026-12-27T18:56:40.242808+00:00",
+        "ts": "2026-12-27T19:09:42.607206+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -157721,7 +157721,7 @@
           {
             "account_value": 12396.183707,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:56:40.242808+00:00"
+            "ts": "2026-12-27T19:09:42.607206+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -157759,7 +157759,7 @@
         ],
         "realized_pnl": 1540.785687,
         "return": 0.14401,
-        "ts": "2026-12-27T18:57:06.158689+00:00",
+        "ts": "2026-12-27T19:10:02.768854+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -158228,7 +158228,7 @@
           {
             "account_value": 11440.095036,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:57:06.158689+00:00"
+            "ts": "2026-12-27T19:10:02.768854+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -158266,7 +158266,7 @@
         ],
         "realized_pnl": -2025.52651,
         "return": -0.202553,
-        "ts": "2026-12-27T18:56:26.474800+00:00",
+        "ts": "2026-12-27T19:09:31.892462+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -158679,7 +158679,7 @@
           {
             "account_value": 7974.47349,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:56:26.474800+00:00"
+            "ts": "2026-12-27T19:09:31.892462+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -158717,7 +158717,7 @@
         ],
         "realized_pnl": -2452.544411,
         "return": -0.245256,
-        "ts": "2026-12-27T18:57:58.680646+00:00",
+        "ts": "2026-12-27T19:10:45.406524+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -159156,7 +159156,7 @@
           {
             "account_value": 7547.443567,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:57:58.680646+00:00"
+            "ts": "2026-12-27T19:10:45.406524+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -159194,7 +159194,7 @@
         ],
         "realized_pnl": -2698.937332,
         "return": -0.269894,
-        "ts": "2026-12-27T18:58:31.886985+00:00",
+        "ts": "2026-12-27T19:11:12.510885+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -159611,7 +159611,7 @@
           {
             "account_value": 7301.062668,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:58:31.886985+00:00"
+            "ts": "2026-12-27T19:11:12.510885+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
@@ -159649,7 +159649,7 @@
         ],
         "realized_pnl": -3069.881254,
         "return": -0.308444,
-        "ts": "2026-12-27T18:59:10.339478+00:00",
+        "ts": "2026-12-27T19:11:43.517675+00:00",
         "unrealized_pnl": 0.0,
         "value_curve": [
           {
@@ -160021,7 +160021,7 @@
           {
             "account_value": 6915.561086,
             "event_type": "mark_to_market",
-            "ts": "2026-12-27T18:59:10.339478+00:00"
+            "ts": "2026-12-27T19:11:43.517675+00:00"
           }
         ],
         "value_method": "mark_to_market_bid_liquidation"
