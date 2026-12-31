@@ -13,6 +13,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from analyzing_llm_rationale import fund_knowledge as fk  # noqa: E402
+from analyzing_llm_rationale import fund_notes  # noqa: E402
 from analyzing_llm_rationale import knowledge as kb  # noqa: E402
 from analyzing_llm_rationale.fund_orchestrator import Signal  # noqa: E402
 
@@ -110,6 +111,12 @@ class PairViewTests(unittest.TestCase):
         views = fk.annotate(signals, PAIRS, date(2026, 11, 17), index=self.index)
         self.assertIn("against buying aluminium", signals[0].facts[-1]["value"])
         self.assertFalse(views["copper-aluminium"]["agrees"])
+
+    def test_the_check_reads_the_wording_the_knowledge_base_writes(self):
+        for side, contrary in (("SHORT", True), ("LONG", False)):
+            signals = legs(side)
+            fk.annotate(signals, PAIRS, date(2026, 11, 17), index=self.index)
+            self.assertEqual(fund_notes._contrary_view(signals[0].facts[-1]), contrary, side)
 
     def test_untraded_pairs_still_get_a_view_for_the_page(self):
         views = fk.annotate([], PAIRS, date(2026, 11, 17), index=self.index)

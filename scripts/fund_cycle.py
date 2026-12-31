@@ -586,6 +586,23 @@ def held_pair_entries(positions: list[dict], universe_pairs: list[dict], today: 
     return out
 
 
+def pair_results(conn: sqlite3.Connection, positions: list[dict]) -> dict[str, float]:
+    """What each held pair has made or lost since it opened, in dollars: open profit plus everything booked since
+    (fees, and the losses a contract roll turns into closed ones). A pair with an unpriced leg is left out."""
+    out: dict[str, float] = {}
+    since: dict[str, str] = {}
+    unpriced = {p.get("pair_key") for p in positions if p.get("mark") is None}
+    for pos in positions:
+        key = pos.get("pair_key")
+        if key and key not in unpriced:
+            out[key] = out.get(key, 0.0) + float(pos.get("pnl_usd") or 0.0)
+            since[key] = min(since.get(key, pos["opened_at"]), pos["opened_at"])
+    for key, start in since.items():
+        out[key] += float(conn.execute("SELECT COALESCE(SUM(realized_pnl_usd), 0) FROM fund_trades WHERE fund_id = ?"
+                                       " AND pair_key = ? AND ts >= ?", (FUND_ID, key, start)).fetchone()[0])
+    return out
+
+
 def _sessions_since(stamp: str, today: date) -> int:
     start = datetime.fromisoformat(stamp).date()
     return sum(1 for d in range((today - start).days) if (start + timedelta(days=d + 1)).weekday() < 5)
@@ -740,10 +757,10 @@ def owner_close_orders(snapshot: dict, closes: list) -> tuple[list, list[dict]]:
 
 def keep_out(signals: list, exits: list[dict], now: datetime) -> tuple[list, list[dict]]:
     """Signals on markets the fund left by a graceful exit are held back, with why."""
-    gone = {e["instrument_id"]: e for e in exits}
+    gone = {e.get("instrument_id") or e.get("pair_key"): e for e in exits}
     kept, left = [], []
     for s in signals:
-        e = gone.get(s.instrument["id"])
+        e = gone.get(s.instrument["id"]) or (gone.get(s.pair_key) if s.pair_key else None)
         if e is None:
             kept.append(s)
         else:
@@ -821,6 +838,10 @@ def run(now: Optional[datetime] = None) -> dict:
     snapshot = ledger.nav(conn, FUND_ID, quotes, rates)
 
     prior_exits = recent_exits(_load_json(PAYLOAD_PATH), now)
+    # The fund's own stop (fund_risk.fund_stop): far enough under its peak, sell out and open nothing.
+    past = conn.execute("SELECT ts, nav_usd FROM fund_nav WHERE fund_id = ? ORDER BY ts", (FUND_ID,)).fetchall()
+    stop = fund_risk.fund_stop([*((r[0], r[1]) for r in past), (stamp, snapshot["nav_usd"])],
+                               _load_json(OWNER_ACTIONS_PATH).get("restarts") or [])
     can_trade, why = trading_window(conn, now)
     executed, passed = [], []
     rolled, roll_waiting = [], []
@@ -864,6 +885,8 @@ def run(now: Optional[datetime] = None) -> dict:
             else:
                 option_skips.append(spread["skipped"])
         held_pairs = held_pair_entries(snapshot["positions"], universe.get("pairs", []), today)
+        for key, made in pair_results(conn, snapshot["positions"]).items():
+            held_pairs[key]["pnl_usd"] = made
         tracker_rows = {p.get("key"): p for p in tracker.get("pairs") or []}
         pair_rows = {key: tracker_rows.get(orch.tracker_key(key)) or {} for key in held_pairs}
         rv_rule = (tracker.get("relative_value") or {}).get("rule") if tracker.get("relative_value") else None
@@ -879,7 +902,12 @@ def run(now: Optional[datetime] = None) -> dict:
         # A market left by a graceful exit is not bought again for a while.
         signals, left = keep_out(signals, prior_exits, now)
         option_skips += left
-        result = orch.plan(snapshot, signals, quotes, hedges, forecasts=forecasts, held_pairs=held_pairs,
+        if stop:
+            option_skips += [{"instrument": s.instrument["id"], "label": s.instrument.get("label"),
+                              "reason": f"the fund's stop tripped on {stop['since'][:10]}: nothing new until the owner restarts it"}
+                             for s in signals]
+            signals = []
+        result = orch.plan(snapshot, signals, quotes, {} if stop else hedges, forecasts=forecasts, held_pairs=held_pairs,
                            pair_rows=pair_rows, rates=rates, rv_rule=rv_rule, entries=not is_check(now),
                            option_values={k: v for k, v in options["values"].items() if k not in sleeve_ids | weekly_ids},
                            owner_trims=_load_json(OWNER_ACTIONS_PATH).get("trims") or [],
@@ -891,7 +919,18 @@ def run(now: Optional[datetime] = None) -> dict:
         orders, thin = fill_at_depth(orders)
         executed, missed = place_orders(conn, orders, snapshot, quotes, rates, now, stamp)
         passed += thin + missed
+        prior_exits += [{"pair_key": key, "ts": stamp, "by": "its loss limit"} for key in
+                        sorted({o["pair_key"] for o in executed if str(o.get("reason") or "").startswith(orch.PAIR_CUT)})]
         snapshot = ledger.nav(conn, FUND_ID, quotes, rates)
+
+    if stop:  # on any cycle, like the graceful exits; each venue must be open with a price from this session
+        stop_orders, closed = fh.gate(orch.stop_sales(snapshot, stop), quotes, now, calendar)
+        passed += closed
+        if stop_orders:
+            done, missed = place_orders(conn, stop_orders, snapshot, quotes, rates, now, stamp)
+            executed += done
+            passed += missed
+            snapshot = ledger.nav(conn, FUND_ID, quotes, rates)
 
     # Bets the owner asked to close are sold on any cycle: prediction markets never close.
     close_orders, waiting = owner_close_orders(snapshot, _load_json(OWNER_ACTIONS_PATH).get("closes") or [])
@@ -954,6 +993,7 @@ def run(now: Optional[datetime] = None) -> dict:
     payload["exit_watch"] = exit_watch  # sides at or below half their price, waiting for a second check
     payload["exited"] = prior_exits  # markets left by a graceful exit, kept out for EXIT_KEEP_OUT_DAYS
     payload["risk"] = fund_risk.review(snapshot, previous=_load_json(PAYLOAD_PATH))
+    payload["risk"]["stop"] = stop
     payload["owner_actions"] = _load_json(OWNER_ACTIONS_PATH).get("trims") or []
     payload["corrections"] = ledger.corrections(conn, FUND_ID)
     payload["cash_yield"] = cash_yield

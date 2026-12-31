@@ -99,12 +99,13 @@ MIN_GAP = 0.05
 EXIT_FRACTION = 0.5
 EXIT_CONFIRM_MINUTES = 60
 EXIT_MIN_PRICE = 0.02
+#: Why a futures pair that has lost fund_risk.TRIAL_LOSS of the fund is closed (futures have no most-they-can-lose).
+PAIR_CUT = "this pair has lost"
 #: Option structures (fund_options): the most one may lose, as a share of the fund at trust
 #: 0.25 (it scales with trust like the pairs budget), and the most all of them together may.
 OPTION_RISK = 0.02
-#: Counts the spreads' current value, not their risk: two at 10% risk (owner, 2026-12-25) and the weekly one at 2%
-#: (owner, 2026-12-07), plus a held one's gains, need room past 22%. What they may lose stays 10% each for the
-#: monthly spreads (fund_risk.MAX_LOSS_BY_ANALYST) and 2% for the weekly one (its scorecard size).
+#: Counts the spreads' current value, not their risk: two at 10% risk, plus a held one's gains, need room past 20%.
+#: What each may lose is its scorecard size: 1% on trial, 10% proven (owner, 2026-12-31).
 OPTION_CLASS_CAP = 0.26
 #: Brokerage, exchange charges and taxes on every leg, per rupee at risk.
 OPTION_COST = 0.02
@@ -125,6 +126,7 @@ class Signal:
     pair_key: Optional[str] = None
     kelly: Optional[float] = None  # binary only: Kelly fraction of the fund
     reason: str = ""  # a rule that trades whatever the edge says why in its own words
+    max_loss: Optional[float] = None  # the most it may lose, as a share of the fund, when under its analyst's limit
 
 
 @dataclass
@@ -149,6 +151,14 @@ class Order:
 
 def _fact(label: str, value: str, source: str) -> dict:
     return {"label": label, "value": value, "source": source}
+
+
+def below_cost_fact(worth: float, cost: float) -> Optional[dict]:
+    """What speaks against a spread the index model values below its cost (None when it does not)."""
+    if worth >= cost:
+        return None
+    return _fact("against it", f"the fund's own index model values it {(1 - worth / cost) * 100:.1f}% less than it costs, "
+                               "before charges; the case for it is a backtest that assumed better prices", "index model")
 
 
 def _pct(x: float) -> str:
@@ -324,11 +334,13 @@ def _rv_facts(pair: Mapping[str, Any], row: Mapping[str, Any], rv: Mapping[str, 
     years = int(rv.get("window_months") or 120) // 12
     pct = _ordinal(max(1, min(99, round(float(rv.get("percentile") or 0.0) * 100))))
     exp = rv.get("expected") or {}
+    shared = float(rule.get("entry_z") or 1.5)
+    entry = float(rv.get("entry_z") or shared)  # a pair can have its own line (RV_ENTRY_Z_BY_PAIR)
     facts = [_fact("pair", pair.get("label") or pair["key"], "fund universe"),
              _fact("relative value", f"{rv['rich']} dear against {rv['cheap']}: price ratio {rv.get('ratio')} against a "
                    f"{years}-year normal of {rv.get('usual')} (z {float(rv['z']):+.2f}, {pct} percentile)",
                    f"pairs tracker long view, data through {row.get('date')}"),
-             _fact("entry rule", f"|z| >= {rule.get('entry_z', 1.5)} against the {years}-year normal, betting toward it; "
+             _fact("entry rule", f"|z| >= {entry:g} against the {years}-year normal, betting toward it; "
                    f"out back inside |z| < {rule.get('exit_z', 0.5)} or after {rule.get('max_months', 24)} months",
                    "pairs tracker (commodity_pairs.RV_*)"),
              _fact("expected return per trade after costs", _pct(float(exp.get("per_trade") or 0.0)),
@@ -343,7 +355,8 @@ def _rv_facts(pair: Mapping[str, Any], row: Mapping[str, Any], rv: Mapping[str, 
     own = rv.get("backtest") or {}
     if own:
         facts.append(_fact("this pair's backtest", f"{own['trades']} trades, won {float(own['won']) * 100:.0f}%, "
-                           f"{float(own['avg_return']) * 100:+.1f}% a trade", "scripts/pair_rv_backtest.py"))
+                           f"{float(own['avg_return']) * 100:+.1f}% a trade"
+                           + (f", entering from {shared:g}" if entry != shared else ""), "scripts/pair_rv_backtest.py"))
     long_run = row.get("long_run") or {}
     story = long_run.get("story")
     if story:
@@ -461,6 +474,23 @@ def graceful_exits(snapshot: Mapping[str, Any], watch: Mapping[str, Mapping[str,
                              _fact("below it since", since[:16].replace("T", " ") + " UTC", "risk limits")],
                             reason="price at or below half its entry on two checks in a row: out before it can lose the rest"))
     return orders, out
+
+
+def stop_sales(snapshot: Mapping[str, Any], stop: Mapping[str, Any]) -> list[Order]:
+    """Sales of every spread and futures leg with a price once the fund's own stop has tripped (fund_risk.fund_stop).
+    Prediction-market bets keep their own exit (graceful_exits); the owner's holds do not apply. A pair with an
+    unpriced leg waits, so neither leg is left alone."""
+    waiting = {p["pair_key"] for p in snapshot.get("positions") or [] if p.get("pair_key") and not p.get("mark")}
+    return [Order("sell", {"id": p["instrument_id"], "label": p.get("label")}, p["side"], float(p["quantity"]), float(p["mark"]),
+                  "exit", p.get("attribution") or {},
+                  [_fact("position", f"{p['side']} {p.get('label') or p['instrument_id']}", "fund ledger"),
+                   _fact("highest fund value", f"${float(stop['peak_usd']):,.0f}", "fund ledger"),
+                   _fact("stop level", f"${float(stop['level_usd']):,.0f}, passed {str(stop['since'])[:10]}", "risk limits")],
+                  pair_key=p.get("pair_key"),
+                  reason=f"the fund fell {_share_text(fund_risk.FUND_STOP)} from its highest value: out of everything until the owner restarts it")
+            for p in snapshot.get("positions") or []
+            if p.get("kind") in ("option", "linear") and p.get("mark") and float(p.get("quantity") or 0)
+            and p.get("pair_key") not in waiting]
 
 
 def blocked_pairs(signals: Sequence[Signal], held: Mapping[tuple[str, str], Mapping[str, Any]]) -> dict[str, str]:
@@ -710,14 +740,22 @@ def plan(snapshot: Mapping[str, Any], signals: Sequence[Signal], quotes: Mapping
     holds = {str(h["pair_key"]): h for h in owner_holds if h.get("pair_key")}
     for key, entry in dict(held_pairs).items():
         row = dict(pair_rows).get(key) or {}
-        why = pair_exit_reason(row, entry, rv_rule=rv_rule, exit_z=exit_z, max_hold=max_hold)
+        lost = -float(entry.get("pnl_usd") or 0.0)
+        if nav > 0 and lost >= fund_risk.TRIAL_LOSS * nav:
+            why = f"{PAIR_CUT} ${lost:,.0f}, past its limit of {_share_text(fund_risk.TRIAL_LOSS)} of the fund"
+        else:
+            why = pair_exit_reason(row, entry, rv_rule=rv_rule, exit_z=exit_z, max_hold=max_hold)
         if why and key in holds:
             passed.append({"instrument": key, "label": key,
                            "reason": f"owner hold {holds[key].get('id', '')}: kept open although {why}"})
             continue
+        if why and any(p.get("pair_key") == key and p.get("mark") is None for p in held.values()):
+            passed.append({"instrument": key, "label": key,
+                           "reason": f"to be closed ({why}), but a leg has no price now and a leg is not sold alone"})
+            continue
         if why:
             for (iid, side), pos in held.items():
-                if pos.get("pair_key") == key and pos.get("mark") is not None:
+                if pos.get("pair_key") == key:
                     orders.append(Order("sell", {"id": iid, "label": pos.get("label")}, side, pos["quantity"],
                                         pos["mark"], "exit", pos.get("attribution") or {},
                                         [_fact("pair", key, "fund ledger"), _fact("reason", why, "pairs tracker")],
@@ -843,10 +881,10 @@ def plan(snapshot: Mapping[str, Any], signals: Sequence[Signal], quotes: Mapping
         target = min(target, cap * nav - by_class.get(cls, 0.0), budget)
         kind = fund_risk.kind_of(cls, s.side, OPTION_SIDES)
         per_dollar = fund_risk.loss_per_dollar(kind, cls)
+        limit = min(fund_risk.position_limit(s.analyst), 1.0 if s.max_loss is None else s.max_loss)
         if s.pair_key and s.pair_key in pair_room:
             room = pair_room[s.pair_key]
         else:
-            limit = fund_risk.position_limit(s.analyst)
             room = fund_risk.entry_room(nav, worst_total, per_dollar, legs=2 if s.pair_key else 1, limit=limit)
             if s.pair_key:
                 pair_room[s.pair_key] = room
@@ -854,7 +892,7 @@ def plan(snapshot: Mapping[str, Any], signals: Sequence[Signal], quotes: Mapping
             if room < MIN_ORDER_USD:
                 passed.append({"instrument": iid, "label": s.instrument.get("label"),
                                "reason": "no room under the risk limits (worst case per position "
-                                         f"{_share_text(fund_risk.position_limit(s.analyst))}, all positions "
+                                         f"{_share_text(limit)}, all positions "
                                          f"{fund_risk.MAX_LOSS_TOTAL:.0%} of the fund)"})
                 continue
             target = room

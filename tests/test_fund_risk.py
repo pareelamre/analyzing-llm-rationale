@@ -117,7 +117,7 @@ class RiskTrimTests(unittest.TestCase):
 
 
 class AnalystLimitTests(unittest.TestCase):
-    """Put premium may risk 10% per spread (owner, 2026-12-25; 5% from 2026-12-06); everything else keeps 3%."""
+    """A put spread may risk 10% once proven (owner, 2026-12-31); everything else keeps 3%."""
 
     SPREAD = {"id": "nse_fo:NIFTY:put_spread:2026-12-29:24350/23600", "label": "Nifty put spread", "venue": "nse_fo",
               "asset_class": "option", "underlying": "india_equity", "currency": "USD", "multiplier": 1.0}
@@ -152,7 +152,7 @@ class AnalystLimitTests(unittest.TestCase):
         bet = {**_binary(400.0, iid="kalshi:B", label="Bet"), "attribution": {"blend_model": 1.0}}
         out = risk.review(_snap([spread, bet]))
         self.assertEqual([r["label"] for r in out["over_limit"]], ["Bet"])
-        self.assertEqual(out["limits"]["max_loss_by_analyst"], {"put_premium": 0.10})
+        self.assertEqual(out["limits"]["max_loss_by_analyst"], {"put_premium": 0.10, "weekly_put": 0.10})
 
     def test_an_owner_size_never_exceeds_the_limits_that_would_clip_or_trim_it(self):
         for analyst, size in sc.OWNER_SIZE.items():
@@ -167,9 +167,9 @@ class AnalystLimitTests(unittest.TestCase):
         return [orch.Signal(analyst=a, instrument={**self.SPREAD, "id": f"nse_fo:{b}:2/1"}, side="BULL", price=100.0,
                             edge=0.1, trust=card[a]["trust"]) for a, b in books]
 
-    def test_both_monthly_spreads_and_the_weekly_one_fit_at_the_owners_sizes(self):
+    def test_all_three_put_spreads_open_at_the_trial_size(self):
         orders = orch.plan(_snap(), self._sleeves(), {}, {})["orders"]
-        self.assertEqual([round(o.quantity * o.price / NAV, 4) for o in orders], [0.10, 0.10, 0.02])
+        self.assertEqual([round(o.quantity * o.price / NAV, 4) for o in orders], [0.01, 0.01, 0.01])
 
     def test_gains_on_the_monthly_spreads_leave_room_for_the_weekly_one(self):
         monthly_a, monthly_b, weekly = self._sleeves()
@@ -177,7 +177,7 @@ class AnalystLimitTests(unittest.TestCase):
                  "quantity": 10.0, "mark": 110.0, "attribution": {"put_premium": 1.0}} for s in (monthly_a, monthly_b)]
         snap = {**_snap(held, cash=7_800.0), "by_asset_class": {"option": 2_200.0}}
         [order] = orch.plan(snap, [weekly], {}, {}, risk_trims=True)["orders"]
-        self.assertAlmostEqual(order.quantity * order.price, 0.02 * NAV, places=2)
+        self.assertAlmostEqual(order.quantity * order.price, 0.01 * NAV, places=2)
 
 
 if __name__ == "__main__":
