@@ -17,15 +17,15 @@
     "unrealized": {
       "blend_model": 7.7516,
       "event_model": -13.1384,
-      "pairs_model": -13.8474,
-      "put_premium": -78.5755,
-      "weekly_put": -36.0488
+      "pairs_model": -18.3782,
+      "put_premium": -65.8274,
+      "weekly_put": -29.3837
     }
   },
   "by_asset_class": {
-    "commodity": 1377.7705,
+    "commodity": 1373.2396,
     "event": 321.4728,
-    "option": 1496.6691
+    "option": 1516.0822
   },
   "cash_usd": 6168.6064,
   "cash_yield": {
@@ -3286,11 +3286,33 @@
     {
       "nav_usd": 9364.5188,
       "ts": "2026-12-31T08:00:53.753994+00:00"
+    },
+    {
+      "nav_usd": 9379.4011,
+      "ts": "2026-12-31T10:01:11.730669+00:00"
     }
   ],
   "cycle": {
     "orders": 0,
-    "passed": [],
+    "passed": [
+      {
+        "instrument": "copper-aluminium",
+        "label": "copper-aluminium",
+        "reason": "owner hold hold-copper-aluminium-2026-11-23: kept open although this trade needs the price ratio to move further from its 10-year normal (z +2.43): relative value says Copper is the dear leg, the one this trade holds"
+      },
+      {
+        "instrument": "mcx:COPPER",
+        "label": "Copper (MCX COPPER)",
+        "pair_key": "copper-aluminium",
+        "reason": "the fund holds this pair the other way round"
+      },
+      {
+        "instrument": "mcx:ALUMINI",
+        "label": "Aluminium (MCX ALUMINI)",
+        "pair_key": "copper-aluminium",
+        "reason": "the fund holds this pair the other way round"
+      }
+    ],
     "seeded": null,
     "signals": 6,
     "skipped": [
@@ -3300,24 +3322,44 @@
         "reason": "its forecast points away from its own rationale (rationale checker), so the market prices it alone"
       },
       {
-        "instrument": "polymarket:will-nicols-maduro-be-the-leader-of-venezuela-end-of-2026",
-        "label": "Will Nicol\u00e1s Maduro be the leader of Venezuela end of 2026?",
-        "reason": "closes within a day"
-      },
-      {
         "instrument": "polymarket:will-mojtaba-khamenei-be-head-of-state-in-iran-end-of-2026",
         "label": "Will Mojtaba Khamenei be head of state in Iran end of 2026?",
         "reason": "closes within a day"
       },
       {
+        "instrument": "polymarket:will-nicols-maduro-be-the-leader-of-venezuela-end-of-2026",
+        "label": "Will Nicol\u00e1s Maduro be the leader of Venezuela end of 2026?",
+        "reason": "closes within a day"
+      },
+      {
         "instrument": "kalshi:KXMEDIARELEASEPRISONBREAK-30JAN01-28JAN01",
         "label": "Will A New Season of Prison Break be released Worldwide before Jan 1, 2028?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
+        "reason": "bid and ask are 55 cents apart: no price to trade on"
+      },
+      {
+        "instrument": "kalshi:KXNFLRETIRE-DADAMS17-2829",
+        "label": "Will Davante Adams announce his retirement before the 2028-29 NFL season?",
+        "reason": "bid and ask are 50 cents apart: no price to trade on"
       },
       {
         "instrument": "kalshi:KXNFLRETIRE-MSTAFFORD9-2829",
         "label": "Will Matthew Stafford announce his retirement before the 2028-29 NFL season?",
-        "reason": "bid and ask are 19 cents apart: no price to trade on"
+        "reason": "bid and ask are 21 cents apart: no price to trade on"
+      },
+      {
+        "instrument": "kalshi:KXNFLRETIRE-MSTAFFORD9-2728",
+        "label": "Will Matthew Stafford announce his retirement before the 2027-28 NFL season?",
+        "reason": "bid and ask are 51 cents apart: no price to trade on"
+      },
+      {
+        "instrument": "kalshi:KXNFLRETIRE-MEVANS5-2829",
+        "label": "Will Mike Evans announce his retirement before the 2028-29 NFL season?",
+        "reason": "bid and ask are 46 cents apart: no price to trade on"
+      },
+      {
+        "instrument": "kalshi:KXNFLRETIRE-DADAMS17-2728",
+        "label": "Will Davante Adams announce his retirement before the 2027-28 NFL season?",
+        "reason": "bid and ask are 69 cents apart: no price to trade on"
       },
       {
         "instrument": "kalshi:KXAGICO-COMP-27Q4",
@@ -3325,14 +3367,9 @@
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
-        "instrument": "kalshi:KXMARRIAGESTYLESKRAVITZ-HSZK-28JAN01",
-        "label": "Will Harry Styles and Zoe Kravitz be married Before Jan 1, 2028?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
-      },
-      {
-        "instrument": "kalshi:KXNFLRETIRE-DADAMS17-2829",
-        "label": "Will Davante Adams announce his retirement before the 2028-29 NFL season?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
+        "instrument": "kalshi:KXMEDIARELEASEPRISONBREAK-30JAN01-27JUL01",
+        "label": "Will A New Season of Prison Break be released Worldwide before Jul 1, 2027?",
+        "reason": "bid and ask are 84 cents apart: no price to trade on"
       },
       {
         "instrument": "kalshi:KXAGICO-COMP-27Q3",
@@ -3340,39 +3377,29 @@
         "reason": "trivia question (sports, entertainment or novelty): not traded"
       },
       {
-        "instrument": "kalshi:KXNFLRETIRE-MSTAFFORD9-2728",
-        "label": "Will Matthew Stafford announce his retirement before the 2027-28 NFL season?",
-        "reason": "bid and ask are 20 cents apart: no price to trade on"
+        "instrument": "kalshi:KXMARRIAGESTYLESKRAVITZ-HSZK-28JAN01",
+        "label": "Will Harry Styles and Zoe Kravitz be married Before Jan 1, 2028?",
+        "reason": "bid and ask are 52 cents apart: no price to trade on"
       },
       {
         "instrument": "kalshi:KXMARRIAGESTYLESKRAVITZ-HSZK-27JUL01",
         "label": "Will Harry Styles and Zoe Kravitz be married Before Jul 1, 2027?",
-        "reason": "bid and ask are 11 cents apart: no price to trade on"
-      },
-      {
-        "instrument": "kalshi:KXNFLRETIRE-MEVANS5-2829",
-        "label": "Will Mike Evans announce his retirement before the 2028-29 NFL season?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
-      },
-      {
-        "instrument": "kalshi:KXNFLRETIRE-DADAMS17-2728",
-        "label": "Will Davante Adams announce his retirement before the 2027-28 NFL season?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
+        "reason": "bid and ask are 69 cents apart: no price to trade on"
       },
       {
         "instrument": "kalshi:KXNFLRETIRE-MEVANS5-2728",
         "label": "Will Mike Evans announce his retirement before the 2027-28 NFL season?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
+        "reason": "bid and ask are 26 cents apart: no price to trade on"
       },
       {
-        "instrument": "kalshi:KXMEDIARELEASEPRISONBREAK-30JAN01-27JUL01",
-        "label": "Will A New Season of Prison Break be released Worldwide before Jul 1, 2027?",
-        "reason": "trivia question (sports, entertainment or novelty): not traded"
+        "instrument": "kalshi:KXZELENSKYPUTIN-29-28JUL01",
+        "label": "Volodymyr Zelenskyy and Vladimir Putin meet before Jul 1, 2028?",
+        "reason": "bid and ask are 63 cents apart: no price to trade on"
       },
       {
-        "instrument": "polymarket:will-the-iranian-regime-fall-by-the-end-of-2026",
-        "label": "Will the Iranian regime fall before 2027?",
-        "reason": "closes within a day"
+        "instrument": "kalshi:KXZELENSKYPUTIN-29-28",
+        "label": "Volodymyr Zelenskyy and Vladimir Putin meet before Jan 1, 2028?",
+        "reason": "bid and ask are 31 cents apart: no price to trade on"
       },
       {
         "instrument": "polymarket:strait-of-hormuz-traffic-returns-to-normal-by-december-31",
@@ -3390,18 +3417,8 @@
         "reason": "closes within a day"
       },
       {
-        "instrument": "polymarket:putin-out-before-2027-346",
-        "label": "Putin out as President of Russia by December 31, 2026?",
-        "reason": "closes within a day"
-      },
-      {
-        "instrument": "polymarket:friedrich-merz-out-as-chancellor-of-germany-before-2027",
-        "label": "Friedrich Merz out as Chancellor of Germany before December 31, 2026?",
-        "reason": "closes within a day"
-      },
-      {
-        "instrument": "polymarket:will-avengers-doomsday-be-the-top-grossing-movie-of-2026",
-        "label": "Will Avengers: Doomsday be the top grossing movie of 2026?",
+        "instrument": "kalshi:KXNCAAFCOACHLEAVE-26LRIL-010127",
+        "label": "Lincoln Riley out before Jan 1, 2027",
         "reason": "no live two-sided price"
       },
       {
@@ -3410,13 +3427,18 @@
         "reason": "no live two-sided price"
       },
       {
-        "instrument": "kalshi:KXNCAAFCOACHLEAVE-26BBEL-010127",
-        "label": "Bill Belichick out before Jan 1, 2027",
+        "instrument": "polymarket:will-avengers-doomsday-be-the-top-grossing-movie-of-2026",
+        "label": "Will Avengers: Doomsday be the top grossing movie of 2026?",
         "reason": "no live two-sided price"
       },
       {
-        "instrument": "kalshi:KXNCAAFCOACHLEAVE-26LRIL-010127",
-        "label": "Lincoln Riley out before Jan 1, 2027",
+        "instrument": "polymarket:will-the-iranian-regime-fall-by-the-end-of-2026",
+        "label": "Will the Iranian regime fall before 2027?",
+        "reason": "no live two-sided price"
+      },
+      {
+        "instrument": "kalshi:KXNCAAFCOACHLEAVE-26BBEL-010127",
+        "label": "Bill Belichick out before Jan 1, 2027",
         "reason": "no live two-sided price"
       },
       {
@@ -3430,6 +3452,16 @@
         "reason": "no live two-sided price"
       },
       {
+        "instrument": "polymarket:clarity-act-signed-into-law-in-2026",
+        "label": "Clarity Act (H.R.3633) signed into law in 2026?",
+        "reason": "no live two-sided price"
+      },
+      {
+        "instrument": "polymarket:will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959",
+        "label": "Will Bitcoin dip to $40,000 by December 31, 2026?",
+        "reason": "no live two-sided price"
+      },
+      {
         "instrument": "kalshi:KXCOLLATZ-35-27JAN01",
         "label": "Will the Collatz conjecture be resolved before 2027?",
         "reason": "no live two-sided price"
@@ -3440,8 +3472,8 @@
         "reason": "no live two-sided price"
       }
     ],
-    "traded": false,
-    "window": "13:30 IST is outside the trading hours"
+    "traded": true,
+    "window": "end-of-day check: exits and risk only, no new positions"
   },
   "earn_keep": {
     "blend_model": {
@@ -3452,40 +3484,16 @@
   "exit_watch": {},
   "exited": [
     {
-      "by": "the owner's instruction",
-      "instrument_id": "kalshi:KXTHC3MG-FED-26DEC10",
-      "side": "YES",
-      "ts": "2026-12-01T09:12:39.348281+00:00"
-    },
-    {
-      "by": "the owner's instruction",
-      "instrument_id": "polymarket:strait-of-hormuz-traffic-returns-to-normal-by-december-31",
-      "side": "NO",
-      "ts": "2026-12-01T09:12:39.348281+00:00"
-    },
-    {
-      "by": "the owner's instruction",
-      "instrument_id": "polymarket:will-delcy-rodrguez-be-the-leader-of-venezuela-end-of-2026",
-      "side": "NO",
-      "ts": "2026-12-01T09:12:39.348281+00:00"
-    },
-    {
-      "by": "the owner's instruction",
-      "instrument_id": "polymarket:will-mojtaba-khamenei-be-head-of-state-in-iran-end-of-2026",
-      "side": "NO",
-      "ts": "2026-12-01T09:12:39.348281+00:00"
-    },
-    {
       "instrument_id": "polymarket:will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
       "side": "YES",
       "ts": "2026-12-01T11:21:14.002052+00:00"
     }
   ],
   "fund_id": "foresea-fund",
-  "generated_at": "2026-12-31T08:00:53.753994+00:00",
+  "generated_at": "2026-12-31T10:01:11.730669+00:00",
   "guard": {
-    "board": 32,
-    "checked": 32,
+    "board": 29,
+    "checked": 29,
     "checker": "Open-Jev 2B (Qwen3.5-2B base)",
     "days_recorded": 50,
     "dropped": [
@@ -3525,16 +3533,16 @@
     "holiday_list": true,
     "venues": {
       "bse_fo": {
-        "open": true,
-        "why": ""
+        "open": false,
+        "why": "BSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
       },
       "mcx": {
         "open": true,
         "why": ""
       },
       "nse_fo": {
-        "open": true,
-        "why": ""
+        "open": false,
+        "why": "NSE F&O is closed now (it trades 09:15 to 15:30 IST on weekdays)"
       }
     }
   },
@@ -3710,7 +3718,7 @@
     "position": 0.1,
     "underlying": 0.15
   },
-  "nav_usd": 9364.5188,
+  "nav_usd": 9379.4011,
   "net_exposure_by_underlying": {
     "aluminium": -225.2875,
     "copper": 224.8636,
@@ -3769,16 +3777,16 @@
       "instrument_id": "mcx:ALUMINI",
       "kind": "linear",
       "label": "Aluminium (MCX ALUMINI)",
-      "mark": 274.0,
+      "mark": 270.85,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": 3.8486,
+      "pnl_usd": 6.3742,
       "quantity": 0.07507762918334973,
       "side": "SHORT",
       "underlying": "aluminium",
-      "value_usd": 229.1361,
+      "value_usd": 231.6617,
       "venue": "mcx"
     },
     {
@@ -3793,16 +3801,16 @@
       "instrument_id": "mcx:COPPER",
       "kind": "linear",
       "label": "Copper (MCX COPPER)",
-      "mark": 1223.65,
+      "mark": 1201.75,
       "marked": true,
       "multiplier": 2500.0,
       "opened_at": "2026-11-16T08:01:17.337704+00:00",
       "pair_key": "copper-aluminium",
-      "pnl_usd": 15.378,
+      "pnl_usd": 11.1096,
       "quantity": 0.007300200670362974,
       "side": "LONG",
       "underlying": "copper",
-      "value_usd": 240.2417,
+      "value_usd": 235.9732,
       "venue": "mcx"
     },
     {
@@ -3817,16 +3825,16 @@
       "instrument_id": "mcx:CRUDEOILM",
       "kind": "linear",
       "label": "Crude (MCX CRUDEOILM)",
-      "mark": 7489.0,
+      "mark": 7534.0,
       "marked": true,
       "multiplier": 10.0,
       "opened_at": "2026-12-24T04:01:35.927304+00:00",
       "pair_key": "crude-natgas",
-      "pnl_usd": 0.8428,
+      "pnl_usd": -0.5619,
       "quantity": 0.29229345691497305,
       "side": "SHORT",
       "underlying": "crude",
-      "value_usd": 237.4221,
+      "value_usd": 236.0174,
       "venue": "mcx"
     },
     {
@@ -3841,16 +3849,16 @@
       "instrument_id": "mcx:LEADMINI",
       "kind": "linear",
       "label": "Lead (MCX LEADMINI)",
-      "mark": 195.4,
+      "mark": 195.1,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": 0.8476,
+      "pnl_usd": 0.4844,
       "quantity": 0.11338476626012461,
       "side": "LONG",
       "underlying": "lead",
-      "value_usd": 238.452,
+      "value_usd": 238.0887,
       "venue": "mcx"
     },
     {
@@ -3865,16 +3873,16 @@
       "instrument_id": "mcx:NATGASMINI",
       "kind": "linear",
       "label": "Natgas (MCX NATGASMINI)",
-      "mark": 257.1,
+      "mark": 255.7,
       "marked": true,
       "multiplier": 250.0,
       "opened_at": "2026-12-24T04:01:35.927304+00:00",
       "pair_key": "crude-natgas",
-      "pnl_usd": -29.8644,
+      "pnl_usd": -30.9793,
       "quantity": 0.2982861673011456,
       "side": "LONG",
       "underlying": "natgas",
-      "value_usd": 206.7149,
+      "value_usd": 205.5999,
       "venue": "mcx"
     },
     {
@@ -3889,16 +3897,16 @@
       "instrument_id": "mcx:ZINCMINI",
       "kind": "linear",
       "label": "Zinc (MCX ZINCMINI)",
-      "mark": 369.8,
+      "mark": 369.65,
       "marked": true,
       "multiplier": 1000.0,
       "opened_at": "2026-11-30T04:01:09.592505+00:00",
       "pair_key": "zinc-lead",
-      "pnl_usd": -4.9001,
+      "pnl_usd": -4.8052,
       "quantity": 0.05920420289004799,
       "side": "SHORT",
       "underlying": "zinc",
-      "value_usd": 225.8038,
+      "value_usd": 225.8986,
       "venue": "mcx"
     },
     {
@@ -3961,16 +3969,16 @@
       "instrument_id": "nse_fo:BANKNIFTY:put_spread:2027-01-25:61500/59800",
       "kind": "option",
       "label": "Nifty Bank put credit spread 59,800/61,500, 25 Jan 2027",
-      "mark": 1412.29,
+      "mark": 1427.8919999999998,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-12-30T04:02:16.745412+00:00",
       "pair_key": null,
-      "pnl_usd": -55.8928,
+      "pnl_usd": -46.0302,
       "quantity": 59.191521500955396,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 892.755,
+      "value_usd": 902.6175,
       "venue": "nse_fo"
     },
     {
@@ -3985,16 +3993,16 @@
       "instrument_id": "nse_fo:NIFTY:put_spread:2027-01-05:25200/24900",
       "kind": "option",
       "label": "Nifty 50 put credit spread 24,900/25,200, 5 Jan 2027",
-      "mark": 214.54999999999998,
+      "mark": 223.85499999999996,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-12-30T04:02:16.745412+00:00",
       "pair_key": null,
-      "pnl_usd": -36.0488,
+      "pnl_usd": -29.3837,
       "quantity": 67.07213045945949,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 153.6808,
+      "value_usd": 160.3459,
       "venue": "nse_fo"
     },
     {
@@ -4009,16 +4017,16 @@
       "instrument_id": "nse_fo:NIFTY:put_spread:2027-01-25:24800/24100",
       "kind": "option",
       "label": "Nifty 50 put credit spread 24,100/24,800, 25 Jan 2027",
-      "mark": 599.953,
+      "mark": 603.798,
       "marked": true,
       "multiplier": 1.0,
       "opened_at": "2026-12-23T04:01:33.263375+00:00",
       "pair_key": null,
-      "pnl_usd": -22.6827,
+      "pnl_usd": -19.7972,
       "quantity": 70.27025793451867,
       "side": "BULL",
       "underlying": "india_equity",
-      "value_usd": 450.2334,
+      "value_usd": 453.1188,
       "venue": "nse_fo"
     }
   ],
@@ -4076,7 +4084,7 @@
       "since": "2026-11-15"
     }
   ],
-  "return_pct": -6.355,
+  "return_pct": -6.206,
   "risk": {
     "alerts": [],
     "limits": {
@@ -4101,20 +4109,20 @@
         "entry_worst_case_usd": 948.65,
         "kind": "option",
         "label": "Nifty Bank put credit spread 59,800/61,500, 25 Jan 2027",
-        "pnl_usd": -55.89,
+        "pnl_usd": -46.03,
         "side": "BULL",
-        "worst_case_share": 0.0953,
-        "worst_case_usd": 892.75
+        "worst_case_share": 0.0962,
+        "worst_case_usd": 902.62
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 472.92,
         "kind": "option",
         "label": "Nifty 50 put credit spread 24,100/24,800, 25 Jan 2027",
-        "pnl_usd": -22.68,
+        "pnl_usd": -19.8,
         "side": "BULL",
-        "worst_case_share": 0.0481,
-        "worst_case_usd": 450.23
+        "worst_case_share": 0.0483,
+        "worst_case_usd": 453.12
       },
       {
         "alerts": [],
@@ -4131,10 +4139,10 @@
         "entry_worst_case_usd": 189.73,
         "kind": "option",
         "label": "Nifty 50 put credit spread 24,900/25,200, 5 Jan 2027",
-        "pnl_usd": -36.05,
+        "pnl_usd": -29.38,
         "side": "BULL",
-        "worst_case_share": 0.0164,
-        "worst_case_usd": 153.68
+        "worst_case_share": 0.0171,
+        "worst_case_usd": 160.35
       },
       {
         "alerts": [],
@@ -4148,67 +4156,67 @@
       },
       {
         "alerts": [],
-        "entry_worst_case_usd": 33.73,
-        "kind": "linear",
-        "label": "Copper (MCX COPPER)",
-        "pnl_usd": 15.38,
-        "side": "LONG",
-        "worst_case_share": 0.0038,
-        "worst_case_usd": 36.04
-      },
-      {
-        "alerts": [],
         "entry_worst_case_usd": 35.64,
         "kind": "linear",
         "label": "Lead (MCX LEADMINI)",
-        "pnl_usd": 0.85,
+        "pnl_usd": 0.48,
         "side": "LONG",
         "worst_case_share": 0.0038,
-        "worst_case_usd": 35.77
+        "worst_case_usd": 35.71
+      },
+      {
+        "alerts": [],
+        "entry_worst_case_usd": 33.73,
+        "kind": "linear",
+        "label": "Copper (MCX COPPER)",
+        "pnl_usd": 11.11,
+        "side": "LONG",
+        "worst_case_share": 0.0038,
+        "worst_case_usd": 35.4
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 35.49,
         "kind": "linear",
         "label": "Crude (MCX CRUDEOILM)",
-        "pnl_usd": 0.84,
+        "pnl_usd": -0.56,
         "side": "SHORT",
         "worst_case_share": 0.0038,
-        "worst_case_usd": 35.61
+        "worst_case_usd": 35.4
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 33.79,
         "kind": "linear",
         "label": "Aluminium (MCX ALUMINI)",
-        "pnl_usd": 3.85,
+        "pnl_usd": 6.37,
         "side": "SHORT",
         "worst_case_share": 0.0037,
-        "worst_case_usd": 34.37
+        "worst_case_usd": 34.75
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 34.61,
         "kind": "linear",
         "label": "Zinc (MCX ZINCMINI)",
-        "pnl_usd": -4.9,
+        "pnl_usd": -4.81,
         "side": "SHORT",
         "worst_case_share": 0.0036,
-        "worst_case_usd": 33.87
+        "worst_case_usd": 33.88
       },
       {
         "alerts": [],
         "entry_worst_case_usd": 35.49,
         "kind": "linear",
         "label": "Natgas (MCX NATGASMINI)",
-        "pnl_usd": -29.86,
+        "pnl_usd": -30.98,
         "side": "LONG",
         "worst_case_share": 0.0033,
-        "worst_case_usd": 31.01
+        "worst_case_usd": 30.84
       }
     ],
-    "worst_case_total_share": 0.2162,
-    "worst_case_total_usd": 2024.8
+    "worst_case_total_share": 0.2179,
+    "worst_case_total_usd": 2043.54
   },
   "scorecard": {
     "retired_records": [
