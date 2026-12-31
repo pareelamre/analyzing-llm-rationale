@@ -2054,6 +2054,47 @@ closed weekly ones.
 - The fund has no hedge leg for Indian indices (`fund_cycle` hedges on Kalshi's commodity perpetuals only), so the 15%
   per-underlying hedge rule does not act on these spreads.
 
+## Size follows proof, and losses are cut (owner, 2026-12-31)
+
+**Size.** The owner: "unproven strategies can be at 1%, and proven strategies can be at 10%." This replaces "Put spreads at
+10%" (2026-12-25) and the weekly spreads' 2%.
+
+- On trial, a new position may lose at most 1% of the fund (`fund_risk.TRIAL_LOSS`): 1% per put spread, and a cap of 1% on a
+  prediction-market bet. A pair stays at 2.5% per leg, 0.75% of the fund on a severe move of both legs.
+- Proven, a put spread risks 10% (`fund_scorecard.OWNER_SIZE`).
+- Spreads sold before this run on to expiry at their size: the limit on held spreads stays 10%.
+
+**The put spreads are no longer proven.** Their backtests have no real option prices; they price every spread with Black-76 at
+India VIX and no futures premium. On the fund's 8 spreads the market paid 56-73% of that credit, 65% on average
+(`reports/fund_put_credit_check.json`), under the 80% bar the weekly spreads were given on 2026-12-06. So the scorecard stops
+counting the backtests while the average is under 80%, and the spreads' own record decides. With a 5% futures premium and
+the prices paid, the monthly backtests average about -1% per rupee at risk and the weekly one about -3%. The table under "Put
+spreads at 10%" rests on the same prices and overstated the return. Eight spreads are few; the check is to be redone as more are sold.
+
+**Losses are cut.** The owner: "make sure that if we get a call wrong, we don't end up losing all of our money."
+
+- **The fund's own stop** (`fund_risk.fund_stop`, 15%): when two values in a row are 15% or more under the fund's highest value,
+  every spread and futures leg with a price is sold as its venue opens, and nothing new is opened until the owner restarts it
+  (a `restarts` entry in `configs/fund_owner_actions.json`). The owner's holds do not apply. The highest value also needs two in a
+  row, so one bad price neither raises the bar nor trips the stop.
+- **A futures pair** is closed once it has lost 1% of the fund, contract rolls and fees included, and is not opened again for 30
+  days. A pair the owner keeps open stays open and is listed instead.
+- **Prediction bets** keep their exit at half the entry price.
+- **Put spreads get no stop of their own.** Tested first (Nifty and Bank Nifty monthly, Nifty weekly, 2010-2026, daily closes,
+  5% futures premium, 2% half-spreads): sell when the spread is worth half its cost or less. The bar, set before the run, was the
+  one for graceful exits: losing trades at least 15 points better, average return at most 1 point lower.
+
+| | Average return, held / with the stop | Losing trades, held / with the stop |
+|---|---|---|
+| Nifty monthly | +3.4% / +1.4% | -73% / -62% |
+| Bank Nifty monthly | +3.7% / +2.7% | -72% / -59% |
+| Nifty weekly | +1.9% / +0.8% | -73% / -65% |
+
+None passes, also at 79% of the credit. The most a spread can lose is fixed when it is sold, so its size is its protection.
+
+A stop cannot act between checks or while a market is closed, so a sudden fall can still cost more than 15%; what is held at
+once may lose at most 40% of the fund, and on trial sizes it is far less.
+
 ## Taking profit early on the put spreads (pre-registered 2026-12-08, before any result)
 
 **Why.** The owner wants the most profit from the index options without more leverage. The sleeve holds each spread

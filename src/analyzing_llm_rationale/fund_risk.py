@@ -20,14 +20,20 @@ orchestrator's graceful exits (fund_orchestrator.graceful_exits) sell a side tha
 """
 from __future__ import annotations
 
-from typing import Any, Iterable, Mapping, Optional
+from datetime import datetime, timezone
+from typing import Any, Iterable, Mapping, Optional, Sequence
 
 #: The most one new position may lose, as a share of the fund.
 MAX_LOSS_PER_POSITION = 0.03
-#: Strategies the owner lets risk more per position, because their record earned it. Put premium
-#: passed two out-of-sample tests; its own score sizes each spread at 4.1% (2026-11-29), and the owner
-#: raised it to 5% (2026-12-06) and 10% (2026-12-25, fund_scorecard.OWNER_SIZE); everything else keeps MAX_LOSS_PER_POSITION.
-MAX_LOSS_BY_ANALYST: dict[str, float] = {"put_premium": 0.10}
+#: Strategies the owner lets risk more per position, because their record earned it. Index put
+#: spreads may reach 10% once proven (owner, 2026-12-31, fund_scorecard.OWNER_SIZE); on trial every new position
+#: risks at most TRIAL_LOSS. This table also bounds held positions, so a spread sold at 10% runs on after the size falls.
+MAX_LOSS_BY_ANALYST: dict[str, float] = {"put_premium": 0.10, "weekly_put": 0.10}
+#: The most a new position of an unproven strategy may lose, and the loss at which its futures pair is closed.
+TRIAL_LOSS = 0.01
+#: The fund's own stop (owner, 2026-12-31): this far under its highest value, everything with a price is sold
+#: and nothing new is opened until the owner restarts it.
+FUND_STOP = 0.15
 #: The most everything held may lose together; above it no new risk is added.
 MAX_LOSS_TOTAL = 0.40
 #: A severe 20-session move for a futures leg, by asset class.
@@ -90,6 +96,27 @@ def entry_room(nav: float, worst_total: float, per_dollar: float, *, legs: int =
     return min(single, left)
 
 
+def fund_stop(curve: Sequence[tuple[str, float]], restarts: Sequence[Mapping[str, Any]] = ()) -> Optional[dict[str, Any]]:
+    """When the fund's own stop tripped, or None. ``curve`` is every recorded (time, value), oldest first.
+
+    The peak and the fall both need two values in a row, so one bad price neither raises the bar nor trips it.
+    It is read from the whole record, so it stays tripped, and a corrected value un-trips it. ``restarts``
+    (the owner's, each with ``at``) count the peak afresh from the last one."""
+    def when(ts: str) -> datetime:
+        at = datetime.fromisoformat(ts)
+        return at if at.tzinfo else at.replace(tzinfo=timezone.utc)
+
+    since = max((when(str(r["at"])) for r in restarts), default=None)
+    values = [(ts, float(v)) for ts, v in curve if since is None or when(ts) >= since]
+    peak = values[0][1] if values else 0.0  # what the fund starts from counts, even if it falls at once
+    for (_ts, before), (ts, value) in zip(values, values[1:]):
+        peak = max(peak, min(before, value))
+        level = (1.0 - FUND_STOP) * peak
+        if max(before, value) <= level:
+            return {"since": ts, "peak_usd": round(peak, 2), "level_usd": round(level, 2)}
+    return None
+
+
 def review(snapshot: Mapping[str, Any], previous: Optional[Mapping[str, Any]] = None) -> dict[str, Any]:
     """Each held position's worst case and alerts, for the board. ``previous`` is the last
     published board, for the drop since then."""
@@ -130,6 +157,7 @@ def review(snapshot: Mapping[str, Any], previous: Optional[Mapping[str, Any]] = 
     rows.sort(key=lambda r: -r["worst_case_usd"])
     return {
         "limits": {"max_loss_per_position": MAX_LOSS_PER_POSITION, "max_loss_by_analyst": MAX_LOSS_BY_ANALYST, "max_loss_total": MAX_LOSS_TOTAL,
+                   "trial_loss": TRIAL_LOSS, "fund_stop": FUND_STOP,
                    "stress_move": STRESS_MOVE, "alert_loss": ALERT_LOSS, "alert_stake_lost": ALERT_STAKE_LOST,
                    "alert_drop": ALERT_DROP},
         "worst_case_total_usd": round(total, 2),

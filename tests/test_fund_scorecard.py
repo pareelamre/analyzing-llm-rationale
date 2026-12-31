@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+import shutil
 import sqlite3
 import sys
 import tempfile
@@ -22,6 +24,13 @@ def _fund() -> sqlite3.Connection:
     ledger.ensure_schema(conn)
     ledger.open_fund(conn, FUND, 10_000.0, now="2026-11-09T00:00:00+00:00")
     return conn
+
+
+def _priced_root(tmp: str) -> Path:
+    """The repo's reports, with a check of real prices that supports the put-spread backtests."""
+    shutil.copytree(_ROOT / "reports", Path(tmp) / "reports")
+    (Path(tmp) / "reports" / sc.CREDIT_REPORT).write_text(json.dumps({"spreads": [{"paid": 9.0, "modelled": 10.0}]}))
+    return Path(tmp)
 
 
 def _event(ident: str) -> dict:
@@ -109,8 +118,12 @@ class ClosedPositionTests(unittest.TestCase):
 
 
 class ScorecardTests(unittest.TestCase):
-    def test_on_the_repos_evidence_put_spreads_are_proven_and_the_rest_on_trial(self):
-        card = sc.scorecard(None, FUND, _ROOT)
+    def test_put_spreads_are_proven_only_if_real_prices_support_their_tests_and_the_rest_are_on_trial(self):
+        self.assertTrue(all(r["status"] == "trial" for r in sc.scorecard(None, FUND, _ROOT)["strategies"]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _priced_root(tmp)
+            shutil.copytree(_ROOT / "configs", root / "configs")
+            card = sc.scorecard(None, FUND, root)
         rows = {r["analyst"]: r for r in card["strategies"]}
         put = rows["put_premium"]
         # Nasdaq-100 and Bank Nifty at half weight; the two spreads share a quarter-Kelly by (1 + rho).
@@ -119,7 +132,7 @@ class ScorecardTests(unittest.TestCase):
                          ["reports/fund_ndx_put_eval.json", "reports/fund_banknifty_put_eval.json"])
         self.assertTrue(all(t["counted"] == t["trades"] * sc.PROXY_WEIGHT for t in put["tests"]))
         self.assertAlmostEqual(put["together"], 0.7071, places=3)
-        # Its record gives 4.1% a spread; the owner set 10% (2026-12-25), past the
+        # Its record gives 4.1% a spread; the owner set 10% (2026-12-31), past the
         # 2.5x limit that still bounds a size taken from a record.
         self.assertAlmostEqual(put["kelly_at_low"] / (1 + put["together"]), 0.041, places=3)
         self.assertAlmostEqual(put["scale"] * sc.STARTING_SIZE["option"], sc.OWNER_SIZE["put_premium"], places=4)
@@ -132,16 +145,17 @@ class ScorecardTests(unittest.TestCase):
         self.assertEqual((rows["blend_model"]["status"], rows["blend_model"]["size"]),
                          ("trial", "1/32 of the Kelly bet per market"))
         self.assertIn("Brier", rows["blend_model"]["context"])
-        # The weekly spreads are on trial at the owner's 2% (2026-12-07), not half the starting size.
         weekly = rows["weekly_put"]
         self.assertEqual((weekly["status"], weekly["size"], weekly["tests"]),
-                         ("trial", "2.0% of the fund at risk per spread", []))
-        self.assertIn("While on trial the owner set 2.0%", weekly["why"])
+                         ("trial", "1.0% of the fund at risk per spread", []))
         self.assertIn("823 weeks", weekly["context"])
         self.assertTrue(all(t["idea"] and t["result"] and t["verdict"] for t in card["tested"]))
 
     def test_losses_in_the_fund_take_a_proven_strategys_money_away(self):
         conn = _fund()
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = _priced_root(tmp.name)
         spread = {"id": "nse_fo:NIFTY:put_spread:x", "label": "spread", "venue": "nse_fo", "asset_class": "option",
                   "underlying": "NIFTY", "currency": "USD", "multiplier": 1.0, "legs": [{"strike": 1}]}
         def lose(n: int) -> dict:
@@ -149,14 +163,14 @@ class ScorecardTests(unittest.TestCase):
                 ledger.buy(conn, FUND, spread, "BULL", 1, 50.0, attribution={"put_premium": 1.0},
                            now="2026-11-10T00:00:00+00:00")
                 ledger.sell(conn, FUND, spread["id"], "BULL", 1, 0.0, action="expire", now="2026-11-10T01:00:00+00:00")
-            return {r["analyst"]: r for r in sc.scorecard(conn, FUND, _ROOT)["strategies"]}["put_premium"]
+            return {r["analyst"]: r for r in sc.scorecard(conn, FUND, root)["strategies"]}["put_premium"]
         put = lose(20)  # 20 total losses pull the low end below zero: back on trial
         self.assertEqual((put["live"]["positions"], put["live"]["mean"]), (20, -1.0))
         self.assertEqual((put["status"], put["scale"]), ("trial", sc.TRIAL_SCALE))
         put = lose(20)  # 20 more and even the high end is below zero
         self.assertEqual((put["status"], put["scale"]), ("failed", 0.0))
 
-    def test_the_owners_trial_size_ends_when_the_weekly_record_fails(self):
+    def test_the_weekly_spreads_get_no_money_once_their_record_fails(self):
         conn = _fund()
         spread = {"id": "nse_fo:NIFTY:put_spread:w", "label": "weekly", "venue": "nse_fo", "asset_class": "option",
                   "underlying": "NIFTY", "currency": "USD", "multiplier": 1.0, "legs": [{"strike": 1}]}
@@ -188,11 +202,10 @@ class ScorecardTests(unittest.TestCase):
                          {"put_premium": 0, "weekly_put": 0, "pairs_model": 0, "blend_model": 0})
 
     def test_bank_nifty_counts_and_shares_the_size_only_while_its_test_says_go(self):
-        import json
-        import shutil
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "reports").mkdir()
             shutil.copy(_ROOT / "reports" / "fund_ndx_put_eval.json", Path(tmp) / "reports")
+            (Path(tmp) / "reports" / sc.CREDIT_REPORT).write_text(json.dumps({"spreads": [{"paid": 9.0, "modelled": 10.0}]}))
             alone = {r["analyst"]: r for r in sc.scorecard(None, FUND, Path(tmp))["strategies"]}["put_premium"]
             self.assertEqual((len(alone["tests"]), alone["together"], alone["scale"] * sc.STARTING_SIZE["option"]),
                              (1, None, sc.OWNER_SIZE["put_premium"]))

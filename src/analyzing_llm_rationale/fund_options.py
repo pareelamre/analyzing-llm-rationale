@@ -645,6 +645,7 @@ def put_spread_signal(forecast: Mapping[str, Any], rows: Sequence[Mapping[str, A
     edge = (worth - q["ask"]) / q["ask"] - orch.OPTION_COST
     inst = instrument(symbol, s, expiry)
     source = f"index model, {as_of} close"
+    against = orch.below_cost_fact(worth, q["ask"])
     return {"skipped": None, "quotes": {inst["id"]: q}, "signal": orch.Signal(
         analyst=analyst, instrument=inst, side=s.side, price=q["ask"], edge=edge, trust=trust, reason=rule,
         facts=[orch._fact("rule", rule, doc),
@@ -654,7 +655,8 @@ def put_spread_signal(forecast: Mapping[str, Any], rows: Sequence[Mapping[str, A
                orch._fact("credit", f"{_rupees(s.const - q['ask'])} per unit", price_source),
                orch._fact("the most it can lose", f"{_rupees(q['ask'])} per unit", price_source),
                orch._fact("model value at expiry", f"{_rupees(worth)} per unit", source),
-               orch._fact("market forward", f"{_num(round(forward, 1))}", f"put-call parity at {_num(parity_strike)}")])}
+               orch._fact("market forward", f"{_num(round(forward, 1))}", f"put-call parity at {_num(parity_strike)}"),
+               *([against] if against else [])])}
 
 
 def settlement_level(spec: Mapping[str, Any], *, http_get: HttpGet = requests.get) -> Optional[float]:

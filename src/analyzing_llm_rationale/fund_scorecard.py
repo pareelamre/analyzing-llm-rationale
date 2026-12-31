@@ -6,7 +6,7 @@ allocator then sizes each analyst from its score:
 
 - proven (enough evidence, low end of the 95% range above zero): a quarter of the Kelly bet at
   that low end, as a multiple of the starting size between 0.5x and 2.5x;
-- on trial (anything else still running): half the starting size;
+- on trial (anything else still running): half the starting size, and never more than 1% of the fund at risk;
 - failed (enough evidence, high end below zero): nothing.
 
 The multiple becomes the analyst's trust (``DEFAULT_TRUST`` x multiple), which is what the
@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping, Optional, Sequence
 
 from analyzing_llm_rationale import fund_orchestrator as orch
+from analyzing_llm_rationale import fund_risk
 
 Z95 = 1.96
 #: A test run on another market than the one the fund trades counts as this share of its trades.
@@ -35,14 +36,10 @@ MAX_SCALE = 2.5
 #: markets size by Kelly per market; 2% stands for a typical starting position there.
 STARTING_SIZE = {"option": orch.OPTION_RISK, "pair": 2 * orch.PAIR_RISK, "event": 0.02}
 
-#: Sizes the owner chose for a proven strategy, as a share of the fund at risk per position. They replace the
-#: record's own size and may go past MAX_SCALE, which bounds what a record can earn; fund_risk.MAX_LOSS_BY_ANALYST and
-#: orch.POSITION_CAP still bind. "10% each" (owner, 2026-12-25; 5% from 2026-12-06): the record sizes each put spread at
-#: 4.1% (a quarter-Kelly bet at the low end of its range, shared by the two spreads).
-OWNER_SIZE: dict[str, float] = {"put_premium": 0.10}
-#: Sizes the owner chose for a strategy on trial, in place of half the starting size. "Yes, add them" at 2% at risk
-#: (owner, 2026-12-07), once the weekly spreads' check of the market's prices passed.
-OWNER_TRIAL_SIZE: dict[str, float] = {"weekly_put": 0.02}
+#: "Unproven strategies can be at 1%, and proven strategies can be at 10%" (owner, 2026-12-31): the share of the fund
+#: at risk per spread once a strategy is proven. It replaces the record's own size and may go past MAX_SCALE;
+#: fund_risk.MAX_LOSS_BY_ANALYST and orch.POSITION_CAP still bind. On trial, half the starting size is already 1%.
+OWNER_SIZE: dict[str, float] = {"put_premium": 0.10, "weekly_put": 0.10}
 
 #: The strategies the fund runs, and how each is sized.
 STRATEGIES = {
@@ -59,6 +56,12 @@ WEEKLY_REPORT = "fund_weekly_put_eval.json"
 
 #: The Bank Nifty put-spread test (docs/fund.md, "Bank Nifty put spreads").
 BANK_NIFTY_REPORT = "fund_banknifty_put_eval.json"
+
+#: What the market paid for the spreads the fund sold, against the backtests' own pricing of the same strikes. The
+#: backtests have no real option prices, so they count as evidence only while the market pays this share of theirs
+#: (the bar the weekly spreads were given on 2026-12-06).
+CREDIT_REPORT = "fund_put_credit_check.json"
+MIN_CREDIT_SHARE = 0.80
 
 OPENING = {"open", "add", "transfer"}
 CLOSING = {"close", "settle", "expire"}
@@ -152,6 +155,14 @@ def together(analyst: str, root: Path) -> Optional[float]:
     return float(rho) if rho is not None and 0 <= float(rho) <= 1 else 1.0
 
 
+def credit_share(root: Path) -> Optional[tuple[float, int]]:
+    """The average share of the backtests' credit the market paid, and on how many spreads."""
+    spreads = _load(root / "reports" / CREDIT_REPORT).get("spreads") or []
+    if not spreads:
+        return None
+    return sum(float(s["paid"]) / float(s["modelled"]) for s in spreads) / len(spreads), len(spreads)
+
+
 def test_evidence(analyst: str, root: Path) -> tuple[list[Evidence], Optional[str]]:
     """An analyst's out-of-sample tests in return per dollar at risk, and a line of context for
     evidence that does not count (an in-sample backtest, or a test scored in Brier)."""
@@ -159,6 +170,13 @@ def test_evidence(analyst: str, root: Path) -> tuple[list[Evidence], Optional[st
         ndx = _put_test(root, "fund_ndx_put_eval.json", "Out-of-sample test on the Nasdaq-100")
         if ndx is None:
             return [], "Its out-of-sample report is missing."
+        real = credit_share(root)
+        if real is None:
+            return [], "Its backtests are not counted: their prices have not been checked against the market's."
+        if real[0] < MIN_CREDIT_SHARE:
+            return [], (f"Its backtests are not counted: they assume prices the market does not pay. On the fund's "
+                        f"{real[1]} spreads it paid {real[0] * 100:.0f}% of their credit (the bar is "
+                        f"{MIN_CREDIT_SHARE * 100:.0f}%), so its own record decides.")
         context = "The Nifty backtest it was designed on is in-sample, so it is not counted."
         bank = _put_test(root, BANK_NIFTY_REPORT, "Bank Nifty test") if bank_nifty_on(root) else None
         if bank is None:
@@ -170,8 +188,8 @@ def test_evidence(analyst: str, root: Path) -> tuple[list[Evidence], Optional[st
         if not test.get("trades"):
             return [], "Its backtest report is missing."
         return [], (f"Its Nifty backtest ({test['trades']} weeks, {float(test['mean_return']) * 100:+.1f}% per rupee "
-                    f"at risk) passed, and so did the check of the market's prices, but it reuses the Nifty data the "
-                    f"monthly spreads were designed on, so it is not counted: its own record decides.")
+                    f"at risk) passed, but it reuses the Nifty data the monthly spreads were designed on and assumes "
+                    f"better prices than the market has paid, so it is not counted: its own record decides.")
     if analyst == "pairs_model":
         return [], ("No out-of-sample test yet: the US backtest (2011-2026) chose which pairs to trade, "
                     "so it is not counted.")
@@ -309,10 +327,6 @@ def scorecard(conn: Optional[sqlite3.Connection], fund_id: str, root: Path,
             record = _size_text(spec["kind"], scale)
             scale = round(OWNER_SIZE[analyst] / STARTING_SIZE[spec["kind"]], 4)
             why += f" The owner set {_size_text(spec['kind'], scale)} (its record alone gives {record})."
-        elif status == "trial" and analyst in OWNER_TRIAL_SIZE:
-            record = _size_text(spec["kind"], scale)
-            scale = round(min(MAX_SCALE, OWNER_TRIAL_SIZE[analyst] / STARTING_SIZE[spec["kind"]]), 4)
-            why += f" While on trial the owner set {_size_text(spec['kind'], scale)} (half the starting size is {record})."
         live_score = pool([], live)
         rows.append({
             "analyst": analyst, "label": spec["label"], "market": spec["market"], "kind": spec["kind"],
@@ -354,5 +368,6 @@ def apply(signals: Sequence[orch.Signal], card: Mapping[str, Any]) -> tuple[list
             skipped.append({"instrument": s.instrument.get("id"), "label": s.instrument.get("label"),
                             "reason": f"the scorecard gives {row['label']} no money: {row['why']}"})
         else:
-            out.append(dataclasses.replace(s, trust=row["trust"]))
+            out.append(dataclasses.replace(s, trust=row["trust"],
+                                           max_loss=fund_risk.TRIAL_LOSS if row.get("status") == "trial" else s.max_loss))
     return out, skipped

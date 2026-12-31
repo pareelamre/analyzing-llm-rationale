@@ -2,7 +2,9 @@
 
 Every order carries facts: a label, a value and the source the value came from. The note is
 built from those alone. A model may put them into plain sentences, but its text is checked:
-any number in it must appear among the facts, and it must not be empty or run long. A note
+any number in it must appear among the facts, and it must not be empty or run long. When the
+forecast on file is against the trade the model is not asked: the fact sheet states both sides. Any
+other fact against the trade is added to the model's note word for word. A note
 that fails is replaced by the plain fact sheet, and the ledger records which one was used
 (note_source "model" or "facts").
 """
@@ -13,6 +15,8 @@ from typing import Any, Callable, Mapping, Optional, Sequence
 
 #: A model note longer than this is rambling, not explaining.
 MAX_NOTE_CHARS = 420
+#: The label of a fact that speaks against the trade.
+AGAINST = "against it"
 _NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
 PROMPT = (
@@ -48,11 +52,16 @@ def grounded(text: str, facts: Sequence[Mapping[str, Any]], *, headline_text: st
     return _numbers(text) <= allowed
 
 
+def _contrary_view(fact: Mapping[str, Any]) -> bool:
+    """The forecast on file is against the trade (the verdict fund_knowledge.annotate puts last)."""
+    return fact["label"] == "knowledge base view" and fact["value"].rsplit(": ", 1)[-1].startswith("against ")
+
+
 def write_note(order: Mapping[str, Any], model: Optional[Callable[[str], str]] = None) -> dict[str, Any]:
     """The note for ``order``: the model's wording if it passes the check, else the fact sheet."""
     sheet = fact_sheet(order)
     evidence = [{"source": f["source"], "figure": f"{f['label']}: {f['value']}"} for f in order["facts"]]
-    if model is not None:
+    if model is not None and not any(map(_contrary_view, order["facts"])):
         prompt = PROMPT.format(headline=headline(order),
                                facts="\n".join(f"- {f['label']}: {f['value']} ({f['source']})" for f in order["facts"]))
         try:
@@ -60,5 +69,6 @@ def write_note(order: Mapping[str, Any], model: Optional[Callable[[str], str]] =
         except Exception:  # the Mac may be asleep; the fact sheet still explains the trade
             text = ""
         if grounded(text, order["facts"], headline_text=headline(order)):
+            text += "".join(f" Against it: {f['value']}." for f in order["facts"] if f["label"] == AGAINST)
             return {"note": text, "note_source": "model", "evidence": evidence}
     return {"note": sheet, "note_source": "facts", "evidence": evidence}
